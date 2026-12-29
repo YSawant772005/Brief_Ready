@@ -15,16 +15,21 @@ class Settings(BaseSettings):
     cookie_secret: SecretStr = SecretStr("development-only-secret")
     frontend_dist: Path = ROOT / "frontend" / "dist"
 
-    openrouter_api_key: SecretStr | None = None
     groq_api_key: SecretStr | None = None
-    primary_model: str = "qwen/qwen3.5-27b"
-    fallback_model: str = "qwen/qwen3.8-27b"
+    # Free-plan limits apply per model, so each step has its own model and its own allowance.
+    extract_model: str = "qwen/qwen3.8-27b"
+    extract_fallback_model: str = "openai/gpt-oss-120b"
+    support_model: str = "openai/gpt-oss-120b"
+    support_fallback_model: str = "openai/gpt-oss-20b"
+    conflict_model: str = "openai/gpt-oss-20b"
+    conflict_fallback_model: str = "openai/gpt-oss-120b"
     model_timeout_seconds: float = 45
-    run_timeout_seconds: float = 120
+    run_timeout_seconds: float = 150
+    max_request_chars: int = 6000
 
     runs_per_hour: int = 10
     runs_per_hour_per_address: int = 20
-    daily_run_limit: int = 200
+    daily_run_limit: int = 60
     retention_days: int = 30
 
     @property
