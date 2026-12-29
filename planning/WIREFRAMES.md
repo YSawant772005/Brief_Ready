@@ -24,7 +24,7 @@ All examples use the [bakery demo message](TESTING_STRATEGY.md#the-demo-message)
 │                                                                      │
 │   Try a sample:  One-line request   Bakery chat   Clinic booking     │
 │                                                                      │
-│   Your text is sent to a hosted Qwen model and deleted from          │
+│   Your text is sent to Groq for analysis and deleted from            │
 │   BriefReady after 30 days. Remove passwords and personal details.   │
 └──────────────────────────────────────────────────────────────────────┘
 ```
