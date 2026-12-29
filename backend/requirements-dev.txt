@@ -1,6 +1,9 @@
 -r requirements.txt
 pytest==9.2.0
 pytest-asyncio==1.5.0
+# Tests build the ASGI client and fake 429 responses with httpx. The openai SDK
+# depends on httpx2 instead, so httpx has to be listed here or CI cannot collect the tests.
+httpx==0.29.0
 ruff==0.17.8
 mypy==2.5.0
 types-PyYAML==6.0.12.20261226
