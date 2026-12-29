@@ -10,6 +10,7 @@ from app.schemas.enums import (
     Bucket,
     Category,
     ConflictKind,
+    ConflictNature,
     FoundBy,
     ItemStatus,
     MatchKind,
@@ -89,6 +90,7 @@ class ConflictSide(StrictModel):
 class ConflictDraft(StrictModel):
     item_key: str
     kind: ConflictKind
+    nature: ConflictNature
     explanation: str
     found_by: FoundBy
     side_a: ConflictSide

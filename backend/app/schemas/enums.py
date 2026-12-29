@@ -13,6 +13,7 @@ class Category(StrEnum):
     GOAL = "goal"
     DELIVERABLE = "deliverable"
     FEATURE = "feature"
+    QUALITY = "quality"
     DESIGN = "design"
     CONTENT = "content"
     TIMELINE = "timeline"
@@ -56,6 +57,8 @@ class UnclearReason(StrEnum):
     PARTIAL_SUPPORT = "partial_support"
     NOT_VERIFIED = "not_verified"
     MENTIONED_NOT_RESOLVED = "mentioned_not_resolved"
+    TENSION = "tension"
+    SCHEDULE_RISK = "schedule_risk"
 
 
 class BlockedReason(StrEnum):
@@ -88,11 +91,23 @@ class ConflictKind(StrEnum):
     VALUE = "value"
     YES_NO = "yes_no"
     INCOMPATIBLE = "incompatible"
+    TENSION = "tension"
+    SCHEDULE = "schedule"
+
+
+class ConflictNature(StrEnum):
+    """How sure we are. Only CONTRADICTION replaces the claims it is about."""
+
+    CONTRADICTION = "contradiction"
+    POSSIBLE_CONTRADICTION = "possible_contradiction"
+    SCHEDULE_RISK = "schedule_risk"
 
 
 class ConflictVerdict(StrEnum):
     CONFLICT = "conflict"
     CHANGE_OF_MIND = "change_of_mind"
+    TENSION = "tension"
+    SCHEDULE_RISK = "schedule_risk"
     COMPATIBLE = "compatible"
 
 

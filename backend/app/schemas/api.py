@@ -8,6 +8,7 @@ from app.schemas.enums import (
     Bucket,
     Category,
     ConflictKind,
+    ConflictNature,
     ProjectType,
     ProjectTypeSource,
     Provenance,
@@ -124,6 +125,7 @@ class ConflictView(StrictModel):
     id: str
     item_id: str
     kind: ConflictKind
+    nature: ConflictNature
     explanation: str
     side_a: ConflictSideView
     side_b: ConflictSideView
@@ -189,7 +191,7 @@ class UpdateProject(StrictModel):
 class AddItem(StrictModel):
     category: Category
     text: ShortText
-    note: Note
+    note: Note | None = None
 
 
 class UpdateItem(StrictModel):
@@ -204,7 +206,7 @@ class UpdateItem(StrictModel):
 class ConfirmItem(StrictModel):
     version: int
     answer: ShortText
-    note: Note
+    note: Note | None = None
 
 
 class ReopenItem(StrictModel):
@@ -214,7 +216,7 @@ class ReopenItem(StrictModel):
 class ResolveConflict(StrictModel):
     choice: Literal["kept_a", "kept_b", "other"]
     answer: ShortText | None = None
-    note: Note
+    note: Note | None = None
 
 
 class UpdateQuestion(StrictModel):
