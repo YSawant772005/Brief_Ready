@@ -8,6 +8,7 @@ Its technical identity in one line: **the model proposes, rules decide, and ever
 
 ## Principles
 
+0. **Ask for one thing only: the client's message.** Missing details are what BriefReady finds, not what it demands. Answers are always optional.
 1. **Absence is information.** What the client did not say is shown as plainly as what they did.
 2. **Fail towards doubt.** If a check cannot run, the item becomes Unclear, never Confirmed.
 3. **Show the reason, not a score.** "Contradicts another line" helps. "72%" does not.
@@ -31,6 +32,12 @@ In Round 2 the user carries the client's answer back by hand, using **Mark as co
 ---
 
 # The three signature features
+
+| Feature | Full name |
+|---|---|
+| Evidence Lock | Evidence Intelligence and Traceability Engine |
+| Conflict Check | Contradiction and Ambiguity Intelligence |
+| Explained Question Ranking | Context-Aware Gap Discovery Engine |
 
 These make Round 2 stand out. They are separate from the three improvements promised for [Round 3](ROUND3_ROADMAP.md#the-three-improvements-to-name).
 
@@ -104,6 +111,8 @@ Every target below is a goal. **No measurements exist yet.** Metrics are defined
 |---|---|
 | Conflict | One Unclear item with both quotes, and a question near the top |
 | Change of mind | The later version Confirmed, with "Replaces: 5 pages" beneath |
+| Possible contradiction, such as "simple but feature-rich" | An extra Unclear item. The original lines keep their status. |
+| Schedule risk, such as launch in 10 days with content in 15 | An extra Unclear item. Both dates stay Confirmed. |
 
 **Success criteria**
 

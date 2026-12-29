@@ -37,6 +37,7 @@ Then open these when a task needs them:
 | Endpoints or export text | [API specification](planning/API_SPECIFICATION.md) |
 | Any screen | [UI and UX design](planning/UI_UX_DESIGN.md), [Wireframes](planning/WIREFRAMES.md), [visual reference](planning/design-reference/workspace.html) |
 | Tests, evaluation or the demo | [Testing strategy](planning/TESTING_STRATEGY.md) |
+| What is actually built | [Implementation tracker](planning/IMPLEMENTATION_TRACKER.md) |
 | Checking that work is finished | [Acceptance criteria](planning/ROUND2_ACCEPTANCE_CRITERIA.md) |
 | Whether something is in scope | [Feature prioritisation](planning/FEATURE_PRIORITISATION.md) |
 | Why a choice was made | [Decision log](context/TECHNICAL_DECISION_LOG.md) |

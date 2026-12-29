@@ -99,7 +99,7 @@ Twelve separate screens would scatter one job. Seeing status *beside* the origin
 |---|---|
 | **Purpose** | Paste a request within seconds of arriving |
 | **Order of attention** | What it does, paste box, samples, privacy note |
-| **Components** | One-line promise, large text field, optional "date received", button, three samples, small before-and-after example |
+| **Components** | One-line promise, one large text field, button, three samples, small before-and-after example |
 | **Actions** | Paste, choose a sample, analyse |
 | **Behaviour** | The counter appears from 5,000 characters. A sample fills the box but does not submit. Typed text survives a refresh until submitted. |
 | **Phone** | One column, with the button kept in reach |

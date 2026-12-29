@@ -20,7 +20,7 @@ All examples use the [bakery demo message](TESTING_STRATEGY.md#the-demo-message)
 │   │                                                              │   │
 │   │                                                              │   │
 │   └──────────────────────────────────────────────────────────────┘   │
-│   Date received (optional) [ 29 Dec 2026 ]          [ Analyse ]      │
+│                                             [ Analyse request ]     │
 │                                                                      │
 │   Try a sample:  One-line request   Bakery chat   Clinic booking     │
 │                                                                      │

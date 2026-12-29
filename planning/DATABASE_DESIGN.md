@@ -152,10 +152,11 @@ The quote text is not stored. It is cut from `request_text` when needed, so it c
 | Name | Values |
 |---|---|
 | `ItemStatus` | confirmed, unclear, missing |
-| `Category` | goal, deliverable, feature, design, content, timeline, budget, constraint, responsibility, audience, acceptance |
+| `Category` | goal, deliverable, feature, quality, design, content, timeline, budget, constraint, responsibility, audience, acceptance |
 | `Modality` | firm, tentative, conditional, negated, question, background |
 | `Provenance` | client_request, decision_graph, user_confirmed, user_added |
-| `UnclearReason` | vague_term, tentative, conditional, open_question, conflicting, partial_support, not_verified, mentioned_not_resolved |
+| `UnclearReason` | vague_term, tentative, conditional, open_question, conflicting, partial_support, not_verified, mentioned_not_resolved, tension, schedule_risk |
+| `ConflictNature` | contradiction, possible_contradiction, schedule_risk |
 | `BlockedReason` | quote_not_found, unsupported |
 | `RunState` | queued, extracting, verifying, discovering, done, done_limited, failed |
 | `ProjectType` | project, website, ecommerce, web_app, mobile_app, design_only |
