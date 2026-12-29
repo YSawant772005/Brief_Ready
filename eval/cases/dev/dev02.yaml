@@ -1,0 +1,20 @@
+# Written and labelled by an AI assistant (OpenCode session, Round 2). Needs human review by Yash.
+reviewed_by: null
+id: dev02
+title: Messy pickle shop message
+text: |-
+  hi bhai, mummy makes pickles at home n we want to sell them online. like 8-10 types, mango lemon garlic etc. customers shud order from the site and pay by upi. delivery only in Nashik for now, maybe all over india later. budget not more than 25k. make it simple only. also she cant do anything technical so it shud be easy to handle
+claims:
+  - {id: c1, category: goal, status: confirmed, statement: They want to sell homemade pickles online., quotes: ["we want to sell them online"]}
+  - {id: c2, category: content, status: unclear, statement: There are about 8-10 types of pickle., quotes: ["like 8-10 types, mango lemon garlic etc"]}
+  - {id: c3, category: feature, status: confirmed, statement: Customers order from the site., quotes: ["customers shud order from the site"]}
+  - {id: c4, category: feature, status: confirmed, statement: Customers pay by UPI., quotes: ["pay by upi"]}
+  - {id: c5, category: constraint, status: confirmed, statement: Delivery is only in Nashik for now., quotes: ["delivery only in Nashik for now"]}
+  - {id: c6, category: constraint, status: unclear, statement: Delivery across India may come later., quotes: ["maybe all over india later"]}
+  - {id: c7, category: budget, status: confirmed, statement: The budget is not more than 25k., quotes: ["budget not more than 25k"]}
+  - {id: c8, category: design, status: unclear, statement: The site should be simple., quotes: ["make it simple only"]}
+  - {id: c9, category: quality, status: unclear, statement: The site should be easy to handle for a non-technical person., quotes: ["shud be easy to handle"]}
+vague_terms: [simple, etc, easy to handle]
+missing: [target_audience, deadline, success_criteria, approver, maintenance, text_owner, image_owner, brand_assets, domain_hosting, content_editing, existing_site, languages, product_data_owner, order_management, notifications, refunds, tax_invoicing, stock]
+must_ask: [deadline, product_data_owner, order_management, refunds]
+conflicts: []

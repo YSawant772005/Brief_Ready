@@ -1,0 +1,20 @@
+# Written and labelled by an AI assistant (OpenCode session, Round 2). Needs human review by Yash.
+reviewed_by: null
+id: dev01
+title: Yoga studio website
+text: |-
+  Hello, we run Lotus Lane Yoga in Kothrud and want to get a website done. It should show our class timetable and teacher profiles, and people must be able to book a trial class online. Please keep the look calm and elegant. We can spend around Rs 45,000. I will be giving all the photos, but the write-ups we have not decided yet. We want it live before 15 February 2027.
+claims:
+  - {id: c1, category: deliverable, status: confirmed, statement: A website is wanted for the yoga studio., quotes: ["get a website done"]}
+  - {id: c2, category: feature, status: confirmed, statement: The site shows the class timetable., quotes: ["show our class timetable"]}
+  - {id: c3, category: feature, status: confirmed, statement: The site shows teacher profiles., quotes: ["teacher profiles"]}
+  - {id: c4, category: feature, status: confirmed, statement: People can book a trial class online., quotes: ["people must be able to book a trial class online"]}
+  - {id: c5, category: design, status: unclear, statement: The look should be calm and elegant., quotes: ["calm and elegant"]}
+  - {id: c6, category: budget, status: confirmed, statement: The budget is around Rs 45000., quotes: ["We can spend around Rs 45,000"]}
+  - {id: c7, category: responsibility, status: confirmed, statement: The client supplies all photos., quotes: ["I will be giving all the photos"]}
+  - {id: c8, category: content, status: unclear, statement: Who writes the text is not decided., quotes: ["the write-ups we have not decided yet"]}
+  - {id: c9, category: timeline, status: confirmed, statement: The site should be live before 15 February 2027., quotes: ["live before 15 February 2027"]}
+vague_terms: [calm, elegant]
+missing: [purpose, target_audience, success_criteria, approver, maintenance, page_list, brand_assets, domain_hosting, content_editing, existing_site, languages, booking_rules, booking_confirmations, booking_changes]
+must_ask: [booking_rules, purpose, page_list, booking_confirmations]
+conflicts: []

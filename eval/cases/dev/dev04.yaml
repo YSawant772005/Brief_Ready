@@ -1,0 +1,17 @@
+# Written and labelled by an AI assistant (OpenCode session, Round 2). Needs human review by Yash.
+reviewed_by: null
+id: dev04
+title: Design only, loyalty screens
+text: |-
+  We need UI designs for a loyalty card feature in our food truck's app. Only the design, our developer will build it. Screens we know of: stamp card, reward redeem, and order history. Give us Figma files. Two rounds of changes should be enough. It must feel fun and not like a bank app 😄
+claims:
+  - {id: c1, category: deliverable, status: confirmed, statement: UI designs are needed for a loyalty card feature., quotes: ["We need UI designs for a loyalty card feature"]}
+  - {id: c2, category: constraint, status: confirmed, statement: Only the design is wanted and their developer builds it., quotes: ["Only the design, our developer will build it"]}
+  - {id: c3, category: deliverable, status: confirmed, statement: Screens include stamp card, reward redeem and order history., quotes: ["stamp card, reward redeem, and order history"]}
+  - {id: c4, category: deliverable, status: confirmed, statement: Figma files are to be delivered., quotes: ["Give us Figma files"]}
+  - {id: c5, category: constraint, status: unclear, statement: Two rounds of changes should be enough., quotes: ["Two rounds of changes should be enough"]}
+  - {id: c6, category: design, status: unclear, statement: The design must feel fun and not like a bank app., quotes: ["feel fun and not like a bank app"]}
+vague_terms: [fun]
+missing: [purpose, target_audience, deadline, budget, success_criteria, approver, maintenance, brand_assets]
+must_ask: [deadline, budget, brand_assets, target_audience]
+conflicts: []

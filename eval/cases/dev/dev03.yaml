@@ -1,0 +1,19 @@
+# Written and labelled by an AI assistant (OpenCode session, Round 2). Needs human review by Yash.
+reviewed_by: null
+id: dev03
+title: Housing society app
+text: |-
+  Good evening. Our housing society (Silver Oak Residency, 180 flats) needs a mobile app. Residents should be able to raise maintenance complaints with a photo and see the status. The secretary will post notices. It has to work on Android; iPhone only if it doesn't increase the cost too much. No online payment of maintenance dues, our accountant handles that separately. The committee wants to see a demo by the end of next month.
+claims:
+  - {id: c1, category: deliverable, status: confirmed, statement: A mobile app is needed for the housing society., quotes: ["needs a mobile app"]}
+  - {id: c2, category: feature, status: confirmed, statement: Residents can raise maintenance complaints with a photo., quotes: ["raise maintenance complaints with a photo"]}
+  - {id: c3, category: feature, status: confirmed, statement: Residents can see the complaint status., quotes: ["see the status"]}
+  - {id: c4, category: feature, status: confirmed, statement: The secretary posts notices., quotes: ["The secretary will post notices"]}
+  - {id: c5, category: constraint, status: confirmed, statement: The app has to work on Android., quotes: ["It has to work on Android"]}
+  - {id: c6, category: constraint, status: unclear, statement: An iPhone version only if the cost does not rise much., quotes: ["iPhone only if it doesn't increase the cost too much"]}
+  - {id: c7, category: feature, status: confirmed, statement: There is no online payment of maintenance dues., quotes: ["No online payment of maintenance dues"]}
+  - {id: c8, category: timeline, status: unclear, statement: The committee wants a demo by the end of next month., quotes: ["demo by the end of next month"]}
+vague_terms: [too much]
+missing: [purpose, target_audience, budget, success_criteria, approver, maintenance, store_accounts, offline_use, push_messages, existing_backend, login_method, design_style, user_roles]
+must_ask: [login_method, budget, existing_backend, user_roles]
+conflicts: []
