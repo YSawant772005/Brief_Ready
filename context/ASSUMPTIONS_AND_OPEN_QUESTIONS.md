@@ -6,7 +6,7 @@ BriefReady must not hide its assumptions, so neither should its plan.
 
 | ID | Question | Why it matters | Until answered |
 |---|---|---|---|
-| Q1 | When is the build window? | | **Answered:** 29 Dec 2026, 10:00 IST to 1 Jan 2027, 10:00 IST |
+| Q1 | When is the build window? | | **Partly answered.** Opens 29 Dec 2026, 10:00 IST. The organiser wrote "Thursday, 1st Jan, 10:00 AM", but 1 January 2027 is a Friday. **Work to Thursday 31 December, 10:00 IST** until this is cleared up. |
 | Q2 | When are the three improvements judged? | | **Answered:** named in Round 2, delivered in Round 3 |
 | Q3 | Where are they named? | | **Answered:** in the submission form |
 | Q4 | How long will judges use the link, and will they test it live? | Hosting and usage limits | Assume live use at any time |
