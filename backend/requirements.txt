@@ -1,0 +1,13 @@
+fastapi==
+uvicorn==
+pydantic==
+pydantic-settings==
+sqlalchemy[asyncio]==
+aiosqlite==
+psycopg[binary]==
+alembic==
+openai==
+rapidfuzz==
+pyyaml==
+structlog==
+itsdangerous==
