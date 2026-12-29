@@ -1,0 +1,257 @@
+version: "1.0"
+
+project_types:
+  project:
+    label: Project
+    parent: null
+    asks: [purpose, target_audience, feature_list, deadline, budget, success_criteria, approver, maintenance]
+    keywords: []
+  website:
+    label: Website
+    parent: project
+    asks: [page_list, text_owner, image_owner, design_style, brand_assets, domain_hosting, content_editing, existing_site, languages]
+    keywords: [website, web site, site, landing page, portfolio]
+  ecommerce:
+    label: Online shop
+    parent: website
+    asks: [product_catalogue, product_data_owner, payment_methods, delivery_options, order_management, notifications, refunds, tax_invoicing, stock]
+    keywords: [online shop, online store, e-commerce, ecommerce, web store, sell online, order online, orders online]
+  web_app:
+    label: Web app
+    parent: project
+    asks: [user_roles, login_method, data_stored, admin_tools, integrations, expected_usage, data_migration, design_style]
+    keywords: [web app, web application, webapp, dashboard, portal, saas]
+  mobile_app:
+    label: Mobile app
+    parent: project
+    asks: [app_platforms, store_accounts, offline_use, push_messages, existing_backend, login_method, design_style]
+    keywords: [mobile app, phone app, android, iphone, ios, app]
+  design_only:
+    label: Design only
+    parent: project
+    asks: [screen_list, design_format, revision_rounds, brand_assets, design_style]
+    keywords: [mockup, mockups, wireframe, wireframes, figma, ui design, logo design]
+
+# Checked in this order when the model cannot name the project type.
+type_keyword_order: [ecommerce, mobile_app, web_app, design_only, website]
+
+decisions:
+  - {id: project_kind, label: Kind of project, category: deliverable, importance: 5, unlocks: [feature_list],
+     question: "What would you like built: a website, an online shop, an app or something else?",
+     why: "Everything else depends on what is being built.",
+     keywords: []}
+  - {id: purpose, label: Purpose, category: goal, importance: 5, unlocks: [feature_list, page_list, screen_list, success_criteria],
+     question: "What is the main thing this should achieve for you?",
+     why: "The goal decides which features and pages are worth building.",
+     keywords: [purpose, main goal, the goal, aim is, objective]}
+  - {id: target_audience, label: Target audience, category: audience, importance: 3, unlocks: [design_style],
+     question: "Who will mainly use it?",
+     why: "The people using it shape the design and wording.",
+     keywords: [target audience, audience, target users, target market]}
+  - {id: feature_list, label: Features, category: feature, importance: 5, unlocks: [budget, success_criteria],
+     question: "What must people be able to do with it?",
+     why: "The list of features sets the size of the work.",
+     keywords: [features, functionality]}
+  - {id: deadline, label: Deadline, category: timeline, importance: 5, unlocks: [],
+     question: "What date do you need it by, and is that date fixed?",
+     why: "A date is needed to plan the work.",
+     keywords: [deadline, due date, launch date, go live, launch by]}
+  - {id: budget, label: Budget, category: budget, importance: 4, unlocks: [],
+     question: "What budget range should I work within?",
+     why: "The budget limits what can be offered.",
+     keywords: [budget, price range, how much, cost]}
+  - {id: success_criteria, label: Definition of done, category: acceptance, importance: 4, unlocks: [],
+     question: "How will you decide that the work is finished?",
+     why: "An agreed finish line prevents arguments at the end.",
+     keywords: [success criteria, done when, finished when, acceptance criteria]}
+  - {id: approver, label: Final approval, category: responsibility, importance: 3, unlocks: [],
+     question: "Who gives the final approval?",
+     why: "Work can stall when nobody is named to approve it.",
+     keywords: [approve, approval, sign off, sign-off, final say]}
+  - {id: maintenance, label: Upkeep after launch, category: responsibility, importance: 2, unlocks: [],
+     question: "Who will look after it once it is live?",
+     why: "Someone has to fix and update it after launch.",
+     keywords: [maintain, maintenance, upkeep]}
+  - {id: page_list, label: Pages, category: deliverable, importance: 5, unlocks: [text_owner, image_owner, budget],
+     question: "How many pages do you need, and which ones?",
+     why: "The page list drives the content needed and the price.",
+     keywords: [pages, sitemap]}
+  - {id: text_owner, label: Who writes the text, category: content, importance: 4, unlocks: [deadline],
+     question: "Who will write the text?",
+     why: "Missing text is a common cause of delay.",
+     keywords: [copywriting, copywriter, wording, the text, write the content]}
+  - {id: image_owner, label: Who supplies images, category: content, importance: 3, unlocks: [deadline],
+     question: "Who will supply the photos and images?",
+     why: "Pages cannot be finished without their images.",
+     keywords: [photos, photographs, images, pictures]}
+  - {id: design_style, label: Design style, category: design, importance: 3, unlocks: [],
+     question: "Which two or three sites have the look you want?",
+     why: "Examples settle taste faster than adjectives.",
+     keywords: [design style, look and feel, colour scheme, color scheme, theme]}
+  - {id: brand_assets, label: "Logo, colours and fonts", category: design, importance: 3, unlocks: [design_style],
+     question: "Do you already have a logo, colours and fonts?",
+     why: "Existing branding sets the starting point for the design.",
+     keywords: [logo, brand colours, brand colors, fonts, branding]}
+  - {id: domain_hosting, label: Domain and hosting, category: responsibility, importance: 3, unlocks: [],
+     question: "Do you already have a domain name and hosting, and who pays for them?",
+     why: "The site needs an address and somewhere to run.",
+     keywords: [domain, hosting]}
+  - {id: content_editing, label: Editing content yourself, category: feature, importance: 3, unlocks: [],
+     question: "Do you want to update the content yourself after launch?",
+     why: "Self-editing needs extra building work.",
+     keywords: [cms, edit the content, update the content, update it myself, edit it myself]}
+  - {id: existing_site, label: Existing site, category: constraint, importance: 2, unlocks: [],
+     question: "Is there a current site to replace or move content from?",
+     why: "Moving old content adds work.",
+     keywords: [old site, old website, current site, current website, existing site, existing website]}
+  - {id: languages, label: Languages, category: content, importance: 2, unlocks: [],
+     question: "Which languages should it be in?",
+     why: "Each language adds content and layout work.",
+     keywords: [language, languages, bilingual, multilingual]}
+  - {id: product_catalogue, label: Product catalogue, category: content, importance: 4, unlocks: [product_data_owner, stock],
+     question: "Roughly how many products, and do they have options such as size?",
+     why: "The number of products and options shapes the shop.",
+     keywords: [catalogue, catalog, product list, products]}
+  - {id: product_data_owner, label: Who supplies product details, category: content, importance: 4, unlocks: [deadline],
+     question: "Who will supply product names, prices and photos?",
+     why: "The shop cannot open without product details.",
+     keywords: [prices, product details, product descriptions]}
+  - {id: payment_methods, label: Payment methods, category: feature, importance: 5, unlocks: [refunds, tax_invoicing],
+     question: "How should customers pay?",
+     why: "Payment choices change the build and the running costs.",
+     keywords: [pay, payment, payments, upi, checkout]}
+  - {id: delivery_options, label: Delivery and collection, category: feature, importance: 4, unlocks: [order_management],
+     question: "Will you deliver, offer collection, or both, and to which areas?",
+     why: "Delivery rules affect checkout and order handling.",
+     keywords: [delivery, deliveries, deliver, delivered, pickup, pick up, pick-up, click and collect, shipping]}
+  - {id: order_management, label: Order handling, category: feature, importance: 3, unlocks: [notifications],
+     question: "How do you want to receive and track orders?",
+     why: "Orders need somewhere to arrive and be tracked.",
+     keywords: [track orders, manage orders, order management, order tracking]}
+  - {id: notifications, label: Order messages, category: feature, importance: 2, unlocks: [],
+     question: "Which messages should customers get about their order?",
+     why: "Customers expect to know what happens to an order.",
+     keywords: [notification, notifications, order confirmation, email alerts, sms]}
+  - {id: refunds, label: Cancellations and refunds, category: constraint, importance: 3, unlocks: [],
+     question: "How should cancellations and refunds work?",
+     why: "Refund rules need to be agreed before money is taken.",
+     keywords: [refund, refunds, returns policy]}
+  - {id: tax_invoicing, label: Tax and invoices, category: constraint, importance: 3, unlocks: [],
+     question: "Do you need tax calculations or invoices?",
+     why: "Tax and invoices change how checkout works.",
+     keywords: [gst, tax, invoice, invoices, invoicing]}
+  - {id: stock, label: Stock tracking, category: feature, importance: 3, unlocks: [],
+     question: "Should the site track stock?",
+     why: "Stock tracking prevents selling what you do not have.",
+     keywords: [stock, inventory]}
+  - {id: user_roles, label: User roles, category: feature, importance: 5, unlocks: [login_method, admin_tools, data_stored],
+     question: "What kinds of users are there, and what can each do?",
+     why: "Roles decide what each screen allows.",
+     keywords: [roles, permissions, admin users]}
+  - {id: login_method, label: Sign-in method, category: feature, importance: 4, unlocks: [],
+     question: "How should people sign in?",
+     why: "The sign-in method affects cost and security.",
+     keywords: [login, log in, sign in, sign-in, sign up, signup, password]}
+  - {id: data_stored, label: Data stored, category: constraint, importance: 4, unlocks: [data_privacy],
+     question: "What information will it store?",
+     why: "The data stored shapes the whole system.",
+     keywords: [database, records, store data]}
+  - {id: data_privacy, label: Privacy rules, category: constraint, importance: 3, unlocks: [],
+     question: "Will it hold personal or sensitive data with rules to follow?",
+     why: "Personal data can bring legal duties.",
+     keywords: [privacy, personal data, sensitive data, gdpr]}
+  - {id: admin_tools, label: Admin tools, category: feature, importance: 3, unlocks: [],
+     question: "What do you need to manage behind the scenes?",
+     why: "Admin screens are often forgotten and take real work.",
+     keywords: [admin panel, admin dashboard, back office]}
+  - {id: integrations, label: Connections to other tools, category: constraint, importance: 3, unlocks: [budget],
+     question: "Which existing tools must it connect to?",
+     why: "Each connection adds work and risk.",
+     keywords: [integrate, integration, connect to, sync with]}
+  - {id: expected_usage, label: Expected number of users, category: constraint, importance: 2, unlocks: [],
+     question: "Roughly how many people will use it at first?",
+     why: "Expected use affects the hosting choice.",
+     keywords: [how many users, concurrent users, traffic]}
+  - {id: data_migration, label: Existing data, category: constraint, importance: 3, unlocks: [],
+     question: "Is there existing data to bring across?",
+     why: "Moving data is work that is easy to miss.",
+     keywords: [migrate, migration, existing data]}
+  - {id: app_platforms, label: Phone platforms, category: deliverable, importance: 5, unlocks: [store_accounts, budget],
+     question: "Do you need iPhone, Android or both?",
+     why: "Each platform changes the effort and price.",
+     keywords: [android, iphone, ios]}
+  - {id: store_accounts, label: App store accounts, category: responsibility, importance: 3, unlocks: [],
+     question: "Who will own the app store accounts?",
+     why: "The app cannot be published without store accounts.",
+     keywords: [app store, play store, developer account]}
+  - {id: offline_use, label: Offline use, category: constraint, importance: 2, unlocks: [],
+     question: "Must it work without internet?",
+     why: "Working offline changes the design of the app.",
+     keywords: [offline, without internet]}
+  - {id: push_messages, label: Phone notifications, category: feature, importance: 2, unlocks: [],
+     question: "Should it send notifications to phones?",
+     why: "Notifications need extra setup.",
+     keywords: [push notification, push notifications]}
+  - {id: existing_backend, label: Existing system, category: constraint, importance: 4, unlocks: [budget],
+     question: "Is there an existing system the app must use?",
+     why: "An existing system limits how the app can be built.",
+     keywords: [existing system, existing api, existing backend, current system]}
+  - {id: screen_list, label: Screens, category: deliverable, importance: 5, unlocks: [budget],
+     question: "Which screens need to be designed?",
+     why: "The number of screens sets the size of the design work.",
+     keywords: [screens]}
+  - {id: design_format, label: Delivery files, category: deliverable, importance: 4, unlocks: [],
+     question: "What files do you need at the end?",
+     why: "The handover format affects how the work is done.",
+     keywords: [figma, psd, design files, file format]}
+  - {id: revision_rounds, label: Rounds of changes, category: constraint, importance: 4, unlocks: [budget],
+     question: "How many rounds of changes should be included?",
+     why: "A limit on changes keeps the price predictable.",
+     keywords: [revision, revisions, rounds of changes]}
+  - {id: booking_rules, label: Booking rules, category: feature, importance: 4, unlocks: [booking_confirmations, booking_changes],
+     question: "What can people book, and when are you available?",
+     why: "Booking cannot be built without its rules.",
+     keywords: [opening hours, time slots, availability, available slots]}
+  - {id: booking_confirmations, label: Booking confirmations, category: feature, importance: 3, unlocks: [],
+     question: "How should bookings be confirmed?",
+     why: "People need to know a booking went through.",
+     keywords: [confirmation, confirmations]}
+  - {id: booking_changes, label: Changing or cancelling bookings, category: feature, importance: 3, unlocks: [],
+     question: "Can people change or cancel a booking themselves?",
+     why: "Changes and cancellations need their own rules.",
+     keywords: [reschedule, cancel, cancellation]}
+  - {id: form_recipient, label: Where messages go, category: responsibility, importance: 2, unlocks: [],
+     question: "Where should contact messages go?",
+     why: "Messages need to reach someone.",
+     keywords: [enquiries, inquiries]}
+  - {id: blog_author, label: Who writes the blog, category: responsibility, importance: 2, unlocks: [],
+     question: "Who will write the posts, and how often?",
+     why: "A blog needs a writer to stay useful.",
+     keywords: [blog posts, articles]}
+  - {id: translation_owner, label: Who supplies translations, category: content, importance: 3, unlocks: [],
+     question: "Who will supply the translations?",
+     why: "Translations take time to prepare.",
+     keywords: [translation, translations, translator]}
+
+concepts:
+  - {id: online_ordering, label: online ordering, triggers: [product_catalogue, payment_methods, delivery_options, order_management]}
+  - {id: online_payments, label: online payments, triggers: [payment_methods, refunds, tax_invoicing], settles: payment_methods}
+  - {id: user_login, label: user accounts, triggers: [user_roles, login_method, data_privacy], settles: login_method}
+  - {id: booking, label: online booking, triggers: [booking_rules, booking_confirmations, booking_changes]}
+  - {id: contact_form, label: a contact form, triggers: [form_recipient]}
+  - {id: blog, label: a blog, triggers: [blog_author]}
+  - {id: multi_language, label: more than one language, triggers: [languages, translation_owner], settles: languages}
+  - {id: no_backend, label: no backend, triggers: []}
+  - {id: search, label: search, triggers: []}
+  - {id: reviews, label: reviews, triggers: []}
+  - {id: maps, label: maps, triggers: []}
+  - {id: newsletter, label: a newsletter, triggers: []}
+  - {id: file_upload, label: file upload, triggers: []}
+  - {id: chat, label: chat, triggers: []}
+  - {id: reports, label: reports, triggers: []}
+  - {id: social_links, label: social media links, triggers: []}
+
+incompatible:
+  - [no_backend, user_login]
+  - [no_backend, booking]
+  - [no_backend, online_ordering]

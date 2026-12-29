@@ -1,0 +1,63 @@
+# `terms` are matched on word boundaries; `patterns` are regular expressions.
+# `measured` names the kind of number in the same clause that makes the term exact.
+classes:
+  - id: style
+    category: design
+    decision: design_style
+    follow_up: Which two or three sites have the look you want?
+    reason: '"{term}" can mean different things to different people.'
+    terms: [modern, clean, professional, simple, nice, sleek, fancy, elegant, stylish, beautiful]
+  - id: time
+    category: timeline
+    decision: deadline
+    follow_up: What date do you need it by, and what happens if it slips?
+    reason: '"{term}" is not a date.'
+    measured: time
+    terms: [asap, as soon as possible, quickly, soon, urgent, urgently]
+  - id: speed
+    category: constraint
+    decision: null
+    follow_up: Is there a speed you have in mind, or a site that feels right?
+    reason: '"{term}" has no number that can be tested.'
+    measured: speed
+    terms: [fast, responsive, snappy]
+  - id: quantity
+    category: deliverable
+    decision: null
+    follow_up: Roughly how many?
+    reason: '"{term}" does not say how many.'
+    measured: quantity
+    terms: [some, a few, several, many]
+  - id: ease
+    category: constraint
+    decision: null
+    follow_up: Who will use it, and what must they manage without help?
+    reason: '"{term}" depends on who is using it.'
+    terms: [easy to use, user-friendly, user friendly, intuitive]
+  - id: open_ended
+    category: feature
+    decision: null
+    follow_up: What exactly should be included?
+    reason: '"{term}" leaves the list open.'
+    terms: [etc, and so on, the usual, standard features, n stuff, and stuff]
+  - id: money
+    category: budget
+    decision: budget
+    follow_up: What budget range should I work within?
+    reason: '"{term}" is not an amount.'
+    measured: money
+    terms: [cheap, affordable, reasonable]
+  - id: comparison
+    category: feature
+    decision: null
+    follow_up: Which parts of that would you like?
+    reason: '"{term}" does not say which parts are wanted.'
+    terms: [similar to, something like]
+    patterns: ['(?<!would )(?<!I''d )(?<!we''d )\blike (?-i:(?=[A-Z][a-z]))[\w-]+']
+  - id: unassigned
+    category: responsibility
+    decision: null
+    follow_up: Who will take care of this?
+    reason: '"{term}" does not say who will do it.'
+    terms: []
+    patterns: ['\bwill be (?:provided|supplied|sent|shared|given|handled|written)\b(?![^.!?;\n]*\bby (?:me|us|our|my|the|him|her|them)\b)']
