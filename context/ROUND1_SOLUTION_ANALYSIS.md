@@ -32,7 +32,7 @@
 | Alternatives | A single TypeScript codebase would avoid two languages, but the text and evaluation work suits Python, and Round 1 promised it |
 | Decision | FastAPI |
 
-### Qwen 3.5: keep, hosted
+### Qwen 3.5: keep the family, move to 3.8 on Groq
 
 | Question | Answer |
 |---|---|
@@ -41,12 +41,12 @@
 | Availability | Open weights under Apache 2.0, in sizes from 0.8B to 397B |
 | Local use | Not practical on the development laptop or on a small web host |
 | Groq, as raised on slide 10 | **Qwen 3.5 is not in Groq's published model list.** Groq offers Qwen3.8-27B, as a preview model. |
-| Hosted | Qwen3.5-27B is on OpenRouter, with several providers listing structured output support |
-| Cost | About $0.013 per analysis, [estimated](../planning/AI_NLP_STRATEGY.md#cost) |
+| Hosted | Qwen3.5 is hosted elsewhere, but only through paid access when checked. Qwen3.8-27B is on Groq's free plan with strict structured output. |
+| Cost | Free, within Groq's daily limits |
 | Measurable value | Compared with a single-prompt baseline in the evaluation |
-| Decision | Qwen3.5-27B through OpenRouter, with Qwen3.8-27B on Groq as fallback |
+| Decision | **Qwen3.8-27B on Groq's free plan.** Slide 10 already named Groq as an option once a Qwen variant was verified. GPT-OSS models do the checking. |
 
-Newer Qwen versions exist, including 3.8 and 4. Round 1 named 3.5 and it is still available, so it stays the default. A small comparison in task T-08 decides whether 3.8 should replace it. **Age alone is not a reason to switch. Better results on our own cases would be.**
+The move from 3.5 to 3.8 stays within the same open-weight family and is driven by what can be used for free.
 
 ### Python and Pydantic validation: keep, and extend
 

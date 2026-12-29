@@ -35,7 +35,7 @@ Unless noted, every table has `id uuid` as its primary key and `created_at times
 |---|---|---|
 | `workspace_id` | uuid, indexed | |
 | `title` | text, 1 to 120 | Defaults to the first words of the request |
-| `request_text` | text, 10 to 12,000 | **Never updated after creation** |
+| `request_text` | text, 10 to 6,000 | **Never updated after creation** |
 | `received_on` | date, null | Given by the user, and used only to interpret relative dates |
 | `project_type` | text | From the graph |
 | `project_type_source` | text | `detected`, `keyword` or `user` |

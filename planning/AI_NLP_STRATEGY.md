@@ -50,35 +50,26 @@ A language model is good at reading messy text and bad at admitting doubt. So it
 
 ## Model settings
 
+All three models run on Groq's free plan. The reasons are in [TD-22](../context/TECHNICAL_DECISION_LOG.md#td-22-groqs-free-plan-only-with-one-model-per-step).
+
 | Setting | Value |
 |---|---|
-| Primary | `qwen/qwen3.5-27b` on OpenRouter |
-| Fallback | `qwen/qwen3.8-27b` on Groq |
+| Extraction | `qwen/qwen3.8-27b`, reasoning off |
+| Support check | `openai/gpt-oss-120b`, low reasoning |
+| Conflict check | `openai/gpt-oss-20b`, low reasoning |
 | Temperature | 0 |
-| Seed | Fixed where supported |
-| Output | JSON schema with `strict: true` |
-| Reasoning | Off, unless T-08 shows a benefit |
-| Provider rules | `require_parameters: true`, `zdr: true`, `data_collection: "deny"` |
+| Output | JSON schema with `strict: true`: every field required, `additionalProperties: false`, and `null` for empty values |
+| Size | Each call stays under 8,000 tokens, counting input and output |
 
-Strict mode on Groq needs every field to be required and `additionalProperties: false`. Use `null` for empty values and follow this for both hosts.
-
-**Record on every run:** model, host, prompt versions, graph version, token counts and duration.
+**Record on every run:** models used, prompt versions, graph version, token counts and duration.
 
 ### Model comparison (T-08)
 
-Compare on the 10 development cases only:
-
-1. Qwen3.5-27B, reasoning off
-2. Qwen3.5-27B, reasoning on
-3. Qwen3.8-27B, reasoning off
-
-Choose in this order: fewest false confirmations, then claim recall, then speed, then cost. If results are close, keep Qwen3.5-27B, because Round 1 promised it. Record the result in the decision log.
+Compare on development cases only: the default above, extraction with low reasoning, and extraction with GPT-OSS 120B. Choose by fewest false confirmations, then claim recall, then tokens used. Record the result in the decision log.
 
 ### Cost
 
-OpenRouter listed Qwen3.5-27B at $0.26 per million input tokens and $2.60 per million output tokens on 29 December 2026.
-
-Assuming 9,000 input and 4,000 output tokens per analysis, **one analysis costs about $0.013, and 1,000 cost about $13**. The token counts are an assumption. Replace them with measured values after T-08. Reasoning mode would raise the output count.
+**Free.** The limit is the daily allowance, not money. When it runs out, BriefReady says so and uses limited mode.
 
 ## Step 1: Find vague terms
 
@@ -133,7 +124,7 @@ Example requests must not appear in the evaluation set.
 
 ### Long requests
 
-12,000 characters fits in one call. One study found that models' clarification performance falls sharply as the number of ambiguities rises ([ClarifyCodeBench](https://arxiv.org/abs/2607.00711)). If claim recall on long cases is more than 10 points below short ones, split at paragraph breaks into sections of about 2,500 characters, extract from each, and merge. **Do not build this unless the evaluation shows the need.**
+6,000 characters fits in one call. One study found that models' clarification performance falls sharply as the number of ambiguities rises ([ClarifyCodeBench](https://arxiv.org/abs/2607.00711)). If claim recall on long cases is more than 10 points below short ones, split at paragraph breaks into sections of about 2,500 characters, extract from each, and merge. **Do not build this unless the evaluation shows the need.**
 
 ## Step 3: Locate quotes (Evidence Lock, check 1)
 

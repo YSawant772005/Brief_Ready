@@ -12,7 +12,7 @@ Each entry records a choice, the reason, what was rejected, and what would chang
 | TD-04 | Decision graph in YAML, no Neo4j in Round 2 | Accepted |
 | TD-05 | No embeddings in Round 2 | Accepted |
 | TD-06 | No retrieval (RAG) in Round 2 | Accepted |
-| TD-07 | Qwen3.5-27B on OpenRouter, Qwen3.8-27B on Groq as fallback | Provisional, T-08 |
+| TD-07 | Qwen3.5-27B on OpenRouter, Qwen3.8-27B on Groq as fallback | **Superseded by TD-22** |
 | TD-08 | Questions and brief are built without a model | Accepted |
 | TD-09 | No numeric confidence scores | Accepted |
 | TD-10 | FastAPI and React in one deployable image | Accepted |
@@ -21,12 +21,14 @@ Each entry records a choice, the reason, what was rejected, and what would chang
 | TD-13 | Background task with polling | Accepted |
 | TD-14 | Anonymous workspaces, no accounts | Accepted |
 | TD-15 | No classical NLP library | Accepted |
-| TD-16 | Render and Neon hosting | Provisional, T-05 |
+| TD-16 | Render and Neon hosting, free plans | Provisional, T-05 |
 | TD-17 | Limited mode when the model is unavailable | Accepted |
 | TD-18 | No full graph visualisation in Round 2 | Accepted |
 | TD-19 | Project type is a visible, editable interpretation | Accepted |
 | TD-20 | Reasoning mode off by default | Provisional, T-08 |
 | TD-21 | SQLite locally, PostgreSQL in production | Accepted |
+| TD-22 | Groq's free plan only, with one model per step | Accepted |
+| TD-23 | Saved results for the built-in samples | Accepted |
 
 ---
 
@@ -119,7 +121,7 @@ Each entry records a choice, the reason, what was rejected, and what would chang
 
 ### TD-16: Hosting
 
-**Why.** Render runs one container simply. Its free service sleeps after 15 minutes and takes about a minute to wake, so use the smallest paid size ($7 a month when checked) during judging.
+**Why.** Render runs one container simply. Its free service sleeps after 15 minutes and takes about a minute to wake, so the page says "Waking the server". The owner chose free services only.
 **Rejected.** Hugging Face Spaces, where new Docker spaces now need a paid plan. Vercel, which would mean separating the Python service.
 
 ### TD-17: Limited mode
@@ -146,3 +148,24 @@ Each entry records a choice, the reason, what was rejected, and what would chang
 **Why.** The window is three days. SQLite lets development and tests run without Docker or a network. One `DATABASE_URL` setting switches to PostgreSQL.
 **Amends.** TD-11, which rejected SQLite because free hosts lose local files. That still holds for the deployed site.
 **Rule.** Use only column types and queries that both support, and run the tests once against PostgreSQL before submitting.
+
+### TD-22: Groq's free plan only, with one model per step
+
+**Why.** The owner wants no paid services. Groq's free limits apply **per model**, so three models give three separate allowances.
+
+| Step | Model | Fallback |
+|---|---|---|
+| Extract claims | `qwen/qwen3.8-27b` | `openai/gpt-oss-120b` |
+| Check support | `openai/gpt-oss-120b` | `openai/gpt-oss-20b` |
+| Check conflicts | `openai/gpt-oss-20b` | `openai/gpt-oss-120b` |
+
+**Added benefit.** The checker now comes from a different maker than the extractor, which reduces shared blind spots.
+**Limits when checked on 29 December 2026.** Per model: 10 requests and 8,000 tokens a minute, 100 requests and 200,000 tokens a day. At roughly 5,500 tokens per extraction, that is about 36 analyses a day on Qwen, then the fallback.
+**Consequences.** Requests are limited to 6,000 characters, one analysis runs at a time, and others wait in a queue.
+**Rejected.** OpenRouter, because free use without credit is 50 requests a day and Qwen is not among its free models. Gemini's free tier, because content is used to improve Google's products, which breaks the Round 1 privacy promise. Cerebras, because its trial needs a payment method.
+**Risk.** Qwen3.8 is a preview model that Groq may withdraw at short notice.
+
+### TD-23: Saved results for the built-in samples
+
+**Why.** Judges will press the same three samples, which would use up the free allowance.
+**How.** The first full live result for a sample is stored and reused, and the page says so. Only the built-in sample texts are ever stored this way.

@@ -32,6 +32,7 @@ Base path `/api/v1`. JSON only. FastAPI generates the OpenAPI schema, and the fr
 | PATCH | `/questions/{id}` | Edit, include or exclude | 200 |
 | GET | `/projects/{id}/export` | Brief, questions or checklist as text | 200 |
 | DELETE | `/workspace` | Delete everything and clear the cookie | 204 |
+| GET | `/samples` | The three built-in samples | 200 |
 | GET | `/health` | Process is running | 200 |
 | GET | `/ready` | Database reachable and graph loaded | 200 or 503 |
 
@@ -49,7 +50,7 @@ Base path `/api/v1`. JSON only. FastAPI generates the OpenAPI schema, and the fr
 
 | Field | Rule |
 |---|---|
-| `request_text` | 10 to 12,000 characters after ignoring outer spaces, with at least one letter |
+| `request_text` | 10 to 6,000 characters after ignoring outer spaces, with at least one letter |
 | `title` | Optional, up to 120 |
 | `received_on` | Optional, and not in the future |
 
@@ -284,9 +285,9 @@ Plain text, numbered, with a short greeting and closing the user can edit. Only 
 |---|---|
 | Analyses per workspace | 10 an hour |
 | Analyses per address | 20 an hour |
-| Analyses in total | 200 a day at first. Adjust to the budget. |
+| Analyses in total | 60 a day |
 | Edits per workspace | 120 a minute |
 
-At the estimated $0.013 each, 200 analyses cost about $2.60 a day.
+These protect the free daily allowance. Saved sample results do not count.
 
 Judges may share one office address. Raise the address limit before judging.

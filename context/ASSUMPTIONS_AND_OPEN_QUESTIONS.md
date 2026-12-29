@@ -18,7 +18,7 @@ BriefReady must not hide its assumptions, so neither should its plan.
 | ID | Question | Default if unanswered |
 |---|---|---|
 | Y1 | Leave out Neo4j and embeddings? | **Answered 29 Dec: yes, leave both out** |
-| Y2 | What can be spent on model use and hosting? | Prepaid model credit with a hard cap, and one small paid server during judging |
+| Y2 | What can be spent? | **Answered 29 Dec: nothing. Free services only.** |
 | Y3 | Can you reach five freelancers, developers or designers for short tests? | Assume yes. **Start asking now**, because this is the slowest step. |
 | Y4 | Can someone else label some evaluation cases? | One labeller, stated as a limitation |
 | Y5 | Which AI tools helped make the Round 1 deck? | Left open in the disclosure table |
@@ -28,18 +28,18 @@ BriefReady must not hide its assumptions, so neither should its plan.
 | ID | Assumption | If wrong | Checked by |
 |---|---|---|---|
 | A1 | Requests are in English | Word lists and prompts need extending | User tests |
-| A2 | Most requests fit in 12,000 characters | Longer threads need splitting | User tests |
+| A2 | Most requests fit in 6,000 characters | Longer threads need splitting | User tests |
 | A3 | Web and app projects are the main use | More project types needed | User tests |
 | A4 | Users prefer a few strong questions to a full list | Show more by default | User tests |
-| A5 | Qwen3.5-27B can extract claims well enough | Switch model through configuration | T-08 |
-| A6 | A zero-retention host with structured output stays available for the chosen model | Change host or model. Do not quietly relax privacy. | T-08 |
+| A5 | Qwen3.8-27B can extract claims well enough | Switch model through configuration | T-08 |
+| A6 | Groq keeps these models and its free limits through judging | The other two models act as fallbacks, then limited mode | Watch before judging |
 | A7 | The decision graph reflects what freelancers need | Questions feel generic or wrong | Yash's review in T-11, user tests |
 | A8 | An analysis can finish within about 30 seconds | Improve progress display, or use a faster model | T-08 |
 | A9 | Judges accept a login-free app | Add a shared access code | Q4 |
 
 ## Known weaknesses of this plan
 
-1. **The same model family checks its own claims.** The second check uses a separate prompt with less context, but shared blind spots remain. Rules catch only numbers, dates, money and names.
+1. **Models check models.** Qwen extracts and GPT-OSS checks, so they come from different makers, but both can still share a mistake. Rules catch only numbers, dates, money and names.
 2. **The graph is one author's view.** It was drafted with AI help from general knowledge and has no practitioner review yet.
 3. **Ranking weights are set by hand.** They are transparent and testable, but not learned from data.
 4. **The evaluation set is small.** Thirty cases can show large differences, not small ones. Always report counts next to percentages.

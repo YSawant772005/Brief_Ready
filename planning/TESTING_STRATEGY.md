@@ -73,10 +73,10 @@ For T17, "next Friday" is firm but depends on when it was sent. Without `receive
 | ID | Failure | Expected |
 |---|---|---|
 | F1 | Empty or one-word input | Button stays inactive. The API returns `REQUEST_TOO_SHORT`. |
-| F2 | 12,001 characters | `REQUEST_TOO_LONG`, with the text kept |
+| F2 | 6,001 characters | `REQUEST_TOO_LONG`, with the text kept |
 | F3 | Script tags in the text | Shown as plain text and never run |
 | F4 | Primary model times out | One retry, then the fallback |
-| F5 | Both hosts fail | Limited mode, with nothing Confirmed |
+| F5 | Both models fail | Limited mode, with nothing Confirmed |
 | F6 | Invalid model structure twice | Fallback, then limited mode |
 | F7 | Model invents a quote | Blocked, and listed in the panel |
 | F8 | Support check fails | No item Confirmed beyond the quote's own words |

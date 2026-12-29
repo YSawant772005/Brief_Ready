@@ -73,7 +73,7 @@ Full definitions are in [Solution strategy](../planning/SOLUTION_STRATEGY.md#the
 |---|---|
 | Frontend | React, TypeScript, Vite, Tailwind CSS, Radix primitives, TanStack Query |
 | Backend | Python, FastAPI, Pydantic v2, SQLAlchemy, Alembic |
-| Model | Qwen3.5-27B through OpenRouter; Qwen3.8-27B through Groq as fallback |
+| Model | Groq free plan: Qwen3.8-27B extracts, GPT-OSS 120B checks support, GPT-OSS 20B checks conflicts |
 | Knowledge | Decision graph in YAML, traversed in Python. No graph server in Round 2. |
 | Database | PostgreSQL (Neon hosted, Docker locally) |
 | Deployment | One Docker image on Render serving both API and website |

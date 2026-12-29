@@ -121,7 +121,7 @@ Keep this current. Copy it into the submission.
 |---|---|---|
 | Claude Opus 5.6, in OpenCode | Research, architecture and all documents in `context/` and `planning/`, including the starter decision graph and the visual mockup | Used |
 | Claude Sonnet 5.6 | Writing application code from these plans | Planned |
-| Qwen3.5-27B and Qwen3.8-27B | Analysing requests inside the running product | Planned |
+| Qwen3.8-27B, GPT-OSS 120B and GPT-OSS 20B, on Groq | Analysing requests inside the running product | Planned |
 | Tools used to make the Round 1 deck | Not known to the planner | **Yash to complete** |
 
 ## Working constraints
@@ -131,7 +131,7 @@ Keep this current. Copy it into the submission.
 | One developer | Few moving parts, one deployable unit, one language per layer |
 | No GPU | Hosted model |
 | Client messages are private | Short retention, no request text in logs, providers that do not retain data |
-| Budget not stated | Free or low-cost services, with a daily usage cap |
+| **Free services only** | Groq, Neon and Render free plans, with a daily usage cap |
 | Deadline not stated | Tasks are ordered so that stopping early still leaves a working product |
 
 ## Limits chosen for the product
@@ -140,7 +140,7 @@ These are design choices, not official requirements.
 
 | Limit | Value | Reason |
 |---|---|---|
-| Request length | 10 to 12,000 characters | Covers long threads while keeping cost and speed predictable |
+| Request length | 10 to 6,000 characters | Fits one analysis within the free per-minute allowance |
 | Language | English in Round 2 | Word lists and evaluation cases are English |
 | Project kinds | Website, online shop, web app, mobile app, design-only, and a general fallback | Enough to show context-awareness while remaining reviewable by one person |
 | Retention | 30 days, or immediate deletion by the user | Keeps private data for no longer than needed |

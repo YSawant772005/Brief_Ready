@@ -82,7 +82,7 @@ flowchart LR
 
 - **Build:** nothing.
 - **Why:** rules 1 and 4.
-- **Do:** get the build window in writing, and ask Q2 and Q3. Create OpenRouter, Groq, Neon and Render accounts. Set a spending limit. Turn on zero data retention in Groq. Ask five testers. Review the decision graph.
+- **Do:** get the build window in writing, and ask Q2 and Q3. Create free Groq, Neon and Render accounts. Turn on zero data retention in Groq. Ask five testers. Review the decision graph.
 - **Files:** `context/ASSUMPTIONS_AND_OPEN_QUESTIONS.md`
 - **Test:** a test request to each model host succeeds.
 - **Done when:** the window is confirmed open and recorded with its source.
@@ -341,7 +341,7 @@ flowchart LR
 - **Files:** `main.py`, `services/limits.py`, `Dockerfile`
 - **Depends on:** T-22, T-23
 - **Why:** judges may use the site at any time.
-- **Approach:** the [security table](TECHNICAL_ARCHITECTURE.md#security-and-privacy). Move to the paid Render size before judging, and raise the address limit.
+- **Approach:** the [security table](TECHNICAL_ARCHITECTURE.md#security-and-privacy). Stay on the free Render plan, check the wake-up message, and raise the address limit before judging.
 - **Test:** all failure cases on the public site, 30 runs in a row, and a test from another device and network.
 - **Done when:** sections A, B and D of the acceptance criteria pass on the public link.
 

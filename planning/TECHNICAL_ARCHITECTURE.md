@@ -14,8 +14,9 @@ flowchart LR
     end
     API --> DB[(PostgreSQL<br/>Neon)]
     P --> DB
-    P -->|primary| OR[OpenRouter<br/>Qwen3.5-27B]
-    P -.->|fallback| GQ[Groq<br/>Qwen3.8-27B]
+    P -->|extract| Q[Groq<br/>Qwen3.8-27B]
+    P -->|check support| G1[Groq<br/>GPT-OSS 120B]
+    P -->|check conflicts| G2[Groq<br/>GPT-OSS 20B]
 ```
 
 ## Components
@@ -159,12 +160,13 @@ A run with no progress for 150 seconds is treated as `failed` the next time it i
 | Situation | Response |
 |---|---|
 | One model call | 45-second limit |
-| Timeout, rate limit or server error | Retry once, then switch to the fallback |
+| Timeout or server error | Retry once, then switch to the fallback model |
+| Rate limit | Switch model at once, then wait up to 45 seconds if needed |
 | Invalid structure | Retry once with the validation error, then switch to the fallback |
-| Extraction fails on both hosts | Limited mode |
+| Extraction fails on both models | Limited mode |
 | Support check fails | Items cannot be Confirmed unless their statement uses only words from the quote |
 | Conflict check fails | Use code-found pairs only, all treated as conflicts, with a notice |
-| Whole run | 120-second limit, then limited mode |
+| Whole run | 150-second limit, not counting time in the queue, then limited mode |
 
 ## Backend
 
@@ -210,21 +212,20 @@ flowchart LR
     GH[GitHub] -->|push to main| CI[GitHub Actions<br/>lint, types, tests, build]
     CI -->|pass| RD[Render<br/>Docker web service]
     RD --> NE[(Neon PostgreSQL)]
-    RD --> OR[OpenRouter]
     RD --> GQ[Groq]
 ```
 
 | Stage | Setup |
 |---|---|
 | Local | Vite dev server, FastAPI, and PostgreSQL in Docker |
-| Building | Render free and Neon free |
-| Judging | Smallest paid Render service, to avoid the wake-up delay |
+| Hosted | Render free and Neon free |
+| Judging | The same. The first visit after 15 idle minutes waits about a minute, and the page explains it. |
 
 Put Render and Neon in the same or neighbouring regions. Neon also sleeps when idle, so the first query after a pause is slower.
 
 ### Environment variables
 
-`DATABASE_URL`, `COOKIE_SECRET`, `OPENROUTER_API_KEY`, `GROQ_API_KEY`, `PRIMARY_MODEL`, `FALLBACK_MODEL`, `RUNS_PER_HOUR`, `DAILY_RUN_LIMIT`, `RETENTION_DAYS`, `APP_ENV`.
+`DATABASE_URL`, `COOKIE_SECRET`, `GROQ_API_KEY`, `RUNS_PER_HOUR`, `RUNS_PER_HOUR_PER_ADDRESS`, `DAILY_RUN_LIMIT`, `RETENTION_DAYS`, `APP_ENV`.
 
 Keys exist only on the server. `.env` is ignored by Git, and `.env.example` holds names without values.
 
@@ -238,14 +239,14 @@ Keys exist only on the server. `.env` is ignored by Git, and `.env.example` hold
 | Stolen session | Signed, `HttpOnly`, `Secure`, `SameSite=Lax` cookie |
 | Requests forged by other sites | `SameSite` cookie, JSON-only bodies, and an `Origin` check on changes |
 | Cost abuse | 10 analyses an hour per workspace, 20 per address, and a daily total. Counted in the database. |
-| Oversized input | 12,000 characters, checked on both sides and by a body-size limit |
+| Oversized input | 6,000 characters, checked on both sides and by a body-size limit |
 | Key exposure | Server only, with a secret scan in CI and a spending limit set at the provider |
 | Client data kept too long | 30-day expiry, and delete now for a project or the whole workspace |
-| Provider keeps data | OpenRouter requests set `zdr: true`, `data_collection: "deny"` and `require_parameters: true` |
+| Provider keeps data | Groq does not retain inference data by default. Switch on zero data retention as well. |
 
-**Groq retention.** Groq says it does not keep inference data by default, but may log it for up to 30 days when investigating faults or abuse. Zero retention can be switched on in its data controls. Do that before enabling the fallback.
+**Groq retention.** Groq says it does not keep inference data by default, but may log it for up to 30 days when investigating faults or abuse. Zero retention can be switched on in its data controls. Do that before launch.
 
-**On the page.** Beside the paste box: "Your text is sent to a hosted Qwen model for analysis and deleted from BriefReady after 30 days. Remove passwords and personal details first."
+**On the page.** Beside the paste box: "Your text is sent to Groq, which runs the open models that analyse it, and is deleted from BriefReady after 30 days. Remove passwords and personal details first."
 
 **Addresses.** Store only a keyed hash of an IP address, and only for rate limits. Delete it after 24 hours.
 
