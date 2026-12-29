@@ -175,7 +175,7 @@ A run with no progress for 150 seconds is treated as `failed` the next time it i
 | Framework | FastAPI, with one Uvicorn process |
 | Validation | Pydantic v2 at every boundary, with unknown fields rejected |
 | Database access | SQLAlchemy 2 async with psycopg 3, and Alembic migrations |
-| Model client | The `openai` Python library, which works with both hosts through a base URL |
+| Model client | The `openai` Python library, which works with Groq through a base URL |
 | Configuration | Environment variables, checked at startup |
 | Errors | One error shape, defined in the [API specification](API_SPECIFICATION.md#errors) |
 | Logging | Structured JSON with request id, run id, stage, duration, token counts and model. **Never request text, quotes or prompts.** |

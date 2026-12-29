@@ -153,13 +153,13 @@ flowchart LR
 
 ### T-07: Model client and prompts (M)
 
-- **Build:** one client for both hosts, and three versioned prompts.
+- **Build:** one Groq client with a fallback model per step, and three versioned prompts.
 - **Why:** keeps model details in one place.
 - **Files:** `llm/client.py`, `llm/prompts/extract_v1.md`, `support_v1.md`, `conflict_v1.md`
 - **Depends on:** T-02
 - **Approach:** time limits, one retry, fallback, privacy settings, and counts without text. Save sample responses for tests.
 - **Test:** simulated timeout, 429, 500 and invalid output each follow the [retry table](TECHNICAL_ARCHITECTURE.md#time-limits-and-retries). Logs contain no request text.
-- **Done when:** a real call returns a valid extraction from each host.
+- **Done when:** a real call returns valid output from each of the three models.
 
 ### T-08: Choose the model (M, with Yash)
 
