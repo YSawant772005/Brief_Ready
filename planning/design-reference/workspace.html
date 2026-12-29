@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BriefReady: Review screen design reference</title>
+<!-- Static design reference with hand-written sample data. No analysis happens here. Not application code. -->
+<style>
+:root{
+  --ink:#14213D;--muted:#55637A;--canvas:#F6F8FA;--surface:#FFF;--line:#D5DCE5;--primary:#1E3A8A;
+  --confirmed:#0B6E4F;--confirmed-bg:#E7F4EE;--unclear:#8A5300;--unclear-bg:#FDF3DC;
+  --missing:#A3213F;--missing-bg:#FCECEF;--conflict:#6B2FA0;--conflict-bg:#F3ECFA;
+  --ui:"Public Sans","Segoe UI",system-ui,sans-serif;--client:"Source Serif 4",Georgia,serif;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--canvas);color:var(--ink);font:15px/1.5 var(--ui)}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:2px solid var(--primary);outline-offset:2px}
+.ref{background:var(--ink);color:#fff;font-size:13px;padding:6px 24px}
+.top{display:flex;align-items:center;gap:24px;padding:0 24px;height:56px;background:var(--surface);border-bottom:1px solid var(--line)}
+.brand{font-weight:700;font-size:17px;margin-right:auto}
+.link{background:none;border:0;padding:4px 0;color:var(--primary);font-weight:600}
+.link:hover{text-decoration:underline}
+.head{padding:24px 24px 0;background:var(--surface);border-bottom:1px solid var(--line)}
+.head-row{display:flex;flex-wrap:wrap;gap:8px 32px;align-items:baseline}
+h1{font-size:24px;line-height:1.25;margin:0}
+.counts{margin:8px 0 0}.counts strong{font-weight:650}
+.type{margin:2px 0 0;color:var(--muted)}
+.tabs{display:flex;gap:24px;margin-top:16px}
+.tabs button{background:none;border:0;border-bottom:3px solid transparent;padding:8px 0 10px;color:var(--muted);font-weight:600}
+.tabs [aria-selected=true]{color:var(--ink);border-color:var(--primary)}
+main{display:grid;grid-template-columns:minmax(0,42fr) minmax(0,58fr);max-width:1440px;margin:0 auto}
+.request{padding:32px;border-right:1px solid var(--line)}
+.sheet{position:sticky;top:24px;background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:32px}
+h2{font-size:17px;margin:0 0 12px}
+.words{font:17px/2 var(--client);margin:0}
+.mark[data-i]{cursor:pointer}.mark{font:inherit;display:inline;background:none;border:0;padding:1px 0;color:inherit;text-align:left;
+  text-decoration-line:underline;text-decoration-thickness:2px;text-underline-offset:5px}
+.mark.c{text-decoration-color:var(--confirmed)}
+.mark.u{text-decoration-color:var(--unclear);text-decoration-style:dashed}
+.mark.x{text-decoration-color:var(--conflict);text-decoration-style:double}
+.mark.on.c{background:var(--confirmed-bg)}.mark.on.u{background:var(--unclear-bg)}.mark.on.x{background:var(--conflict-bg)}
+.key{display:flex;flex-wrap:wrap;gap:4px 20px;margin:24px 0 0;padding:16px 0 0;border-top:1px solid var(--line);list-style:none;font-size:13px;color:var(--muted)}
+.key span{color:var(--ink)}
+.findings{padding:32px}
+section+section{margin-top:40px}
+.item{padding:14px 12px;border-top:1px solid var(--line)}
+.item:last-of-type{border-bottom:1px solid var(--line)}
+.item.on{background:var(--surface);box-shadow:inset 3px 0 0 var(--primary)}
+.item-top{display:flex;gap:12px;align-items:flex-start;justify-content:space-between}
+.item p{margin:0}.statement{font-weight:600}
+.tag{flex:none;font-size:13px;font-weight:600;border-radius:4px;padding:1px 8px}
+.tag.c{color:var(--confirmed);background:var(--confirmed-bg)}.tag.u{color:var(--unclear);background:var(--unclear-bg)}
+.tag.m{color:var(--missing);background:var(--missing-bg)}.tag.x{color:var(--conflict);background:var(--conflict-bg)}
+.quote{font:16px/1.5 var(--client);background:none;border:0;padding:2px 0;text-align:left;display:block}
+.quote:hover{text-decoration:underline}
+.why{color:var(--muted);font-size:14px}
+.actions{display:flex;flex-wrap:wrap;gap:4px 20px;margin-top:4px}
+.clash{background:var(--conflict-bg);border-radius:8px;padding:16px;margin-bottom:12px}
+.clash.on{box-shadow:inset 0 0 0 2px var(--conflict)}
+.btn{background:var(--primary);color:#fff;border:0;border-radius:6px;padding:8px 16px;font-weight:600;margin-top:12px}
+.btn:hover{background:#172E6E}
+@media(max-width:1099px){main{grid-template-columns:minmax(0,1fr)}.request{border:0;padding:16px}.sheet{position:static;padding:20px}.findings{padding:16px}}
+@media(max-width:480px){.top,.head{padding-left:16px;padding-right:16px}.top{gap:16px}.link,.quote,.tabs button{min-height:44px}}
+</style>
+</head>
+<body>
+<div class="ref">Design reference with sample data. Nothing here is analysed.</div>
+<header class="top"><span class="brand">BriefReady</span><button class="link">Projects</button><button class="link">New request</button></header>
+<div class="head">
+  <div class="head-row"><h1>Modern Crumb website</h1></div>
+  <p class="counts"><strong>5</strong> confirmed, <strong>5</strong> unclear, <strong>19</strong> missing. <strong>4 key decisions are still open.</strong></p>
+  <p class="type">Treated as an online shop. <button class="link">Change</button></p>
+  <div class="tabs" role="tablist"><button role="tab" aria-selected="true">Review</button><button role="tab" aria-selected="false">Questions</button><button role="tab" aria-selected="false">Brief</button></div>
+</div>
+<main>
+  <div class="request"><div class="sheet">
+    <h2>The request</h2>
+    <p class="words">Hi, <span role="button" tabindex="0" class="mark c" data-i="site">I need a website for my bakery, Modern Crumb.</span> It <span role="button" tabindex="0" class="mark u" data-i="look">should look modern</span> and have 5 pages. <span role="button" tabindex="0" class="mark c" data-i="order">Customers should be able to order cakes online</span> and <span role="button" tabindex="0" class="mark x" data-i="pay">pay by card on the site</span>. <span role="button" tabindex="0" class="mark u" data-i="blog">Maybe a blog later.</span> <span role="button" tabindex="0" class="mark c" data-i="photos">My nephew will send the photos.</span> <span role="button" tabindex="0" class="mark c" data-i="budget">Budget is ₹40,000.</span> <span role="button" tabindex="0" class="mark c" data-i="pages">Actually 3 pages is enough to start.</span> <span role="button" tabindex="0" class="mark u" data-i="date">We need it ASAP.</span> Also <span role="button" tabindex="0" class="mark x" data-i="pay">no online payments for now</span>, <span role="button" tabindex="0" class="mark u" data-i="pickup">cash on pickup is fine</span>.</p>
+    <ul class="key" aria-label="Key"><li><span class="mark c">Solid</span> confirmed</li><li><span class="mark u">Dashed</span> unclear</li><li><span class="mark x">Double</span> conflict</li></ul>
+  </div></div>
+  <div class="findings">
+    <section><h2>Needs an answer</h2>
+      <div class="clash" data-f="pay"><div class="item-top"><p class="statement">Can customers pay online?</p><span class="tag x">⇄ Conflict</span></div>
+        <button class="quote" data-i="pay">“pay by card on the site”</button><button class="quote" data-i="pay">“no online payments for now”</button>
+        <p class="why">These two lines disagree, and nothing shows that one replaces the other.</p><button class="btn">Settle this</button></div>
+      <div class="item" data-f="look"><div class="item-top"><p class="statement">The website should look modern.</p><span class="tag u">? Unclear</span></div><button class="quote" data-i="look">“should look modern”</button><p class="why">“Modern” can mean different things to different people.</p><div class="actions"><button class="link">Edit</button><button class="link">Mark as confirmed</button><button class="link">Dismiss</button></div></div>
+      <div class="item" data-f="date"><div class="item-top"><p class="statement">The work is needed as soon as possible.</p><span class="tag u">? Unclear</span></div><button class="quote" data-i="date">“We need it ASAP”</button><p class="why">“ASAP” is not a date.</p></div>
+      <div class="item" data-f="blog"><div class="item-top"><p class="statement">A blog may be wanted.</p><span class="tag u">? Unclear</span></div><button class="quote" data-i="blog">“Maybe a blog later”</button><p class="why">Tentative wording.</p></div>
+      <div class="item" data-f="pickup"><div class="item-top"><p class="statement">Delivery or collection</p><span class="tag u">? Unclear</span></div><button class="quote" data-i="pickup">“cash on pickup is fine”</button><p class="why">Pickup is mentioned, but delivery is not settled.</p></div>
+    </section>
+    <section><h2>Confirmed</h2>
+      <div class="item" data-f="site"><div class="item-top"><p class="statement">A website for the Modern Crumb bakery.</p><span class="tag c">✓ Confirmed</span></div><button class="quote" data-i="site">“I need a website for my bakery, Modern Crumb”</button></div>
+      <div class="item" data-f="pages"><div class="item-top"><p class="statement">The website needs 3 pages to start.</p><span class="tag c">✓ Confirmed</span></div><button class="quote" data-i="pages">“Actually 3 pages is enough to start”</button><p class="why">Replaces “5 pages”.</p></div>
+      <div class="item" data-f="order"><div class="item-top"><p class="statement">Customers can order cakes online.</p><span class="tag c">✓ Confirmed</span></div><button class="quote" data-i="order">“Customers should be able to order cakes online”</button></div>
+      <div class="item" data-f="photos"><div class="item-top"><p class="statement">The client's nephew will send the photos.</p><span class="tag c">✓ Confirmed</span></div><button class="quote" data-i="photos">“My nephew will send the photos”</button></div>
+      <div class="item" data-f="budget"><div class="item-top"><p class="statement">The budget is ₹40,000.</p><span class="tag c">✓ Confirmed</span></div><button class="quote" data-i="budget">“Budget is ₹40,000”</button></div>
+    </section>
+    <section><h2>Missing</h2>
+      <div class="item"><div class="item-top"><p class="statement">Main purpose</p><span class="tag m">○ Missing</span></div><p class="why">The message doesn't say what the site should achieve.</p></div>
+      <div class="item"><div class="item-top"><p class="statement">Who writes the text</p><span class="tag m">○ Missing</span></div><p class="why">Only photos are mentioned.</p></div>
+      <div class="item"><div class="item-top"><p class="statement">Number of products</p><span class="tag m">○ Missing</span></div><p class="why">Asked because customers will order online.</p></div>
+      <div class="item"><div class="item-top"><p class="statement">Who supplies product names and prices</p><span class="tag m">○ Missing</span></div></div>
+      <div class="item"><div class="item-top"><p class="statement">Everything the site must do</p><span class="tag m">○ Missing</span></div></div>
+      <div class="item"><div class="item-top"><p class="statement">How the client will judge it finished</p><span class="tag m">○ Missing</span></div></div>
+      <button class="link" style="margin-top:12px">Show 13 smaller decisions</button>
+    </section>
+  </div>
+</main>
+<script>
+document.addEventListener("click",e=>{const b=e.target.closest("[data-i]");if(!b)return;const id=b.dataset.i;
+document.querySelectorAll(".on").forEach(n=>n.classList.remove("on"));
+document.querySelectorAll('.mark[data-i="'+id+'"],[data-f="'+id+'"]').forEach(n=>n.classList.add("on"));
+const t=b.classList.contains("mark")?document.querySelector('[data-f="'+id+'"]'):document.querySelector('.mark[data-i="'+id+'"]');
+t.scrollIntoView({block:"nearest"})});
+document.addEventListener("keydown",e=>{if((e.key==="Enter"||e.key===" ")&&e.target.matches(".mark[data-i]")){e.preventDefault();e.target.click()}});
+</script>
+</body>
+</html>
