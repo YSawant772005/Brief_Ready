@@ -3,7 +3,7 @@
 **Read this first if you are continuing this project in a new session.**
 
 Written: 29 December 2026 (evening IST) by the OpenCode session that built the Round 2 application.
-Repo: `C:\Users\Dell\Brief_Ready` · Branch: `handoff/round2-continue` (branched from `main` at `98332e2`, plus one eval lint-fix commit and this document).
+Repo: `C:\Users\Dell\Brief_Ready` · GitHub: `https://github.com/YSawant772005/Brief_Ready` (**public**) · Branches: `main` and `handoff/round2-continue`, both pushed and at the same commit (the tip of `handoff/round2-continue`; `main` was fast-forwarded to it). CI is green.
 Owner: **Yash Ramesh Sawant**, Team **HAT-TRICK** (solo). Only Yash submits the Round 2 form.
 
 ---
@@ -32,7 +32,7 @@ paste one vague client message -> evidence-backed **Confirmed / Unclear / Missin
 
 ## 2. What is finished and verified
 
-All numbers below were measured locally on 29 December 2026 on this branch/machine. Nothing below is deployed or pushed yet.
+All numbers below were measured on 29 December 2026, locally on this machine and again in GitHub Actions CI (run `52470679288`, commit `259548a`: all three jobs passed). **Nothing is deployed yet.**
 
 | Area | State | Measured locally | How to re-run |
 |---|---|---|---|
@@ -40,7 +40,7 @@ All numbers below were measured locally on 29 December 2026 on this branch/machi
 | Frontend app | Done | `npm run lint` clean; `npm run typecheck` clean; **21 tests passed** in 5 files; `npm run build` succeeds | `cd frontend`, see section 10 |
 | Browser tests | Done | **3 Playwright tests passed** (Chromium, offline limited mode) | `cd frontend; npx playwright test` |
 | Evaluation harness | Code done, **never run live** | **7 unit tests passed**; `ruff check` / `format --check` clean on `eval/` | `backend\.venv\Scripts\python -m pytest eval\tests -q -p no:warnings` |
-| Deployment files | Written, **never executed** | `Dockerfile`, `.dockerignore`, `render.yaml`, `.github/workflows/ci.yml` committed. Docker daemon not running locally; repo not pushed, so CI has never run on GitHub | see sections 5 and 6 |
+| Deployment files | Written, **never executed** | `Dockerfile`, `.dockerignore`, `render.yaml`, `.github/workflows/ci.yml` committed. Docker daemon not running locally. **CI is green on GitHub** (run `52470679288`, commit `259548a`): Backend checks, Frontend checks and Browser tests all passed | see sections 5 and 6 |
 | Live model calls | **Blocked** | No `.env` / `GROQ_API_KEY` on this machine yet | see section 3 |
 | Evaluation results | **None** | 4 draft dev cases exist, all `reviewed_by: null` | see section 5 |
 | Deployment | **Not created** | No Neon or Render account yet | see section 6 |
@@ -55,9 +55,12 @@ All numbers below were measured locally on 29 December 2026 on this branch/machi
 - **Evaluation harness** (`eval/`): case validator, scoring, live runner, single-prompt baseline, 4 draft dev cases, 7 unit tests.
 - **Docs**: `README.md` rewritten with architecture, model/library/service licences, AI disclosure, changes since Round 1, limits, privacy, Round 3 names, run/test/deploy instructions. `planning/IMPLEMENTATION_TRACKER.md` and the AI disclosure in `context/REQUIREMENTS_AND_CONSTRAINTS.md` updated truthfully.
 
-### Commits on `main` (newest first)
+### Commits (newest first; `main` and `handoff/round2-continue` share this line)
 
 ```
+259548a T-05: list httpx in dev requirements (openai 3.x brings httpx2, CI could not collect tests)
+85a88b7 Handoff: record Round 2 status, blockers and next steps on a new branch
+e98661d T-23: fix eval lint and formatting, check eval formatting in CI
 98332e2 Docs: update README, AI disclosure and tracker for the Round 2 build
 a9ba5e3 T-23: add evaluation validator, scoring, live runner and draft dev cases
 a53dcf6 T-01/T-05: add Docker image, Render blueprint, CI and Playwright browser tests
@@ -69,12 +72,16 @@ aa1641d T-04: build the evidence-checking pipeline with conflict natures and que
 fd5d8fa Tracker: correct the orchestrator model
 ```
 
-On branch `handoff/round2-continue`:
+The `259548a` commit fixes the only CI failure so far: `openai==3.76.1` depends on `httpx2`, not `httpx`, so the tests' `import httpx` failed during collection on a clean GitHub runner (it passed locally only because `httpx` happened to be installed). `httpx==0.29.0` is now in `backend/requirements-dev.txt`. **Keep test-only imports listed in `requirements-dev.txt`.**
 
-```
-e98661d T-23: fix eval lint and formatting, check eval formatting in CI
-(this commit) Handoff: record Round 2 status, blockers and next steps
-```
+After this handoff was first written, `main` was fast-forwarded from `98332e2` to the branch tip so CI (which triggers on pushes to `main`) could verify the complete line, including the eval lint fixes and the `httpx` fix. Both branches now point to the same commit. Earlier commits `e98661d`/`85a88b7` had been pushed before the ff; their hashes did not change.
+
+CI history so far:
+
+| Run | Commit | Result |
+|---|---|---|
+| [52470237923](https://github.com/YSawant772005/Brief_Ready/actions/runs/52470237923) | `98332e2` | **Failed**: Frontend passed; Backend pytest failed at collection (missing `httpx`); Browser skipped |
+| [52470679288](https://github.com/YSawant772005/Brief_Ready/actions/runs/52470679288) | `259548a` | **Passed**: Backend checks, Frontend checks, Browser tests all succeeded (29 Dec 2026, 07:12–07:13 UTC) |
 
 ---
 
@@ -89,7 +96,7 @@ e98661d T-23: fix eval lint and formatting, check eval formatting in CI
      .\.venv\Scripts\python -c "from app.config import get_settings; k=get_settings().groq_api_key; print('key set:', bool(k and k.get_secret_value().strip()))"
      ```
 2. **Create free Neon and Render accounts** (GitHub sign-in is easiest). If either asks for a card, **stop and tell Yash**.
-3. **Push this repository to GitHub** `https://github.com/YSawant772005/Brief_Ready.git` and confirm the repo is **public** (G1 requirement). See section 6 step 1.
+3. ~~Push the repository to GitHub and confirm it is public~~ — **Done** (29 Dec 2026): `https://github.com/YSawant772005/Brief_Ready` is public (`visibility: public`, `private: false` via the unauthenticated GitHub API), `main` and `handoff/round2-continue` are pushed, and CI passed on `259548a`. Yash only needs to push later commits.
 4. **Confirm the deadline wording with the organisers** (Friday 1 Jan vs Thursday 31 Dec). Until clarified, work to Thursday 31 December 2026, 10:00 AM IST.
 5. **Confirm the three Round 3 names** (`Client Answer Link`, `Two Readings`, `Living Brief`) are final, because C5 requires the exact same wording in the Google Form, README and PDF.
 6. **Review the AI-written evaluation cases** (`reviewed_by: null`) and set `reviewed_by` only for cases he has really checked.
@@ -101,7 +108,7 @@ Check whether `.env` exists right now:
 Test-Path C:\Users\Dell\Brief_Ready\.env
 ```
 
-As of this handoff: `.env` does **not** exist. `gh` CLI is not installed on this machine. `origin` is configured; `git ls-remote origin` returned no refs (repo empty or auth not yet done).
+As of this handoff: `.env` does **not** exist. `gh` CLI is not installed on this machine. `origin` is `https://github.com/YSawant772005/Brief_Ready.git`; both `main` and `handoff/round2-continue` are pushed with `GIT_TERMINAL_PROMPT=0` / `GCM_INTERACTIVE=never` working non-interactively from this machine. If a future push asks for credentials, ask Yash to run `git push` himself and report the exact error.
 
 ---
 
@@ -206,7 +213,7 @@ Have Yash complete `https://forms.gle/2hFyNPk3v1SWsS3w9` with: working live link
 
 ## 5. Deployment runbook (free stack, no cards)
 
-1. **Push to GitHub as a public repo.** Remote is `origin https://github.com/YSawant772005/Brief_Ready.git`, branch `main` (and this handoff branch). If push fails with auth/network error, report the exact error to Yash; ask him to run `git push -u origin main` (and `git push -u origin handoff/round2-continue`) from his own terminal. Check the repo is public on GitHub. A push to `main` triggers `.github/workflows/ci.yml` (backend, frontend, browser jobs). Browser job installs `backend/requirements.txt`, runs `npx playwright install --with-deps chromium`, downloads the built `frontend/dist` artifact, and runs `npx playwright test`; it auto-detects `../backend/.venv/Scripts/python.exe` locally, else `PYTHON` env var, else `python`.
+1. **GitHub — already done.** The repository is public at `https://github.com/YSawant772005/Brief_Ready.git` and CI is green at `259548a` (see section 2). Remote is `origin`, branches `main` and `handoff/round2-continue`. Any push to `main` triggers `.github/workflows/ci.yml` (backend, frontend, browser jobs). If a push fails with an auth/network error, report the exact error to Yash and ask him to run `git push` from his own terminal. Browser job installs `backend/requirements.txt`, runs `npx playwright install --with-deps chromium`, downloads the built `frontend/dist` artifact, and runs `npx playwright test`; it auto-detects `../backend/.venv/Scripts/python.exe` locally, else `PYTHON` env var, else `python`.
 2. **Neon:** create a free project, copy the PostgreSQL connection string. App rewrites it to `postgresql+psycopg://`; tables are created at startup by `metadata.create_all` (no Alembic migrations yet).
 3. **Groq:** create the API key (put it in local `.env` first for step 1), enable Zero Data Retention.
 4. **Render:** New -> Blueprint, pick the repo. `render.yaml` defines a free Docker web service with `healthCheckPath: /api/v1/health`, requires `GROQ_API_KEY` and `DATABASE_URL` (`sync: false`), and generates `COOKIE_SECRET`. **Do not add a second worker or change the start command** — the queue, limits, per-loop semaphores and run bookkeeping live in process memory. One Uvicorn worker serves both the API and the built React app on `$PORT`.
@@ -221,8 +228,8 @@ Have Yash complete `https://forms.gle/2hFyNPk3v1SWsS3w9` with: working live link
 Form: `https://forms.gle/2hFyNPk3v1SWsS3w9` — only Yash submits, once.
 
 - [ ] Live URL works without sign-in (private window).
-- [ ] GitHub repo is public and `main` contains the final code, README and docs.
-- [ ] CI is green on GitHub (or failures are disclosed honestly).
+- [x] GitHub repo is public and `main` contains the current code, README and docs (verified 29 Dec 2026; re-check after final commits).
+- [x] CI is green on GitHub at commit `259548a` — [run 52470679288](https://github.com/YSawant772005/Brief_Ready/actions/runs/52470679288), all three jobs passed (re-check after final commits).
 - [ ] Updated PDF uploaded to Google Drive, shared "Anyone with the link" -> Viewer, link opens in a private window.
 - [ ] PDF describes only live features; included in PDF: live link, repo link, tech details, libraries/tools with licences, AI disclosure, changes from original plan and why, what does not work yet, real measured results, Round 3 names.
 - [ ] Team HAT-TRICK, leader Yash Ramesh Sawant, leader email match Round 1.
@@ -371,8 +378,9 @@ Notes:
 - **Sample cache needs warming by real runs** after prompts are final; do not seed the database by hand.
 - **Changing prompt text requires bumping `VERSIONS`** in `backend/app/llm/prompts/__init__.py`; the sample `cache_key` and eval cache key include it.
 - **Model IDs on Groq may change.** Verify `qwen/qwen3.8-27b`, `openai/gpt-oss-120b`, `openai/gpt-oss-20b` exist on the Groq free plan and check their model cards for licences before the final PDF. If a model ID changed, update `.env.example`, README and `backend/app/config.py` defaults together.
-- **GitHub repo must be public.** `git ls-remote origin` returned nothing at handoff time; pushing may require Yash's GitHub credentials/browser auth. If push fails, report the exact error rather than guessing.
-- **CI has never run.** Confirm all three jobs (backend incl. eval lint/tests, frontend, browser) pass on GitHub; the browser job installs system deps with `--with-deps chromium` on Ubuntu.
+- **GitHub repo is public and pushed** (`visibility: public`), with CI green at `259548a` (run `52470679288`). If a future push fails, report the exact error rather than guessing. The repo was verified public through the unauthenticated GitHub API and the Actions page opens signed out.
+- **CI lesson:** `openai==3.76.1` depends on `httpx2`, not `httpx`. Tests import `httpx` directly (ASGI transport + fake 429 responses), so `httpx==0.29.0` must stay in `backend/requirements-dev.txt`; without it pytest fails at collection with exit code 2 on a clean runner. When adding a test dependency, add it to `requirements-dev.txt`, not just your local venv.
+- **CI triggers on pushes to `main` and on pull requests only**; pushing `handoff/round2-continue` alone does not run it. Both branches currently point to the same commit; keep them in sync (or merge) when committing more work, since the job runs on `main`.
 - **Docker image never built locally.** Render's build is the first real test.
 - **Deadline wording discrepancy** — confirm with organisers; default to Thursday 31 December 2026, 10:00 AM IST.
 - **Round 3 names** — `Client Answer Link`, `Two Readings`, `Living Brief` are the recommended wording from `planning/ROUND3_ROADMAP.md`; Yash has not explicitly confirmed them as final. C5 (15 pts) checks identical wording in Form, README and PDF.
@@ -385,4 +393,4 @@ Notes:
 
 ## 12. One-line summary for a brand-new session
 
-BriefReady's Round 2 app, tests, deployment files and eval harness are built and locally green (backend 83, frontend 21, browser 3, eval 7), on branch `handoff/round2-continue`. Nothing is live or pushed. Yash must create `.env` with `GROQ_API_KEY` (plus Neon/Render accounts, no cards), push the repo public, and confirm the deadline and Round 3 names. Then: run live smoke tests and tune prompts, write remaining eval cases (dev 4/10, heldout 0/20, conflicts 0/24, planted false claims 0/20), run and commit real eval results, deploy to Render, verify on the live URL, update README/tracker/acceptance criteria with real numbers, and have Yash submit the Google Form once with identical Round 3 names in Form, README and PDF.
+BriefReady's Round 2 app, tests, deployment files and eval harness are built and green locally and in CI (backend 83, frontend 21, browser 3, eval 7; all three GitHub jobs passed at `259548a`), pushed to the public repo `https://github.com/YSawant772005/Brief_Ready` on `main` and `handoff/round2-continue`. Nothing is deployed and no live model call has run. Yash must create `.env` with `GROQ_API_KEY` and create Neon/Render accounts (no cards), and confirm the deadline and Round 3 names. Then: run live smoke tests and tune prompts, write remaining eval cases (dev 4/10, heldout 0/20, conflicts 0/24, planted false claims 0/20), run and commit real eval results, deploy to Render, verify on the live URL, update README/tracker/acceptance criteria with real numbers, and have Yash submit the Google Form once with identical Round 3 names in Form, README and PDF.

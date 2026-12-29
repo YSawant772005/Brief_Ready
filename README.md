@@ -10,13 +10,14 @@ Built for **Round 2 (CodeOfDuty Hackathon, 29 December 2026)** by **Team HAT-TRI
 
 ## Status
 
-Round 2 build in progress.
+Round 2 code is built, tested locally, pushed to the public repository and passing CI. **Not yet deployed, and no live model run has been recorded yet.**
 
-- **Backend:** complete, `83 passed` locally with `ruff check` and `ruff format --check` clean.
-- **Frontend:** complete, `21 passed` unit/component tests, `lint`, `typecheck` and `build` clean.
-- **Browser tests:** 3 Playwright tests pass locally against the built app in offline limited mode.
-- **Deployment files:** `Dockerfile`, `render.yaml` and the GitHub Actions CI workflow are committed. Not yet deployed.
-- **Live model calls / evaluation:** no live Groq run has been recorded yet because no `GROQ_API_KEY` has been placed in `.env` yet. Evaluation cases are AI-written and need Yash's review.
+- **Backend:** complete, `83 passed` locally and in CI, with `ruff check` and `ruff format --check` clean.
+- **Frontend:** complete, `21 passed` unit/component tests locally and in CI, with `lint`, `typecheck` and `build` clean.
+- **Browser tests:** 3 Playwright tests pass locally and in CI against the built app in offline limited mode.
+- **CI:** GitHub Actions passes all three jobs (Backend checks, Frontend checks, Browser tests) on `main` at commit `259548a` — [run 52470679288](https://github.com/YSawant772005/Brief_Ready/actions/runs/52470679288), 29 December 2026. The backend job also lints, formats-checks and tests `eval/` (7 tests).
+- **Deployment files:** `Dockerfile` and `render.yaml` are committed. Not yet deployed; the Docker image has not been built locally because Docker Desktop was not running.
+- **Live model calls / evaluation:** no live Groq run has been recorded yet because no `GROQ_API_KEY` has been placed in `.env` yet. Evaluation cases are AI-written and need Yash's review; the harness is ready (`eval/README.md`) but no evaluation numbers exist.
 
 ## The three signature features
 
@@ -122,6 +123,7 @@ Model IDs and licences should be checked on the Groq model page before submissio
 | Backend | psycopg | LGPL-3.0 |
 | Backend (dev) | pytest, ruff, mypy | MIT |
 | Backend (dev) | pytest-asyncio, types-PyYAML | Apache-2.0 |
+| Backend (dev) | httpx | BSD-3-Clause |
 | Backend (dev) | hypothesis | MPL-2.0 |
 | Frontend | React, React DOM, React Router, TanStack Query, Radix UI | MIT |
 | Frontend | Tailwind CSS, Vite, Vitest, jsdom, ESLint, typescript-eslint, globals, eslint-plugin-react-hooks | MIT |
@@ -242,19 +244,19 @@ npx playwright install chromium   # once
 npm run test:e2e                  # builds/starts the backend in offline limited mode; expects dist built
 ```
 
-**Measured locally on 29 December 2026:** backend 83 passed; frontend 21 passed; Playwright 3 passed (Chromium). GitHub Actions CI (`.github/workflows/ci.yml`) runs backend checks, frontend checks, and browser tests; it has not yet run on GitHub because the repository has not been pushed.
+**Measured locally on 29 December 2026:** backend 83 passed; frontend 21 passed; Playwright 3 passed (Chromium); `eval/` 7 passed. **In CI on 29 December 2026** (commit `259548a`, [run 52470679288](https://github.com/YSawant772005/Brief_Ready/actions/runs/52470679288)): Backend checks, Frontend checks and Browser tests all passed. The first CI run failed because `httpx` was missing from `requirements-dev.txt` (the openai SDK depends on `httpx2` instead); that is fixed.
 
 Playwright tests cover the minimum-input home screen, a full paste → review → brief → Markdown download flow in limited mode, and a 360px viewport check.
 
 ## Evaluation
 
-The evaluation harness lives in `eval/` and will compare BriefReady against a single-prompt LLM baseline on labelled cases. **No results exist yet.** Draft cases are in `eval/cases/dev/` and are explicitly marked `reviewed_by: null` until Yash reviews them.
+The evaluation harness lives in `eval/` and compares BriefReady against a single-prompt LLM baseline on labelled cases. See `eval/README.md` for how to run it. **No results exist yet.** Draft cases are in `eval/cases/dev/` (4 cases) and are explicitly marked `reviewed_by: null` until Yash reviews them.
 
 ## Deployment (free stack)
 
 1. Create a free **Neon** project and copy the PostgreSQL connection string (`DATABASE_URL`).
-2. Create a free **Groq** API key at console.groq.com and enable Zero Data Retention.
-3. Push the repository to GitHub as a **public** repo.
+2. Create a free **Groq** API key at console.groq.com and enable Zero Data Retention, and put it in `.env` locally first.
+3. The repository is already pushed to GitHub as a **public** repo (`https://github.com/YSawant772005/Brief_Ready`). Push any new commits to `main` before deploying.
 4. In Render: **New → Blueprint**, pick the repo. `render.yaml` asks for `GROQ_API_KEY` and `DATABASE_URL` and generates `COOKIE_SECRET`. Do not change the start command or add a second worker.
 5. Open the deployed URL in a private window; confirm `/api/v1/ready` returns `model_key_configured: true`; run the bakery sample and confirm the saved-result notice on the second run.
 6. Replace the sample cache only by a real live run: never paste a fake result into the database.
@@ -266,7 +268,7 @@ backend/            FastAPI app, tests, requirements, pyproject.toml
 frontend/           React + Vite app, unit tests, Playwright e2e/
 eval/               evaluation cases (draft) and harness
 context/            requirements, problem analysis, decisions (planning phase)
-planning/           architecture, plan, tracker, acceptance criteria, Round 3 roadmap
+planning/           architecture, plan, tracker, acceptance criteria, Round 3 roadmap, HANDOFF.md
 docs/reference/     organiser PDFs (not committed)
 Dockerfile, render.yaml, .github/workflows/ci.yml
 ```

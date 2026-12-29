@@ -41,7 +41,7 @@ These block release.
 - [ ] **D1** 30 evaluation runs in a row finish without `failed`.
 - [ ] **D2** With both model hosts blocked, limited mode appears and confirms nothing.
 - [ ] **D3** All 12 failure cases behave as specified.
-- [ ] **D4** Unit, integration and browser tests pass in CI.
+- [x] **D4** Unit, integration and browser tests pass in CI. Verified 29 Dec 2026: Backend checks (83 + 7 eval tests), Frontend checks (21 tests + build) and Browser tests (Playwright) all passed at commit `259548a` — [run 52470679288](https://github.com/YSawant772005/Brief_Ready/actions/runs/52470679288).
 - [ ] **D5** Every status rule and graph check has a test.
 - [ ] **D6** Evaluation results are committed with their version details.
 - [ ] **D7** No request text appears in logs.
@@ -63,11 +63,11 @@ These block release.
 
 ## G. Submission items
 
-- [ ] **G1** The repository opens for someone who is signed out.
+- [x] **G1** The repository opens for someone who is signed out. Verified 29 Dec 2026: unauthenticated GitHub API reports `visibility: public`, `private: false`, and the Actions page is readable signed out — https://github.com/YSawant772005/Brief_Ready.
 - [ ] **G2** The deployed link works from another network and device.
 - [ ] **G3** Architecture and main decisions are explained.
 - [ ] **G4** APIs, models, datasets, libraries, templates and services are listed with licences.
-- [ ] **G5** AI assistance is disclosed.
+- [x] **G5** AI assistance is disclosed. Verified 29 Dec 2026: "AI disclosure" table in `README.md`; same record in `context/REQUIREMENTS_AND_CONSTRAINTS.md` and `planning/HANDOFF.md` section 10. Yash still has to confirm the exact session model name and Round 1 deck tools.
 - [ ] **G6** Contributions are stated.
 - [ ] **G7** Known limits are stated.
 

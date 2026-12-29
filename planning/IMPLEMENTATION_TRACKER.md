@@ -2,7 +2,7 @@
 
 The real state of the build. **"Done" means built, tested and committed.** Update it whenever a phase changes.
 
-Last updated: 29 December 2026 (Round 2 build session 1)
+Last updated: 29 December 2026 (Round 2 build session 1; repository pushed and CI passing)
 
 ## Who built it
 
@@ -25,7 +25,9 @@ The plan assumed one Claude Sonnet 5.6 orchestrator and four Claude Sonnet 5.6 a
 | Frontend unit/component tests | **21 passed** | `npm run test` |
 | Frontend production build | passes | `npm run build` |
 | Playwright browser tests (Chromium, offline limited mode) | **3 passed** | `npx playwright test` |
-| Git remote CI | **not run** | repo not yet pushed to GitHub |
+| Evaluation harness tests + lint/format | **7 passed**, ruff clean | `python -m pytest ../eval/tests -q -p no:warnings`, `ruff check ../eval`, `ruff format --check ../eval` |
+| GitHub Actions CI (backend, frontend, browser jobs) | **passed** at `259548a`, [run 52470679288](https://github.com/YSawant772005/Brief_Ready/actions/runs/52470679288), 29 Dec 2026 | repo is public: https://github.com/YSawant772005/Brief_Ready |
+| Live model calls / evaluation numbers | **none yet** (no `.env`) | see [HANDOFF.md](HANDOFF.md) section 3 |
 
 ## Phases
 
@@ -35,7 +37,7 @@ The plan assumed one Claude Sonnet 5.6 orchestrator and four Claude Sonnet 5.6 a
 | 1. Foundations | T-01 to T-05 | **Done locally.** Contracts, settings, DB layer, FastAPI app, SPA serving, Dockerfile, Render blueprint, CI workflow committed. Not deployed. |
 | 2. Engine | T-06 to T-16 | **Done locally.** Evidence Lock, conflict natures + schedule risk, decision graph, ranking, golden-rule store, review API, exports; covered by tests. Live prompt check pending key. |
 | 3. Interface | T-17 to T-22 | **Done locally.** Home (minimum input), Review, Questions, Brief, Checklist, Notes, Projects; 21 tests + 3 browser tests. |
-| 4. Prove and submit | T-23 to T-27 | **In progress / blocked.** 4 AI-labelled dev cases exist (not human-reviewed). No evaluation runner or baseline yet. No user testing (0 people). No deployment. No submission. |
+| 4. Prove and submit | T-23 to T-27 | **In progress / blocked.** Eval harness written and tested (validator, scoring, live runner, single-prompt baseline, 7 tests); 4 AI-labelled dev cases exist (not human-reviewed); heldout/conflicts/planted sets not written. No real evaluation run yet (no key). No user testing (0 people). No deployment. No submission. |
 
 ## Capabilities asked for in the owner's Round 2 brief
 
@@ -65,21 +67,26 @@ The plan assumed one Claude Sonnet 5.6 orchestrator and four Claude Sonnet 5.6 a
 | 6,000-character cap, hourly/daily limits, 30-day cleanup | Free-tier and privacy limits |
 | Playwright browser tests added; CI runs backend, frontend and browser jobs | D4 |
 | Anthropic subagents replaced by one OpenCode coding agent | Anthropic API credit balance too low |
+| Evaluation harness added: validator, scoring, live runner, single-prompt baseline, CI lint + 7 tests | Prove the signature features with real measured numbers (C1–C3, D6) |
+| `httpx==0.29.0` added to `requirements-dev.txt` | `openai==3.76.1` depends on `httpx2`, not `httpx`; without it GitHub CI could not collect the API tests (first run failed, second passed) |
 
 ## Blocked on owner before submission
 
 1. Create `C:\Users\Dell\Brief_Ready\.env` with `GROQ_API_KEY=...` (never paste it in chat) and enable Zero Data Retention in Groq Data Controls.
 2. Create free Neon and Render accounts (no card). If either asks for a card, stop and tell the user.
 3. Confirm the deadline wording with organisers (the PDF/announcement inconsistency: Friday 1 Jan vs Thursday 31 Dec; work to **Thursday 31 December 2026, 10:00 AM IST** until clarified).
-4. Push the repository to GitHub `https://github.com/YSawant772005/Brief_Ready.git` and confirm it is **public**.
+4. Confirm the three Round 3 names (`Client Answer Link`, `Two Readings`, `Living Brief`) are final for the form, README and PDF.
 5. Review AI-written evaluation cases (`reviewed_by: null`) and update the AI disclosure with the exact session model and Round 1 deck tools.
+
+Repository is already pushed to GitHub and **public**: https://github.com/YSawant772005/Brief_Ready (`main` and `handoff/round2-continue`). Nothing else is needed there except pushing later commits.
 
 ## Known limits
 
 - No live model call has been made yet in this environment.
 - Evaluation cases are written and labelled by an AI assistant and need Yash's review.
-- No evaluation runner/baseline has been written yet; no metrics exist.
+- Evaluation harness exists and its unit tests pass, but **no real evaluation run has been done and no metrics exist**.
+- 4 dev cases exist; heldout, conflicts and planted-false-claim sets are not written yet.
 - No user testing has taken place (0 people).
 - Docker image has not been built here because Docker Desktop was not running.
-- Render deployment not done; live link not tested.
-- Repository not pushed; GitHub Actions has not run.
+- Render/Neon deployment not done; live link not tested.
+- GitHub Actions CI is green at `259548a` ([run 52470679288](https://github.com/YSawant772005/Brief_Ready/actions/runs/52470679288)): Backend checks, Frontend checks and Browser tests all passed.

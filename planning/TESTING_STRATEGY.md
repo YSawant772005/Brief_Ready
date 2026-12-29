@@ -1,6 +1,6 @@
 # Testing Strategy
 
-**No tests or evaluations have been run.** Expected outputs below are specifications. Never copy a target into the submission as if it were a result.
+**Status (29 December 2026):** the automated suites pass locally and in CI at commit `259548a` ([run 52470679288](https://github.com/YSawant772005/Brief_Ready/actions/runs/52470679288)): backend 83, frontend 21, browser 3, eval harness 7. **No live evaluation or user testing has been run yet** (no Groq key). Expected outputs and targets below are still specifications, not results. Never copy a target into the submission as if it were a result.
 
 ## Four layers
 
