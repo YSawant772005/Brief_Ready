@@ -1,0 +1,197 @@
+@import 'tailwindcss';
+
+@theme {
+  --color-ink: #14213d;
+  --color-muted: #55637a;
+  --color-canvas: #f6f8fa;
+  --color-surface: #ffffff;
+  --color-line: #d5dce5;
+  --color-primary: #1e3a8a;
+  --color-primary-dark: #172e6e;
+  --color-confirmed: #0b6e4f;
+  --color-confirmed-bg: #e7f4ee;
+  --color-unclear: #8a5300;
+  --color-unclear-bg: #fdf3dc;
+  --color-missing: #a3213f;
+  --color-missing-bg: #fcecef;
+  --color-conflict: #6b2fa0;
+  --color-conflict-bg: #f3ecfa;
+  --font-sans: 'Public Sans Variable', 'Segoe UI', system-ui, sans-serif;
+  --font-serif: 'Source Serif 4 Variable', Georgia, serif;
+}
+
+@layer base {
+  body {
+    background: var(--color-canvas);
+    color: var(--color-ink);
+    font: 15px/1.5 var(--font-sans);
+    overflow-wrap: break-word;
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-primary);
+    outline-offset: 2px;
+  }
+  button:not(:disabled),
+  summary,
+  select {
+    cursor: pointer;
+  }
+  h1 {
+    font-size: 24px;
+    line-height: 1.25;
+    font-weight: 600;
+  }
+  h2 {
+    font-size: 17px;
+    font-weight: 600;
+  }
+  input[type='checkbox'],
+  input[type='radio'] {
+    width: 18px;
+    height: 18px;
+    flex: none;
+    accent-color: var(--color-primary);
+  }
+}
+
+@layer components {
+  .btn-primary,
+  .btn-secondary,
+  .btn-text {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    border-radius: 6px;
+    font-weight: 600;
+  }
+  .btn-primary {
+    background: var(--color-primary);
+    color: white;
+    padding: 8px 16px;
+  }
+  .btn-primary:hover:not(:disabled) {
+    background: var(--color-primary-dark);
+  }
+  .btn-secondary {
+    border: 1px solid var(--color-primary);
+    color: var(--color-primary);
+    background: var(--color-surface);
+    padding: 7px 15px;
+  }
+  .btn-text {
+    color: var(--color-primary);
+    padding: 4px 0;
+  }
+  .btn-text:hover:not(:disabled) {
+    text-decoration: underline;
+  }
+  button:disabled {
+    opacity: 0.55;
+    cursor: not-allowed;
+  }
+  .field {
+    display: block;
+    width: 100%;
+    border: 1px solid var(--color-muted);
+    border-radius: 6px;
+    background: var(--color-surface);
+    padding: 8px 12px;
+  }
+  .client-words {
+    font-family: var(--font-serif);
+    font-size: 17px;
+    line-height: 1.65;
+  }
+  .quote {
+    font-family: var(--font-serif);
+    font-size: 17px;
+    line-height: 1.5;
+    display: block;
+    text-align: left;
+    padding: 2px 0;
+  }
+  button.quote:hover {
+    text-decoration: underline;
+  }
+
+  .mark {
+    cursor: pointer;
+    text-decoration-line: underline;
+    text-decoration-thickness: 2px;
+    text-underline-offset: 5px;
+    padding: 1px 0;
+    box-decoration-break: clone;
+  }
+  .mark-confirmed {
+    text-decoration-color: var(--color-confirmed);
+    text-decoration-style: solid;
+  }
+  .mark-unclear {
+    text-decoration-color: var(--color-unclear);
+    text-decoration-style: dashed;
+  }
+  .mark-conflict {
+    text-decoration-color: var(--color-conflict);
+    text-decoration-style: double;
+  }
+  .mark-source {
+    text-decoration-color: var(--color-muted);
+    text-decoration-style: dotted;
+  }
+  .mark-confirmed[data-selected='true'] {
+    background: var(--color-confirmed-bg);
+  }
+  .mark-unclear[data-selected='true'] {
+    background: var(--color-unclear-bg);
+  }
+  .mark-conflict[data-selected='true'] {
+    background: var(--color-conflict-bg);
+  }
+  .mark-source[data-selected='true'] {
+    background: var(--color-line);
+  }
+
+  .row {
+    border-top: 1px solid var(--color-line);
+    padding: 14px 12px;
+  }
+  .row:last-child {
+    border-bottom: 1px solid var(--color-line);
+  }
+  .row[data-selected='true'] {
+    background: var(--color-surface);
+    box-shadow: inset 3px 0 0 var(--color-primary);
+  }
+}
+
+@media (max-width: 767px) {
+  .btn-primary,
+  .btn-secondary,
+  .btn-text,
+  button.quote,
+  .tap,
+  select.field,
+  input.field {
+    min-height: 44px;
+  }
+  .btn-text,
+  .tap {
+    min-width: 44px;
+  }
+  input.field,
+  textarea.field,
+  select.field {
+    font-size: 16px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+}

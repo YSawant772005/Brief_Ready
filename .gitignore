@@ -13,7 +13,12 @@ node_modules/
 frontend/dist/
 frontend/test-results/
 frontend/playwright-report/
+*.tsbuildinfo
+.hypothesis/
 .DS_Store
+
+# Model responses saved while building the evaluation runner (rebuilt on demand)
+eval/.cache/
 
 # Held back until republishing is cleared (organiser's PDF) and the author agrees (contains an email address)
 docs/reference/*.pdf
