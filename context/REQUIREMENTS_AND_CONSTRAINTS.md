@@ -120,8 +120,10 @@ Keep this current. Copy it into the submission.
 | Tool | Used for | Status |
 |---|---|---|
 | Claude Opus 5.6, in OpenCode | Research, architecture and all documents in `context/` and `planning/`, including the starter decision graph and the visual mockup | Used |
-| Claude Sonnet 5.6 | Writing application code from these plans | Planned |
-| Qwen3.8-27B, GPT-OSS 120B and GPT-OSS 20B, on Groq | Analysing requests inside the running product | Planned |
+| OpenCode coding agent, session model `DeepSeek V4.1 Flash 1214 Free` (provider `opencode`) | Round 2 application code, tests, deployment files, README and handoff notes. Anthropic subagents were unavailable (credit balance too low). **Yash should confirm the exact model name in session history.** | Used |
+| Claude Sonnet 5.6 | Orchestrator and four coding agents planned for application code | **Not used** (Anthropic API credit balance too low) |
+| AI-written evaluation cases | Draft expected labels in `eval/cases/` | Written by an AI assistant; **not human-reviewed** (`reviewed_by: null`) |
+| Qwen3.8-27B, GPT-OSS 120B and GPT-OSS 20B, on Groq | Analysing requests inside the running product | Configured; live runs pending a Groq key |
 | Tools used to make the Round 1 deck | Not known to the planner | **Yash to complete** |
 
 ## Working constraints
