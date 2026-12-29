@@ -6,7 +6,9 @@ Last updated: 29 December 2026, 11:50 IST
 
 ## Who builds what
 
-One orchestrator (Claude Opus 5.6) owns the contracts, review and integration. Four Claude Sonnet 5.6 agents each own separate folders.
+One orchestrator (Claude Sonnet 5.6) owns the contracts, review and integration. Four Claude Sonnet 5.6 agents each own separate folders.
+
+**To confirm before submitting:** the [AI disclosure record](../context/REQUIREMENTS_AND_CONSTRAINTS.md#ai-disclosure-record) names Claude Opus 5.6 for planning, based on the owner's intended setup. Check the model shown in the OpenCode session history and correct it if it differs.
 
 | Agent | Owns | State |
 |---|---|---|
