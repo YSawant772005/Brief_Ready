@@ -29,6 +29,7 @@ jobs:
         env:
           PYTHONIOENCODING: utf-8
       - run: python -m ruff check ../eval
+      - run: python -m ruff format --check ../eval
       - run: python -m pytest ../eval/tests -q -p no:warnings
 
   frontend:

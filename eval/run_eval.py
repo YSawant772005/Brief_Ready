@@ -33,8 +33,8 @@ for _path in (str(REPO), str(BACKEND)):
     if _path not in sys.path:
         sys.path.insert(0, _path)
 
-from eval.cases import CaseError, load_cases
-from eval.scoring import aggregate, occurrences, score_case
+from eval.cases import CaseError, load_cases  # noqa: E402
+from eval.scoring import aggregate, occurrences, score_case  # noqa: E402
 
 SCORING_VERSION = "1"
 BASELINE_VERSION = "baseline_v1"
@@ -148,9 +148,7 @@ def _baseline_to_prediction(text: str, output: BaselineOutput, completion: Any) 
                 "provenance": "client_request",
                 "concept_id": None,
                 "reason_code": None,
-                "spans": [
-                    {"start": start, "end": end, "role": "support"} for start, end in spans
-                ],
+                "spans": [{"start": start, "end": end, "role": "support"} for start, end in spans],
                 "invalid_quotes": 1 if claim.status != "missing" and not spans else 0,
             }
         )

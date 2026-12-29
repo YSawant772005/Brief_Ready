@@ -392,7 +392,9 @@ def aggregate(scores: list[dict[str, Any]], *, check_conflicts: bool = False) ->
     confirmed = total("claims", "confirmed_predicted")
     false_confirmed = total("claims", "false_confirmed")
     states = [score["state"] for score in scores]
-    durations = [float(score["duration_ms"]) for score in scores if score.get("duration_ms") is not None]
+    durations = [
+        float(score["duration_ms"]) for score in scores if score.get("duration_ms") is not None
+    ]
     summary: dict[str, Any] = {
         "cases": len(scores),
         "states": {

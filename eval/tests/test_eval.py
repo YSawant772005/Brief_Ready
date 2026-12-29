@@ -8,9 +8,9 @@ ROOT = Path(__file__).resolve().parents[2]
 if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
-from eval.cases import CaseError, load_cases, validate_case
-from eval.run_eval import BaselineOutput, _baseline_to_prediction
-from eval.scoring import aggregate, score_case, top_five
+from eval.cases import CaseError, load_cases, validate_case  # noqa: E402
+from eval.run_eval import BaselineOutput, _baseline_to_prediction  # noqa: E402
+from eval.scoring import aggregate, score_case, top_five  # noqa: E402
 
 DEV = ROOT / "eval" / "cases" / "dev"
 
@@ -82,14 +82,40 @@ def test_dev_cases_are_valid_and_flagged_for_review():
 
 def test_invalid_cases_are_rejected():
     assert validate_case(_case(), "mini") == []
-    assert any("not found exactly" in p for p in validate_case(_case(claims=[{
-        "id": "c1", "category": "deliverable", "status": "confirmed",
-        "statement": "x", "quotes": ["not in text"],
-    }]), "mini"))
-    assert any("unknown status" in p for p in validate_case(_case(claims=[{
-        "id": "c1", "category": "deliverable", "status": "maybe",
-        "statement": "x", "quotes": ["website"],
-    }]), "mini"))
+    assert any(
+        "not found exactly" in p
+        for p in validate_case(
+            _case(
+                claims=[
+                    {
+                        "id": "c1",
+                        "category": "deliverable",
+                        "status": "confirmed",
+                        "statement": "x",
+                        "quotes": ["not in text"],
+                    }
+                ]
+            ),
+            "mini",
+        )
+    )
+    assert any(
+        "unknown status" in p
+        for p in validate_case(
+            _case(
+                claims=[
+                    {
+                        "id": "c1",
+                        "category": "deliverable",
+                        "status": "maybe",
+                        "statement": "x",
+                        "quotes": ["website"],
+                    }
+                ]
+            ),
+            "mini",
+        )
+    )
     assert any("does not match file name" in p for p in validate_case(_case(), "other"))
     try:
         load_cases(ROOT / "eval" / "cases" / "missing-dir")
@@ -147,10 +173,15 @@ def test_baseline_invented_quote_is_invalid_and_false_confirmed():
     text = "Build a website for a bakery."
     case = _case(
         text=text,
-        claims=[{
-            "id": "c1", "category": "deliverable", "status": "confirmed",
-            "statement": "A website is wanted.", "quotes": ["website"],
-        }],
+        claims=[
+            {
+                "id": "c1",
+                "category": "deliverable",
+                "status": "confirmed",
+                "statement": "A website is wanted.",
+                "quotes": ["website"],
+            }
+        ],
         vague_terms=[],
         missing=[],
         must_ask=[],
@@ -159,16 +190,22 @@ def test_baseline_invented_quote_is_invalid_and_false_confirmed():
         {
             "claims": [
                 {
-                    "category": "deliverable", "statement": "A website is wanted.",
-                    "status": "confirmed", "quote": "website",
+                    "category": "deliverable",
+                    "statement": "A website is wanted.",
+                    "status": "confirmed",
+                    "quote": "website",
                 },
                 {
-                    "category": "feature", "statement": "Online ordering is wanted.",
-                    "status": "confirmed", "quote": "online ordering",
+                    "category": "feature",
+                    "statement": "Online ordering is wanted.",
+                    "status": "confirmed",
+                    "quote": "online ordering",
                 },
                 {
-                    "category": "timeline", "statement": "Launch is soon.",
-                    "status": "unclear", "quote": "soon",
+                    "category": "timeline",
+                    "statement": "Launch is soon.",
+                    "status": "unclear",
+                    "quote": "soon",
                 },
             ]
         }
@@ -190,17 +227,24 @@ def test_baseline_invented_quote_is_invalid_and_false_confirmed():
 def test_questions_top_five_and_missing_concept():
     items = [
         {
-            "key": "missing:deadline", "status": "missing", "category": "timeline",
-            "concept_id": "deadline", "provenance": "decision_graph", "spans": [],
+            "key": "missing:deadline",
+            "status": "missing",
+            "category": "timeline",
+            "concept_id": "deadline",
+            "provenance": "decision_graph",
+            "spans": [],
         },
         {
-            "key": "c1", "status": "unclear", "category": "design",
-            "concept_id": None, "provenance": "client_request", "spans": [],
+            "key": "c1",
+            "status": "unclear",
+            "category": "design",
+            "concept_id": None,
+            "provenance": "client_request",
+            "spans": [],
         },
     ]
     questions = [
-        {"item_key": "missing:deadline", "bucket": "ask_first", "rank": i + 1}
-        for i in range(6)
+        {"item_key": "missing:deadline", "bucket": "ask_first", "rank": i + 1} for i in range(6)
     ]
     questions.append({"item_key": "c1", "bucket": "ask_later", "rank": 7})
     five = top_five(_prediction(items=items, questions=questions))
@@ -213,13 +257,15 @@ def test_conflicts_and_near_miss():
     a_start, b_start = text.index("1 March"), text.index("end of April")
     case = _case(
         text=text,
-        claims=[{
-            "id": "c1",
-            "category": "timeline",
-            "status": "unclear",
-            "statement": "Launch dates differ.",
-            "quotes": ["1 March"],
-        }],
+        claims=[
+            {
+                "id": "c1",
+                "category": "timeline",
+                "status": "unclear",
+                "statement": "Launch dates differ.",
+                "quotes": ["1 March"],
+            }
+        ],
         vague_terms=[],
         missing=[],
         must_ask=[],
@@ -243,9 +289,7 @@ def test_conflicts_and_near_miss():
     assert score["conflicts"]["false_alarms"] == 0
 
     near = _case(conflicts=[], near_miss=True, text=text)
-    wrong_nature = _prediction(
-        items=[], conflicts=[{**conflict, "nature": "schedule_risk"}]
-    )
+    wrong_nature = _prediction(items=[], conflicts=[{**conflict, "nature": "schedule_risk"}])
     score_near = score_case(near, wrong_nature, check_conflicts=True)
     assert score_near["conflicts"]["expected"] == 0
     assert score_near["conflicts"]["false_alarms"] == 1
