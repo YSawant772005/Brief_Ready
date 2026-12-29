@@ -1,0 +1,27 @@
+# Render Blueprint for BriefReady: one free Docker web service, one process.
+# Values marked sync: false are entered in the Render dashboard, never committed.
+services:
+  - type: web
+    name: briefready
+    runtime: docker
+    plan: free
+    region: singapore
+    branch: main
+    dockerfilePath: ./Dockerfile
+    healthCheckPath: /api/v1/health
+    autoDeploy: true
+    envVars:
+      - key: APP_ENV
+        value: production
+      - key: GROQ_API_KEY
+        sync: false
+      - key: DATABASE_URL
+        sync: false
+      - key: COOKIE_SECRET
+        generateValue: true
+      - key: RUNS_PER_HOUR
+        value: "10"
+      - key: DAILY_RUN_LIMIT
+        value: "60"
+      - key: RETENTION_DAYS
+        value: "30"
