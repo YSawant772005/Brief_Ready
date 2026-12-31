@@ -201,7 +201,7 @@ Model IDs and licences should be checked on the Groq model page before submissio
 Rounding out the roadmap (out of scope for Round 2, not built here):
 
 1. **Client Answer Link** — The client opens a private link, answers the questions and approves the brief. Answers pass through the same evidence checks.
-2. **Two Readings** — The client sees two different projects that both match their own words, and taps the one they meant.
+2. **Two Readings** — Using the decision knowledge graph and RAG memory of past project patterns, the client sees two different projects that both match their own words, and taps the one they meant.
 3. **Living Brief** — Later messages are added to the project, showing what is new, changed or now in conflict.
 
 Use these exact names and descriptions in the submission form and updated PDF as well (C5 checks that the wording is identical).
