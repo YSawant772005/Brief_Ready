@@ -6,14 +6,18 @@ BriefReady turns one informal client message into an honest draft brief. Paste a
 
 > **Golden rule:** never present an assumption as a confirmed client requirement.
 
-Built for **Round 2 (CodeOfDuty Hackathon, 29 December 2026)** by **Team HAT-TRICK** (Yash Ramesh Sawant, solo).
+Built for **Round 2 (CodeOfDuty Hackathon)** by **Team HAT-TRICK** (Yash Ramesh Sawant, solo).  
+**License:** [Proprietary — All Rights Reserved](LICENSE) (evaluation viewing permitted for hackathon judges; no unauthorized copying, modification, or redistribution).
 
 ## Status
 
-Round 2 code is built, tested locally and in CI, and verified against live Groq model runs (34 consecutive live evaluation runs completed with `state=done`, `0 failed`). **Not yet deployed to Render/Neon.**
+Round 2 code is built, tested locally and in CI, and verified against live Groq model runs (34 consecutive live evaluation runs completed with `state=done`, `0 failed`).
 
-- **Backend:** complete, `83 passed` locally (and in CI at `259548a`), with `ruff check` and `ruff format --check` clean.
-- **Frontend:** complete, `21 passed` unit/component tests locally and in CI, with `lint`, `typecheck` and `build` clean.
+- **Backend:** complete, `97 passed` locally (`pytest tests -q`), with `ruff check` clean.
+- **Frontend:** complete, `27 passed` unit/component tests across 8 files (`vitest run`), with `lint`, `typecheck`, and `build` clean.
+- **Evaluation suite:** `8 passed` locally (`pytest ../eval/tests -q`), `ruff check` clean.
+- **Round 2 Presentation PDF:** `BriefReady_Round2_Presentation.pdf` (also uploaded to the hackathon Google Drive folder).
+- **License:** [LICENSE](LICENSE) — Copyright © 2026 Yash Ramesh Sawant (Team HAT-TRICK), All Rights Reserved.
 - **Browser tests:** 3 Playwright tests pass in CI against the built app in offline limited mode.
 - **CI:** GitHub Actions passed all three jobs (Backend checks, Frontend checks, Browser tests) on `main` at commit `259548a` — [run 52470679288](https://github.com/YSawant772005/Brief_Ready/actions/runs/52470679288), 29 December 2026. The backend job also lints, formats-checks and tests `eval/` (now 8 tests locally).
 - **Deployment files:** `Dockerfile` and `render.yaml` are committed. Not yet deployed; the Docker image has not been built locally because Docker Desktop was not running.

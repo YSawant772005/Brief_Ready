@@ -1,0 +1,36 @@
+Proprietary Software License — All Rights Reserved
+
+Copyright (c) 2026 Yash Ramesh Sawant (Team HAT-TRICK).
+All rights reserved.
+
+This repository, including all source code, documentation, prompts, decision
+graphs, schemas, designs, assets, and compiled outputs ("Software"), is the
+exclusive intellectual property of Yash Ramesh Sawant (Team HAT-TRICK).
+
+1. Permitted Viewing & Evaluation
+   Permission is granted solely to view, clone, and run the Software locally
+   for the purpose of reviewing and judging hackathon submissions (including
+   CodeOfDuty Hackathon / MeetAndHack Hackathon) or with prior written consent
+   from the copyright holder.
+
+2. Prohibited Uses
+   Without express prior written permission from Yash Ramesh Sawant, no person
+   or organisation may:
+   - Copy, reproduce, or redistribute the Software or any substantial portion
+     of it, in source or binary form.
+   - Modify, adapt, translate, or create derivative works based on the Software.
+   - Use the Software for commercial purposes, host it as a public or paid
+     service, or sublicense, sell, or transfer any rights to it.
+   - Remove or alter this copyright notice or license statement.
+
+3. Third-Party Components
+   Open-source libraries and fonts referenced in package manifests remain
+   governed by their respective licenses.
+
+4. Disclaimer
+   THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+   IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+   FITNESS FOR A PARTICULAR PURPOSE, AND NONINFRINGEMENT.
+
+For licensing inquiries or written permission, contact:
+Yash Ramesh Sawant — yashsawant479@gmail.com
