@@ -2,6 +2,12 @@
 
 **See what your client actually said.**
 
+<video src="https://raw.githubusercontent.com/YSawant772005/Brief_Ready/main/docs/BriefReady_Round2_Demo.mp4" controls width="100%">
+  Your browser does not support embedded video. <a href="https://github.com/YSawant772005/Brief_Ready/blob/main/docs/BriefReady_Round2_Demo.mp4">Watch the BriefReady Round 2 Demo Video</a>.
+</video>
+
+> **▶ Demo Video (with voiceover & music):** [docs/BriefReady_Round2_Demo.mp4](https://github.com/YSawant772005/Brief_Ready/blob/main/docs/BriefReady_Round2_Demo.mp4) · **Updated Round 2 PDF:** [docs/BriefReady_Round2_Presentation.pdf](docs/BriefReady_Round2_Presentation.pdf)
+
 BriefReady turns one informal client message into an honest draft brief. Paste a client email or chat message, and it separates what the client actually confirmed from what is vague or missing, proves each confirmed point with the client's own words, and suggests the questions to ask next.
 
 > **Golden rule:** never present an assumption as a confirmed client requirement.
