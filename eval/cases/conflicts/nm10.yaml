@@ -1,0 +1,16 @@
+# Written and labelled by an AI assistant (Antigravity session, Round 2). Needs human review by Yash.
+reviewed_by: null
+id: nm10
+title: Near miss - two compatible style adjectives
+near_miss: true
+text: |-
+  Please build a 4-page website for our florist shop. It should feel warm and clean. Budget is Rs 35,000 and launch is by 12 May 2027.
+claims:
+  - {id: c1, category: deliverable, status: confirmed, statement: A 4-page website is needed for the florist shop., quotes: ["build a 4-page website for our florist shop"]}
+  - {id: c2, category: design, status: unclear, statement: It should feel warm and clean., quotes: ["feel warm and clean"]}
+  - {id: c3, category: budget, status: confirmed, statement: Budget is Rs 35,000., quotes: ["Budget is Rs 35,000"]}
+  - {id: c4, category: timeline, status: confirmed, statement: Launch is by 12 May 2027., quotes: ["launch is by 12 May 2027"]}
+vague_terms: [clean]
+missing: [purpose]
+must_ask: [purpose]
+conflicts: []

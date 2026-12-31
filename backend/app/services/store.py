@@ -27,6 +27,7 @@ from app.schemas.enums import (
     ValueType,
 )
 from app.schemas.pipeline import AnalysisResult, ItemDraft, QuestionDraft, Span
+from app.services import rag
 
 
 class EvidenceViolation(Exception):
@@ -297,6 +298,7 @@ async def save_result(
     await session.flush()
     if kept or user_type:
         await sync_discovery(session, project)
+    await rag.sync_project_document(session, project)
 
 
 async def finish_run(session: AsyncSession, run_id: str, state: RunState, **values: object) -> bool:

@@ -69,6 +69,56 @@ def quotes_of(claim: LocatedClaim, request_text: str) -> list[str]:
     return [request_text[s.start : s.end] for s in claim.spans]
 
 
+def _norm_phrase(text: str) -> str:
+    return " ".join(re.findall(r"[a-z0-9]+", text.casefold()))
+
+
+def is_verbatim_support(statement: str, quotes: list[str]) -> bool:
+    """True only when one contiguous exact quote directly contains the statement verbatim."""
+    if len(quotes) != 1:
+        return False
+    if code_check(statement, quotes) is not Support.SUPPORTED:
+        return False
+    if uses_outside_words(statement, quotes):
+        return False
+    norm_stmt = _norm_phrase(statement)
+    norm_quote = _norm_phrase(quotes[0])
+    if not norm_stmt or not norm_quote:
+        return False
+    return norm_stmt == norm_quote or norm_stmt in norm_quote
+
+
+def partition_for_support(
+    request_text: str,
+    claims: list[LocatedClaim],
+    *,
+    pre_verified_ids: frozenset[str] = frozenset(),
+) -> tuple[dict[str, SupportVerdict], list[LocatedClaim]]:
+    """Split claims into deterministically verified ($0) vs. paraphrased claims needing LLM."""
+    auto: dict[str, SupportVerdict] = {}
+    need_llm: list[LocatedClaim] = []
+    for claim in claims:
+        quotes = quotes_of(claim, request_text)
+        if (
+            claim.claim_id in pre_verified_ids
+            and code_check(claim.raw.statement, quotes) is Support.SUPPORTED
+        ):
+            auto[claim.claim_id] = SupportVerdict(
+                claim_id=claim.claim_id,
+                support=Support.SUPPORTED,
+                reason="Verified in earlier round.",
+            )
+        elif is_verbatim_support(claim.raw.statement, quotes):
+            auto[claim.claim_id] = SupportVerdict(
+                claim_id=claim.claim_id,
+                support=Support.SUPPORTED,
+                reason="Exact verbatim quote match.",
+            )
+        else:
+            need_llm.append(claim)
+    return auto, need_llm
+
+
 async def check_support(
     llm: StructuredModel, request_text: str, claims: list[LocatedClaim]
 ) -> Completion[SupportOutput]:
@@ -85,12 +135,20 @@ async def check_support(
 
 
 def combine(
-    request_text: str, claims: list[LocatedClaim], output: SupportOutput | None
+    request_text: str,
+    claims: list[LocatedClaim],
+    output: SupportOutput | None,
+    *,
+    auto_verdicts: dict[str, SupportVerdict] | None = None,
 ) -> dict[str, SupportVerdict]:
     """The stricter of the code and model results. No model answer means not checked."""
     answers = {a.claim_id: a for a in output.verdicts} if output else {}
+    auto = auto_verdicts or {}
     verdicts = {}
     for claim in claims:
+        if claim.claim_id in auto:
+            verdicts[claim.claim_id] = auto[claim.claim_id]
+            continue
         by_code = code_check(claim.raw.statement, quotes_of(claim, request_text))
         answer = answers.get(claim.claim_id)
         by_model = Support(answer.support) if answer else Support.NOT_CHECKED

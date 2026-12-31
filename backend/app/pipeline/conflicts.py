@@ -65,6 +65,11 @@ _DEPENDENCY = re.compile(
 _DEADLINE = re.compile(
     r"\b(?:launch|deliver\w*|deadline|go[- ]live|live by|ready by)\b", re.IGNORECASE
 )
+_CONTRAST_OR_TENSION = re.compile(
+    r"\b(?:but|however|yet|although|though|except|instead|cheap|tight\s+budget|"
+    r"minimal|simple|feature[- ]rich|complex|urgent|fast|enterprise)\b",
+    re.IGNORECASE,
+)
 
 
 @dataclass(frozen=True)
@@ -82,6 +87,36 @@ class Outcome:
     conflicts: list[Pair]
     replaced: dict[str, str]
     """Older claim id to the claim id that replaced it."""
+
+
+def needs_conflict_llm(
+    graph: Graph,
+    request_text: str,
+    claims: list[LocatedClaim],
+    suspected: list[Pair],
+) -> bool:
+    """Smart Knowledge Graph gate: skip conflict LLM when claims are clearly orthogonal."""
+    if len(claims) < 2:
+        return False
+    if suspected or "--- Client reply ---" in request_text:
+        return True
+    if CUES.search(request_text) or _CONTRAST_OR_TENSION.search(request_text):
+        return True
+    categories = [c.raw.category for c in claims]
+    if len(set(categories)) < len(categories):
+        return True
+    if any(c.raw.modality is Modality.NEGATED for c in claims):
+        return True
+    has_timeline = Category.TIMELINE in categories
+    has_dep_cat = bool(
+        {Category.CONTENT, Category.RESPONSIBILITY, Category.CONSTRAINT} & set(categories)
+    )
+    if has_timeline and has_dep_cat:
+        return True
+    subjects = [
+        subj for c in claims if (subj := graph.decision_of(c.raw.concept_id) or c.raw.concept_id)
+    ]
+    return len(set(subjects)) < len(subjects)
 
 
 def duration_days(text: str) -> float | None:
@@ -143,11 +178,18 @@ def _schedule_code_pairs(claims: list[LocatedClaim], request_text: str) -> list[
         days = duration_days(text)
         if days is None:
             continue
-        is_deadline = r.concept_id == "deadline" or bool(_DEADLINE.search(text))
-        is_dep = r.category is Category.CONTENT and bool(_DEPENDENCY.search(text))
-        if is_deadline and not _DEPENDENCY.search(r.statement):
+        is_deadline = (r.concept_id == "deadline" or bool(_DEADLINE.search(text))) and not (
+            _DEPENDENCY.search(r.statement) and not _DEADLINE.search(r.statement)
+        )
+        is_dep = (
+            r.category
+            in (Category.CONTENT, Category.TIMELINE, Category.RESPONSIBILITY, Category.CONSTRAINT)
+            and bool(_DEPENDENCY.search(text))
+            and not is_deadline
+        )
+        if is_deadline:
             launches.append((c, days))
-        elif is_dep and r.category is not Category.DELIVERABLE:
+        elif is_dep:
             dependencies.append((c, days))
     pairs: list[Pair] = []
     for launch, ldays in launches:
@@ -216,6 +258,9 @@ async def review_conflicts(
 def _is_change_of_mind(request_text: str, older: LocatedClaim, newer: LocatedClaim) -> bool:
     if newer.spans[0].start < older.spans[-1].end:
         return False
+    between = request_text[older.spans[-1].end : newer.spans[0].start]
+    if "--- Client reply ---" in between:
+        return True
     return any(
         CUES.search(request_text[slice(*sentence_around(request_text, s.start, s.end))])
         for s in newer.spans

@@ -1,7 +1,7 @@
 from functools import lru_cache
 from pathlib import Path
 
-VERSIONS = {"extract": "extract_v1", "support": "support_v1", "conflict": "conflict_v1"}
+VERSIONS = {"extract": "extract_v2", "support": "support_v1", "conflict": "conflict_v2"}
 
 
 @lru_cache

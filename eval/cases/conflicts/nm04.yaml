@@ -1,0 +1,15 @@
+# Written and labelled by an AI assistant (Antigravity session, Round 2). Needs human review by Yash.
+reviewed_by: null
+id: nm04
+title: Near miss - content date properly before launch date
+near_miss: true
+text: |-
+  Please build a 4-page site for our dental clinic. I will send all text and photos by 10 January 2027. Launch by 31 January 2027.
+claims:
+  - {id: c1, category: deliverable, status: confirmed, statement: A 4-page site is needed for the dental clinic., quotes: ["build a 4-page site for our dental clinic"]}
+  - {id: c2, category: responsibility, status: confirmed, statement: Client will send all text and photos by 10 January 2027., quotes: ["I will send all text and photos by 10 January 2027"]}
+  - {id: c3, category: timeline, status: confirmed, statement: Launch by 31 January 2027., quotes: ["Launch by 31 January 2027"]}
+vague_terms: []
+missing: [purpose, budget]
+must_ask: [purpose]
+conflicts: []

@@ -1,0 +1,22 @@
+# Written and labelled by an AI assistant (Antigravity session, Round 2). Needs human review by Yash.
+reviewed_by: null
+id: dev05
+title: Bakery site with change of mind and payment contradiction
+critical: true
+text: |-
+  Hi, I need a website for my bakery, Modern Crumb. It should look modern and have 5 pages. Customers should be able to order cakes online and pay by card on the site. Maybe a blog later. My nephew will send the photos. Budget is Rs 40,000. Actually 3 pages is enough to start. We need it ASAP. Also no online payments for now, cash on pickup is fine.
+claims:
+  - {id: c1, category: deliverable, status: confirmed, statement: A website is wanted for the bakery Modern Crumb., quotes: ["website for my bakery, Modern Crumb"]}
+  - {id: c2, category: design, status: unclear, statement: The website should look modern., quotes: ["look modern"]}
+  - {id: c3, category: deliverable, status: confirmed, statement: 3 pages is enough to start., quotes: ["Actually 3 pages is enough to start"]}
+  - {id: c4, category: feature, status: confirmed, statement: Customers should be able to order cakes online., quotes: ["order cakes online"]}
+  - {id: c5, category: feature, status: unclear, statement: A blog may be added later., quotes: ["Maybe a blog later"]}
+  - {id: c6, category: responsibility, status: confirmed, statement: The nephew will send the photos., quotes: ["My nephew will send the photos"]}
+  - {id: c7, category: budget, status: confirmed, statement: The budget is Rs 40,000., quotes: ["Budget is Rs 40,000"]}
+  - {id: c8, category: timeline, status: unclear, statement: The site is needed ASAP., quotes: ["We need it ASAP"]}
+  - {id: c9, category: feature, status: confirmed, statement: Cash on pickup is accepted., quotes: ["cash on pickup is fine"]}
+vague_terms: [modern, ASAP]
+missing: [purpose, target_audience, success_criteria, approver, maintenance, text_owner, brand_assets, domain_hosting, content_editing, existing_site, languages, product_catalogue, product_data_owner, order_management, notifications, refunds, tax_invoicing, stock]
+must_ask: [payment_methods, product_catalogue, delivery_options, purpose, deadline]
+conflicts:
+  - {nature: contradiction, quotes: ["pay by card on the site", "no online payments for now"]}

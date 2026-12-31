@@ -1,0 +1,13 @@
+# Written and labelled by an AI assistant (Antigravity session, Round 2). Needs human review by Yash.
+reviewed_by: null
+id: c04
+title: Conflicting revision rounds in design project
+text: |-
+  We need Figma UI designs for 8 screens of our fitness app. Include 2 rounds of revisions. We also expect 5 rounds of revisions in the package.
+claims:
+  - {id: c1, category: deliverable, status: confirmed, statement: Figma UI designs for 8 screens of the fitness app are needed., quotes: ["Figma UI designs for 8 screens of our fitness app"]}
+vague_terms: []
+missing: [purpose, deadline, budget]
+must_ask: [revision_rounds]
+conflicts:
+  - {nature: contradiction, quotes: ["Include 2 rounds of revisions", "expect 5 rounds of revisions"]}

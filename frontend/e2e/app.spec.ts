@@ -5,6 +5,8 @@ test('the first screen asks only for the client message', async ({ page }) => {
   await expect(
     page.getByRole('heading', { name: 'See what your client actually said.' }),
   ).toBeVisible()
+  await page.getByRole('link', { name: 'Try it live now' }).click()
+  await expect(page).toHaveURL(/\/new$/)
   await expect(page.getByRole('textbox')).toHaveCount(1)
   await expect(page.getByLabel('Client request')).toBeVisible()
   await expect(page.getByRole('button', { name: 'Analyse request' })).toBeDisabled()
@@ -16,7 +18,7 @@ test('the first screen asks only for the client message', async ({ page }) => {
 })
 
 test('a pasted request reaches the review, the brief and a Markdown download', async ({ page }) => {
-  await page.goto('/')
+  await page.goto('/new')
   await page.getByRole('button', { name: 'Bakery chat' }).click()
   await expect(page.getByLabel('Client request')).toHaveValue(/Modern Crumb/)
   await page.getByRole('button', { name: 'Analyse request' }).click()
@@ -55,6 +57,12 @@ test('a pasted request reaches the review, the brief and a Markdown download', a
 test('the full flow works at 360px wide without sideways scrolling', async ({ page }) => {
   await page.setViewportSize({ width: 360, height: 740 })
   await page.goto('/')
+  const overflowHome = await page.evaluate(
+    () => document.documentElement.scrollWidth > window.innerWidth,
+  )
+  expect(overflowHome).toBe(false)
+
+  await page.goto('/new')
   await expect(page.getByRole('button', { name: 'Analyse request' })).toBeVisible()
   const overflow = await page.evaluate(() => document.documentElement.scrollWidth > window.innerWidth)
   expect(overflow).toBe(false)

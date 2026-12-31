@@ -1,0 +1,15 @@
+# Written and labelled by an AI assistant (Antigravity session, Round 2). Needs human review by Yash.
+reviewed_by: null
+id: nm11
+title: Near miss - build budget vs monthly hosting budget
+near_miss: true
+text: |-
+  We want a 5-page website for our accounting firm. Our build budget is Rs 50,000, and we can pay up to Rs 2,000 per month for hosting.
+claims:
+  - {id: c1, category: deliverable, status: confirmed, statement: A 5-page website is wanted for the accounting firm., quotes: ["a 5-page website for our accounting firm"]}
+  - {id: c2, category: budget, status: confirmed, statement: Build budget is Rs 50,000., quotes: ["Our build budget is Rs 50,000"]}
+  - {id: c3, category: budget, status: confirmed, statement: Hosting budget is up to Rs 2,000 per month., quotes: ["pay up to Rs 2,000 per month for hosting"]}
+vague_terms: []
+missing: [purpose, deadline]
+must_ask: [purpose]
+conflicts: []

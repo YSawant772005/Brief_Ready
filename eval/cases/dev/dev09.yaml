@@ -1,0 +1,17 @@
+# Written and labelled by an AI assistant (Antigravity session, Round 2). Needs human review by Yash.
+reviewed_by: null
+id: dev09
+title: Minimal SaaS website with feature-rich tension
+text: |-
+  We need a simple, minimal website for our invoice tool, Ledgerly. Make it feature-rich with custom reporting dashboards and multi-language workflows. Our head of marketing will write all the copy. Launch target is 20 May 2027.
+claims:
+  - {id: c1, category: deliverable, status: unclear, statement: A simple, minimal website is needed for Ledgerly., quotes: ["a simple, minimal website for our invoice tool, Ledgerly"]}
+  - {id: c2, category: feature, status: confirmed, statement: Custom reporting dashboards are wanted., quotes: ["feature-rich with custom reporting dashboards"]}
+  - {id: c3, category: feature, status: confirmed, statement: Multi-language workflows are wanted., quotes: ["multi-language workflows"]}
+  - {id: c4, category: responsibility, status: confirmed, statement: The head of marketing will write all the copy., quotes: ["Our head of marketing will write all the copy"]}
+  - {id: c5, category: timeline, status: confirmed, statement: Launch target is 20 May 2027., quotes: ["Launch target is 20 May 2027"]}
+vague_terms: [simple, minimal]
+missing: [purpose, target_audience, budget, success_criteria, approver, maintenance, page_list, image_owner, brand_assets, domain_hosting, content_editing, existing_site, translation_owner]
+must_ask: [purpose, page_list, budget, image_owner]
+conflicts:
+  - {nature: possible_contradiction, quotes: ["simple, minimal website", "feature-rich with custom reporting dashboards"]}

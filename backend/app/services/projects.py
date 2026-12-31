@@ -4,9 +4,9 @@ from sqlalchemy import delete, select
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.models import AnalysisRun, Project, Workspace, new_id, utcnow
-from app.schemas.api import CreateProject, ProjectCreated, RunStatus, UpdateProject
+from app.schemas.api import AddClientReply, CreateProject, ProjectCreated, RunStatus, UpdateProject
 from app.schemas.enums import ACTIVE_STATES, ProjectTypeSource, RunState
-from app.services import samples
+from app.services import rag, request_cache, samples
 from app.services.errors import AppError, not_found, run_active
 from app.services.limits import check_limits
 from app.services.runs import AppContext, record_result
@@ -81,20 +81,28 @@ async def _new_run(
     workspace_id: str,
     project: Project,
     ip_hash: str | None,
+    *,
+    allow_request_cache: bool = False,
 ) -> RunStatus:
     """Call with the write lock held; the lock is what makes the limit check reliable."""
     cached = None
+    is_sample_hit = False
     sample = samples.match(project.request_text) if project.received_on is None else None
     if sample:
         cached = await samples.load(session, context.settings, sample)
-    if cached is None:
+        is_sample_hit = cached is not None
+    if not is_sample_hit:
         await check_limits(session, context.settings, workspace_id, ip_hash)
+    if cached is None and allow_request_cache:
+        cached = await request_cache.match_initial_request(
+            session, context.settings, workspace_id, project.request_text, project.received_on
+        )
     run = AnalysisRun(
         id=new_id(),
         project_id=project.id,
         workspace_id=workspace_id,
         ip_hash=ip_hash,
-        reused=cached is not None,
+        reused=is_sample_hit,
         heartbeat_at=utcnow(),
     )
     session.add(run)
@@ -133,8 +141,58 @@ async def create_project(
         )
         session.add(project)
         await session.flush()
-        status = await _new_run(context, session, workspace_id, project, ip_hash)
+        status = await _new_run(
+            context, session, workspace_id, project, ip_hash, allow_request_cache=True
+        )
     return ProjectCreated(project_id=project.id, run=status)
+
+
+async def add_client_reply(
+    context: AppContext,
+    session: AsyncSession,
+    workspace_id: str,
+    project_id: str,
+    body: AddClientReply,
+    ip_hash: str | None,
+) -> Project:
+    raw = body.reply_text.replace("\r\n", "\n").replace("\x00", "").strip()
+    if len(raw) < 3 or not any(c.isalnum() for c in raw):
+        raise AppError(
+            422,
+            "REPLY_TOO_SHORT",
+            "Paste the client's reply before analysing again.",
+            field="reply_text",
+        )
+    try:
+        raw.encode("utf-8")
+    except UnicodeEncodeError:
+        raise AppError(
+            422,
+            "VALIDATION_ERROR",
+            "The reply contains characters that cannot be read.",
+            field="reply_text",
+        ) from None
+
+    async with context.write_lock:
+        project = await get_project(session, workspace_id, project_id)
+        run = await latest_run(session, project.id)
+        if run.state in ACTIVE_STATES:
+            raise run_active()
+        combined = f"{project.request_text.rstrip()}\n\n--- Client reply ---\n{raw}"
+        if len(combined.strip()) > context.settings.max_request_chars:
+            raise AppError(
+                422,
+                "REQUEST_TOO_LONG",
+                (
+                    "The combined messages can be at most "
+                    f"{context.settings.max_request_chars:,} characters."
+                ),
+                field="reply_text",
+            )
+        project.request_text = combined
+        await session.flush()
+        await _new_run(context, session, workspace_id, project, ip_hash)
+    return await get_project(session, workspace_id, project_id)
 
 
 async def retry(
@@ -175,6 +233,7 @@ async def update_project(
             project.project_type = body.project_type
             project.project_type_source = ProjectTypeSource.USER
             await sync_discovery(session, project)
+        await rag.sync_project_document(session, project)
         await session.commit()
         return project
 

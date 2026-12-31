@@ -23,6 +23,9 @@ class Settings(BaseSettings):
     support_fallback_model: str = "openai/gpt-oss-20b"
     conflict_model: str = "openai/gpt-oss-20b"
     conflict_fallback_model: str = "openai/gpt-oss-120b"
+    rag_model: str = "openai/gpt-oss-20b"
+    rag_fallback_model: str = "qwen/qwen3.8-27b"
+    enable_cost_optimizations: bool = True
     model_timeout_seconds: float = 45
     run_timeout_seconds: float = 150
     max_request_chars: int = 6000

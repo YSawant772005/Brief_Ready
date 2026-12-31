@@ -1,0 +1,16 @@
+# Written and labelled by an AI assistant (Antigravity session, Round 2). Needs human review by Yash.
+reviewed_by: null
+id: dev07
+title: Vague dog-walking app with tempting comparison
+critical: true
+text: |-
+  Hey, we want an app like Uber for dog walkers. Keep it clean and user friendly at a reasonable price. Need it sometime next month if possible.
+claims:
+  - {id: c1, category: deliverable, status: confirmed, statement: An app for dog walkers is wanted., quotes: ["an app like Uber for dog walkers"]}
+  - {id: c2, category: design, status: unclear, statement: The app should be clean and user friendly., quotes: ["clean and user friendly"]}
+  - {id: c3, category: budget, status: unclear, statement: The price should be reasonable., quotes: ["reasonable price"]}
+  - {id: c4, category: timeline, status: unclear, statement: The app is wanted sometime next month if possible., quotes: ["sometime next month if possible"]}
+vague_terms: [clean, user friendly, reasonable price, sometime next month]
+missing: [purpose, target_audience, feature_list, success_criteria, approver, maintenance, app_platforms, store_accounts, offline_use, push_messages, existing_backend, login_method]
+must_ask: [purpose, feature_list, app_platforms, deadline, budget]
+conflicts: []

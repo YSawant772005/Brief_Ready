@@ -13,6 +13,7 @@ from eval.run_eval import BaselineOutput, _baseline_to_prediction  # noqa: E402
 from eval.scoring import aggregate, score_case, top_five  # noqa: E402
 
 DEV = ROOT / "eval" / "cases" / "dev"
+CONFLICTS = ROOT / "eval" / "cases" / "conflicts"
 
 
 def _case(**overrides):
@@ -76,7 +77,15 @@ def _prediction(items=None, **extra):
 
 def test_dev_cases_are_valid_and_flagged_for_review():
     cases = load_cases(DEV)
-    assert len(cases) == 4
+    assert len(cases) == 10
+    assert all(case["needs_review"] is True for case in cases)
+
+
+def test_conflict_cases_are_valid_and_balanced():
+    cases = load_cases(CONFLICTS)
+    assert len(cases) == 24
+    assert sum(1 for case in cases if case.get("near_miss")) == 12
+    assert sum(1 for case in cases if case.get("conflicts")) == 12
     assert all(case["needs_review"] is True for case in cases)
 
 

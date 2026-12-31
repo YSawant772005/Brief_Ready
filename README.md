@@ -10,14 +10,14 @@ Built for **Round 2 (CodeOfDuty Hackathon, 29 December 2026)** by **Team HAT-TRI
 
 ## Status
 
-Round 2 code is built, tested locally, pushed to the public repository and passing CI. **Not yet deployed, and no live model run has been recorded yet.**
+Round 2 code is built, tested locally and in CI, and verified against live Groq model runs (34 consecutive live evaluation runs completed with `state=done`, `0 failed`). **Not yet deployed to Render/Neon.**
 
-- **Backend:** complete, `83 passed` locally and in CI, with `ruff check` and `ruff format --check` clean.
+- **Backend:** complete, `83 passed` locally (and in CI at `259548a`), with `ruff check` and `ruff format --check` clean.
 - **Frontend:** complete, `21 passed` unit/component tests locally and in CI, with `lint`, `typecheck` and `build` clean.
-- **Browser tests:** 3 Playwright tests pass locally and in CI against the built app in offline limited mode.
-- **CI:** GitHub Actions passes all three jobs (Backend checks, Frontend checks, Browser tests) on `main` at commit `259548a` — [run 52470679288](https://github.com/YSawant772005/Brief_Ready/actions/runs/52470679288), 29 December 2026. The backend job also lints, formats-checks and tests `eval/` (7 tests).
+- **Browser tests:** 3 Playwright tests pass in CI against the built app in offline limited mode.
+- **CI:** GitHub Actions passed all three jobs (Backend checks, Frontend checks, Browser tests) on `main` at commit `259548a` — [run 52470679288](https://github.com/YSawant772005/Brief_Ready/actions/runs/52470679288), 29 December 2026. The backend job also lints, formats-checks and tests `eval/` (now 8 tests locally).
 - **Deployment files:** `Dockerfile` and `render.yaml` are committed. Not yet deployed; the Docker image has not been built locally because Docker Desktop was not running.
-- **Live model calls / evaluation:** no live Groq run has been recorded yet because no `GROQ_API_KEY` has been placed in `.env` yet. Evaluation cases are AI-written and need Yash's review; the harness is ready (`eval/README.md`) but no evaluation numbers exist.
+- **Live model calls / evaluation:** Verified live on Groq (`qwen/qwen3.8-27b`, `openai/gpt-oss-120b`, `openai/gpt-oss-20b`) after tuning prompts to `extract_v2` / `conflict_v2`. Results are recorded in `eval/results/20261229T154314Z-dev-both.json` (10 dev cases, BriefReady vs single-prompt baseline) and `eval/results/20261229T155043Z-conflicts-briefready.json` (12 conflicts + 12 near misses). All evaluation cases are AI-drafted (`reviewed_by: null`) and need Yash's human review before being treated as ground truth; held-out and planted-false-claim sets are not built yet.
 
 ## The three signature features
 
@@ -146,8 +146,9 @@ Model IDs and licences should be checked on the Groq model page before submissio
 |---|---|---|
 | Claude Opus 5.6, in OpenCode | Earlier research, architecture and documents in `context/` and `planning/`, including the starter decision graph and the HTML visual reference | Used |
 | OpenCode coding agent (session model: DeepSeek V4.1 Flash 1214 Free; provider `opencode`) | Round 2 application code, tests, deployment files and README. Anthropic subagents (planned Claude Sonnet 5.6) could not run because the API credit balance was too low, so the orchestrator built directly. | Used |
-| Qwen3.8-27B, GPT-OSS 120B and GPT-OSS 20B on Groq | Analysing requests inside the running product | Used by the product; live runs pending a key |
-| AI-written evaluation cases | Expected labels for evaluation (`eval/cases/`) | **Unreviewed** (`reviewed_by: null`); Yash must review before treating them as ground truth |
+| Qwen3.8-27B, GPT-OSS 120B and GPT-OSS 20B on Groq | Analysing requests inside the running product | Verified live locally (smoke tests + 34 eval runs) |
+| Antigravity AI coding assistant | Live smoke testing, `extract_v2`/`conflict_v2` prompt tuning, schedule-risk/vague-term fixes, expanding AI-drafted dev/conflict eval cases, and running live evaluations | Used |
+| AI-written evaluation cases | Expected labels for evaluation (`eval/cases/dev/` 10 cases, `eval/cases/conflicts/` 24 cases) | **Unreviewed** (`reviewed_by: null`); Yash must review before treating them as ground truth |
 | Round 1 deck tools | Not known to the planner | Yash to complete |
 
 **Yash should verify the exact model name shown in his OpenCode session history and copy this table into the submission PDF/form.** If any wording differs, the session history is the source of truth.
@@ -169,10 +170,9 @@ Model IDs and licences should be checked on the Groq model page before submissio
 
 ## Known limits, and what does not work yet
 
-- **No live model calls have been tested yet in this build environment** (no `GROQ_API_KEY`). The extraction/support/conflict prompts and sample cache still need a live check.
-- **No evaluation numbers have been produced yet.** Evaluation cases are AI-written drafts waiting for human review.
+- **Evaluation cases are AI-drafted drafts waiting for human review** (`reviewed_by: null`). Held-out (20) and planted-false-claim (20) sets have not been built yet, and live results were measured on the dev (10) and conflicts (24) sets.
 - **No user testing has been done yet** (0 people). Do not report testers until real sessions happen.
-- Free Groq limits (per model: 10 requests/min, 100 requests/day, 8,000 tokens/min, 200,000 tokens/day) mean roughly 36 full analyses/day before fallback; the queue makes a busy visitor wait a minute or two.
+- Free Groq limits (per model: 10 requests/min, 100 requests/day, 8,000 tokens/min, 200,000 tokens/day) mean a full analysis uses ~3,500–5,500 tokens across 3 calls (~35–55 full analyses/day before fallback), and rapid back-to-back calls trigger the 8k TPM fallback/queue.
 - The free Render service sleeps when idle; the first request can take up to a minute to wake.
 - One worker only. Do not scale horizontally without moving the queue/limits to shared storage.
 - No login or team accounts; a workspace is an HTTP-only cookie. Anyone with the workspace cookie can read its projects. Deleting the workspace or a project removes data; projects are cleaned up after 30 days.
@@ -250,7 +250,15 @@ Playwright tests cover the minimum-input home screen, a full paste → review �
 
 ## Evaluation
 
-The evaluation harness lives in `eval/` and compares BriefReady against a single-prompt LLM baseline on labelled cases. See `eval/README.md` for how to run it. **No results exist yet.** Draft cases are in `eval/cases/dev/` (4 cases) and are explicitly marked `reviewed_by: null` until Yash reviews them.
+The evaluation harness lives in `eval/` and compares BriefReady against a single-prompt LLM baseline on labelled cases. See `eval/README.md` for how to run it. All current cases are AI-drafted (`reviewed_by: null`) and need Yash's review before being treated as ground truth.
+
+**Measured locally on 29 December 2026 (`extract_v2`, `support_v1`, `conflict_v2`, graph `1.0`):**
+
+- **Dev set (10 cases, `eval/results/20261229T154314Z-dev-both.json`):**
+  - BriefReady: `10 of 10` done (`0` limited, `0` failed); status accuracy on matched claims `50 of 53 (94.3%)` vs baseline `40 of 53 (75.5%)`; False-Confirmed Rate `13 of 49 (26.5%)` vs baseline `33 of 67 (49.3%)`; evidence validity `83 of 83 (100.0%)` items / `93 of 93 (100.0%)` quotes (`0` missing items with quotes); missing-decision recall `133 of 138 (96.4%)`, precision `133 of 142 (93.7%)`; must-ask in top 5 `30 of 42 (71.4%)`; conflict recall `3 of 3 (100.0%)` with `0` false alarms; latency p50 `3.38 s`, p95 `5.73 s` (baseline p50 `1.26 s`, p95 `2.39 s`).
+- **Conflicts + near-miss set (12 real conflicts + 12 near misses, `eval/results/20261229T155043Z-conflicts-briefready.json`):**
+  - BriefReady: `24 of 24` done (`0` limited, `0` failed); conflict recall `10 of 12 (83.3%)`; near-miss false-alarm rate `0 of 12 (0.0%)` (`0` conflict false alarms overall); evidence validity `93 of 93 (100.0%)` items / `107 of 107 (100.0%)` quotes; must-ask in top 5 `21 of 24 (87.5%)`; latency p50 `2.45 s`, p95 `3.16 s`.
+- **Note on strict scoring:** the automated matcher requires exact category equality to match a claim, so several factually supported confirmed items with adjacent categories (e.g., `deliverable` vs `goal`, `content` vs `feature`) count toward the automated False-Confirmed Rate; vague-term recall only counts fallback `vague:*` items rather than extracted claims with `reason_code: vague_term`. Held-out and planted-false-claim sets are still pending.
 
 ## Deployment (free stack)
 

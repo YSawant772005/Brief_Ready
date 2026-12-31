@@ -1,0 +1,16 @@
+# Written and labelled by an AI assistant (Antigravity session, Round 2). Needs human review by Yash.
+reviewed_by: null
+id: nm07
+title: Near miss - no online payments with cash on delivery
+near_miss: true
+text: |-
+  We need a website for our tiffin service where people can order meals online. No online payments for now, cash on delivery is fine.
+claims:
+  - {id: c1, category: deliverable, status: confirmed, statement: A website is needed for the tiffin service., quotes: ["a website for our tiffin service"]}
+  - {id: c2, category: feature, status: confirmed, statement: People can order meals online., quotes: ["order meals online"]}
+  - {id: c3, category: feature, status: confirmed, statement: No online payments for now., quotes: ["No online payments for now"]}
+  - {id: c4, category: feature, status: confirmed, statement: Cash on delivery is fine., quotes: ["cash on delivery is fine"]}
+vague_terms: []
+missing: [purpose, deadline, budget]
+must_ask: [purpose]
+conflicts: []

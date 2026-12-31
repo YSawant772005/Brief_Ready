@@ -1,0 +1,16 @@
+# Written and labelled by an AI assistant (Antigravity session, Round 2). Needs human review by Yash.
+reviewed_by: null
+id: c08
+title: Schedule risk between launch and product photos
+critical: true
+text: |-
+  We need an online store for our spice brand. We must launch in 10 days. Our photographer will send all product photos and text after 15 days.
+claims:
+  - {id: c1, category: deliverable, status: confirmed, statement: An online store is needed for the spice brand., quotes: ["an online store for our spice brand"]}
+  - {id: c2, category: timeline, status: unclear, statement: Launch must happen in 10 days., quotes: ["launch in 10 days"]}
+  - {id: c3, category: responsibility, status: confirmed, statement: Photographer will send product photos and text after 15 days., quotes: ["Our photographer will send all product photos and text after 15 days"]}
+vague_terms: [10 days]
+missing: [purpose, budget]
+must_ask: [purpose]
+conflicts:
+  - {nature: schedule_risk, quotes: ["launch in 10 days", "send all product photos and text after 15 days"]}

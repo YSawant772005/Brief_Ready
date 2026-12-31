@@ -1,3 +1,4 @@
+import { ArrowLeftRight, Copy } from 'lucide-react'
 import { useState, type ReactNode } from 'react'
 import type {
   ConfirmedItem,
@@ -8,7 +9,7 @@ import type {
   UnclearItem,
 } from '../../api/types'
 import { EditText } from '../../components/EditText'
-import { StatusLabel } from '../../components/StatusLabel'
+import { useCopy } from '../../components/toastContext'
 import type { ItemActions } from '../project/useItemActions'
 
 interface RowProps<T> {
@@ -31,22 +32,44 @@ export function Quotes({ evidence, onFind }: { evidence: Evidence[]; onFind: () 
 function DateHint({ hint }: { hint: string | null }) {
   if (!hint) return null
   return (
-    <p className="text-[14px] text-muted">Possible date: {hint}. Our reading, not the client's words.</p>
+    <p className="mt-1.5 text-[12.5px] text-slate-500">
+      Possible date: {hint} (not client&apos;s words)
+    </p>
   )
 }
 
-/** Statement, edit box and the actions every item shares. */
+function BuddyAskBox({ question }: { question?: string }) {
+  const copy = useCopy()
+  if (!question) return null
+  return (
+    <div className="mt-3 flex items-start justify-between gap-2 rounded-lg bg-slate-50 px-3 py-2 text-[12.5px]">
+      <p className="min-w-0 flex-1 leading-snug text-slate-600">
+        <span className="font-semibold text-blue-700">Ask: </span>
+        {question}
+      </p>
+      <button
+        type="button"
+        title="Copy question"
+        className="inline-flex shrink-0 cursor-pointer items-center gap-1 rounded-md px-1.5 py-0.5 text-[11.5px] font-semibold text-slate-500 transition-colors hover:bg-white hover:text-blue-700"
+        onClick={() => void copy('Question', async () => question)}
+      >
+        <Copy size={11.5} aria-hidden />
+        Copy
+      </button>
+    </div>
+  )
+}
+
+/** Clean, uncluttered card body shared across Kanban cards. */
 function ItemBody({
   item,
-  status,
-  statusBadge,
+  topBadge,
   actions,
   children,
   extra,
 }: {
   item: ItemBase
-  status: 'confirmed' | 'unclear' | 'missing' | 'conflict'
-  statusBadge?: ReactNode
+  topBadge?: ReactNode
   actions: ItemActions
   children?: ReactNode
   extra?: ReactNode
@@ -55,40 +78,53 @@ function ItemBody({
   const text = item.user_text ?? item.statement
   return (
     <>
-      <div className="flex items-start justify-between gap-3">
-        <div className="min-w-0 flex-1">
-          {editing ? (
-            <EditText
-              label={`Wording for: ${text}`}
-              initial={text}
-              current={text}
-              version={item.version}
-              onSave={(next, version) =>
-                actions.saveText(item.id, next === item.statement ? null : next, version)
-              }
-              onClose={() => setEditing(false)}
-            />
-          ) : (
-            <p className="font-semibold">{text}</p>
-          )}
-        </div>
-        {statusBadge ?? <StatusLabel status={status} />}
+      {topBadge && <div className="mb-2">{topBadge}</div>}
+      <div className="min-w-0">
+        {editing ? (
+          <EditText
+            label={`Wording for: ${text}`}
+            initial={text}
+            current={text}
+            version={item.version}
+            onSave={(next, version) =>
+              actions.saveText(item.id, next === item.statement ? null : next, version)
+            }
+            onClose={() => setEditing(false)}
+          />
+        ) : (
+          <p className="text-[14.5px] leading-snug font-semibold text-slate-900">{text}</p>
+        )}
       </div>
+
       {item.user_text !== null && (
-        <p className="text-[13px] text-muted">
-          Edited by you.{' '}
-          <button type="button" className="btn-text" onClick={() => void actions.restoreText(item.id)}>
+        <p className="mt-1 text-[12px] text-slate-400">
+          Edited ·{' '}
+          <button
+            type="button"
+            className="cursor-pointer font-semibold text-slate-500 hover:text-slate-900"
+            onClick={() => void actions.restoreText(item.id)}
+          >
             Restore original
           </button>
         </p>
       )}
+
       {children}
-      <div className="mt-1 flex flex-wrap gap-x-5">
+
+      <div className="mt-3 flex flex-wrap items-center gap-x-3.5 gap-y-1 border-t border-slate-100 pt-2.5 text-[12.5px]">
         {extra}
-        <button type="button" className="btn-text" onClick={() => setEditing(true)}>
+        <button
+          type="button"
+          className="cursor-pointer font-medium text-slate-500 transition-colors hover:text-slate-900"
+          onClick={() => setEditing(true)}
+        >
           Edit<span className="sr-only">: {text}</span>
         </button>
-        <button type="button" className="btn-text" onClick={() => void actions.dismiss(item)}>
+        <button
+          type="button"
+          className="cursor-pointer font-medium text-slate-400 transition-colors hover:text-rose-600"
+          onClick={() => void actions.dismiss(item)}
+        >
           Dismiss<span className="sr-only">: {text}</span>
         </button>
       </div>
@@ -100,32 +136,40 @@ export function ConfirmedRow({ item, selected, actions, onFind }: RowProps<Confi
   const byYou = item.provenance === 'user_confirmed'
   const added = item.provenance === 'user_added'
   return (
-    <li className="row" data-row={item.id} data-selected={selected}>
+    <li
+      className={`float-card rounded-xl border border-slate-200/80 bg-white p-4 shadow-[0_2px_8px_-4px_rgba(15,23,42,0.06)] ${
+        selected ? 'border-blue-500 ring-2 ring-blue-500/20' : ''
+      }`}
+      data-row={item.id}
+      data-selected={selected}
+    >
       <ItemBody
         item={item}
-        status="confirmed"
         actions={actions}
         extra={
           item.can_reopen && (
-            <button type="button" className="btn-text" onClick={() => void actions.reopen(item.id)}>
+            <button
+              type="button"
+              className="cursor-pointer font-semibold text-blue-600 hover:text-blue-700"
+              onClick={() => void actions.reopen(item.id)}
+            >
               Undo confirmation
             </button>
           )
         }
       >
-        {item.is_exclusion && <p className="font-semibold text-muted">Not included in the work</p>}
+        {item.is_exclusion && (
+          <p className="mt-1 text-[12.5px] font-semibold text-rose-600">Not included in scope</p>
+        )}
         {(byYou || added) && (
-          <p className="text-[14px]">
+          <p className="mt-1 text-[12.5px] text-emerald-700">
             <strong>{byYou ? 'Confirmed by you' : 'Added by you'}</strong>
             {item.confirmation_note && `: ${item.confirmation_note}`}
           </p>
         )}
-        {byYou && item.evidence.length > 0 && (
-          <p className="text-[13px] text-muted">The client had written:</p>
-        )}
         <Quotes evidence={item.evidence} onFind={() => onFind(item.id)} />
         {item.replaces_text && (
-          <p className="text-[14px] text-muted">
+          <p className="mt-1.5 text-[12px] text-slate-400">
             Replaces: <span className="font-serif">“{item.replaces_text}”</span>
           </p>
         )}
@@ -137,26 +181,37 @@ export function ConfirmedRow({ item, selected, actions, onFind }: RowProps<Confi
 
 export function UnclearRow({
   item,
+  question,
   selected,
   actions,
   onFind,
   onConfirm,
-}: RowProps<UnclearItem> & { onConfirm: (itemId: string) => void }) {
+}: RowProps<UnclearItem> & { question?: string; onConfirm: (itemId: string) => void }) {
   return (
-    <li className="row" data-row={item.id} data-selected={selected}>
+    <li
+      className={`float-card rounded-xl border border-slate-200/80 bg-white p-4 shadow-[0_2px_8px_-4px_rgba(15,23,42,0.06)] ${
+        selected ? 'border-blue-500 ring-2 ring-blue-500/20' : ''
+      }`}
+      data-row={item.id}
+      data-selected={selected}
+    >
       <ItemBody
         item={item}
-        status="unclear"
         actions={actions}
         extra={
-          <button type="button" className="btn-text" onClick={() => onConfirm(item.id)}>
+          <button
+            type="button"
+            className="cursor-pointer font-semibold text-blue-600 hover:text-blue-700"
+            onClick={() => onConfirm(item.id)}
+          >
             Mark as confirmed
           </button>
         }
       >
         <Quotes evidence={item.evidence} onFind={() => onFind(item.id)} />
-        <p className="text-[14px] text-muted">{item.reason_text}</p>
+        <p className="mt-1.5 text-[13px] leading-relaxed text-slate-500">{item.reason_text}</p>
         <DateHint hint={item.date_hint} />
+        <BuddyAskBox question={question} />
       </ItemBody>
     </li>
   )
@@ -165,23 +220,21 @@ export function UnclearRow({
 const NATURE_VIEW = {
   contradiction: {
     label: 'Contradiction',
-    status: 'conflict' as const,
-    meaning: 'These two lines give opposite answers, and nothing says one replaces the other.',
-    cardClass: 'bg-conflict-bg',
+    badgeClass: 'bg-violet-100 text-violet-800',
+    borderClass: 'border-violet-200/90 border-l-[3px] border-l-violet-500',
+    meaning: 'These two lines disagree — ask which one applies.',
   },
   possible_contradiction: {
     label: 'Possible contradiction',
-    status: 'unclear' as const,
-    meaning:
-      'These pull in different directions. They are not strict opposites, so it is worth asking which matters more.',
-    cardClass: 'bg-unclear-bg',
+    badgeClass: 'bg-amber-100 text-amber-800',
+    borderClass: 'border-amber-200/90 border-l-[3px] border-l-amber-500',
+    meaning: 'These pull in different directions — clarify which matters more.',
   },
   schedule_risk: {
     label: 'Schedule risk',
-    status: 'unclear' as const,
-    meaning:
-      'This is a timing risk, not a contradiction: one date depends on work or content that arrives later.',
-    cardClass: 'bg-unclear-bg',
+    badgeClass: 'bg-amber-100 text-amber-800',
+    borderClass: 'border-amber-200/90 border-l-[3px] border-l-amber-500',
+    meaning: 'Timing risk: one date depends on content arriving later.',
   },
 }
 
@@ -201,50 +254,60 @@ export function ConflictPanel({
   onSettle: (conflictId: string) => void
 }) {
   const view = NATURE_VIEW[conflict.nature] ?? NATURE_VIEW.possible_contradiction
+  const summaryNote = conflict.explanation || view.meaning
   return (
     <li
-      className={`mb-3 rounded-lg p-4 ${view.cardClass} ${selected ? 'ring-2 ring-conflict ring-inset' : ''}`}
+      className={`float-card rounded-xl border bg-white p-4 shadow-[0_2px_10px_-4px_rgba(124,58,237,0.12)] ${view.borderClass} ${
+        selected ? 'ring-2 ring-violet-500/35' : ''
+      }`}
       data-row={item.id}
       data-selected={selected}
     >
       <ItemBody
         item={item}
-        status="unclear"
-        statusBadge={<StatusLabel status={view.status} label={view.label} />}
+        topBadge={
+          <span
+            className={`inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 text-[11px] font-bold ${view.badgeClass}`}
+          >
+            <ArrowLeftRight size={11} aria-hidden />
+            {view.label}
+          </span>
+        }
         actions={actions}
-      >
-        <p className="text-[14px]">{view.meaning}</p>
-        <div className="mt-2 grid gap-2 sm:grid-cols-2">
-          {[conflict.side_a, conflict.side_b].map((side, index) => (
-            <div key={index} className="rounded border border-line bg-surface p-2.5">
-              <p className="text-[12px] font-semibold text-muted uppercase">Phrase {index === 0 ? 'A' : 'B'}</p>
-              {side.evidence.length ? (
-                <Quotes evidence={side.evidence} onFind={() => onFind(item.id)} />
-              ) : (
-                <p className="font-semibold">{side.statement}</p>
-              )}
-            </div>
-          ))}
-        </div>
-        {conflict.explanation && <p className="mt-2 text-[14px]">{conflict.explanation}</p>}
-        {item.reason_text && item.reason_text !== conflict.explanation && (
-          <p className="text-[14px] text-muted">Why it needs an answer: {item.reason_text}</p>
-        )}
-        {question && (
-          <p className="mt-2 rounded bg-surface px-3 py-2 text-[14px]">
-            <span className="font-semibold">Question to ask: </span>
-            {question}
-          </p>
-        )}
-        <div className="my-2">
+        extra={
           <button
             type="button"
-            className={primary ? 'btn-primary' : 'btn-secondary'}
+            className={
+              primary
+                ? 'cursor-pointer rounded-lg bg-blue-600 px-3 py-1 text-[12px] font-semibold text-white shadow-2xs transition-colors hover:bg-blue-700'
+                : 'cursor-pointer rounded-lg border border-slate-200 bg-white px-3 py-1 text-[12px] font-semibold text-slate-800 transition-colors hover:border-blue-300 hover:text-blue-700'
+            }
             onClick={() => onSettle(conflict.id)}
           >
             Settle this
           </button>
+        }
+      >
+        {/* Clean stacked A vs B quotes (no cramped 2-column wrapping!) */}
+        <div className="mt-2.5 space-y-1.5 rounded-xl bg-slate-50/90 p-2.5">
+          {[conflict.side_a, conflict.side_b].map((side, index) => (
+            <div key={index} className="flex items-baseline gap-2">
+              <span className="w-5 shrink-0 text-[10.5px] font-bold tracking-wider text-slate-400 uppercase">
+                {index === 0 ? 'A' : 'B'}
+              </span>
+              <div className="min-w-0 flex-1">
+                {side.evidence.length ? (
+                  <Quotes evidence={side.evidence} onFind={() => onFind(item.id)} />
+                ) : (
+                  <p className="text-[13px] font-medium text-slate-700">{side.statement}</p>
+                )}
+              </div>
+            </div>
+          ))}
         </div>
+
+        <p className="mt-2 text-[13px] leading-relaxed text-slate-500">{summaryNote}</p>
+        <BuddyAskBox question={question} />
       </ItemBody>
     </li>
   )
@@ -252,23 +315,34 @@ export function ConflictPanel({
 
 export function MissingRow({
   item,
+  question,
   selected,
   actions,
   onConfirm,
-}: RowProps<MissingItem> & { onConfirm: (itemId: string) => void }) {
+}: RowProps<MissingItem> & { question?: string; onConfirm: (itemId: string) => void }) {
   return (
-    <li className="row" data-row={item.id} data-selected={selected}>
+    <li
+      className={`float-card rounded-xl border border-slate-200/80 bg-white p-4 shadow-[0_2px_8px_-4px_rgba(15,23,42,0.06)] ${
+        selected ? 'border-blue-500 ring-2 ring-blue-500/20' : ''
+      }`}
+      data-row={item.id}
+      data-selected={selected}
+    >
       <ItemBody
         item={item}
-        status="missing"
         actions={actions}
         extra={
-          <button type="button" className="btn-text" onClick={() => onConfirm(item.id)}>
+          <button
+            type="button"
+            className="cursor-pointer font-semibold text-blue-600 hover:text-blue-700"
+            onClick={() => onConfirm(item.id)}
+          >
             Mark as confirmed
           </button>
         }
       >
-        <p className="text-[14px] text-muted">{item.why}</p>
+        <p className="mt-1.5 text-[13px] leading-relaxed text-slate-500">{item.why}</p>
+        <BuddyAskBox question={question} />
       </ItemBody>
     </li>
   )

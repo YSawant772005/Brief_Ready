@@ -1,0 +1,15 @@
+# Written and labelled by an AI assistant (Antigravity session, Round 2). Needs human review by Yash.
+reviewed_by: null
+id: nm05
+title: Near miss - content duration shorter than launch duration
+near_miss: true
+text: |-
+  We need a 5-page website for our bakery. Our writer will deliver all copy in 5 days. We want to launch in 20 days.
+claims:
+  - {id: c1, category: deliverable, status: confirmed, statement: A 5-page website is needed for the bakery., quotes: ["a 5-page website for our bakery"]}
+  - {id: c2, category: responsibility, status: confirmed, statement: Writer will deliver all copy in 5 days., quotes: ["Our writer will deliver all copy in 5 days"]}
+  - {id: c3, category: timeline, status: unclear, statement: Launch is wanted in 20 days., quotes: ["launch in 20 days"]}
+vague_terms: [20 days]
+missing: [purpose, budget]
+must_ask: [purpose]
+conflicts: []

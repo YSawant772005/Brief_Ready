@@ -1,3 +1,4 @@
+import { CheckCircle2 } from 'lucide-react'
 import { useCallback, useEffect, useMemo, useState, type ReactNode } from 'react'
 import { errorMessage } from '../api/errors'
 import { copyText } from '../lib/clipboard'
@@ -42,15 +43,19 @@ export function ToastProvider({ children }: { children: ReactNode }) {
   return (
     <ToastContext.Provider value={value}>
       {children}
-      <div className="pointer-events-none fixed inset-x-0 bottom-20 z-40 flex justify-center px-4 md:bottom-4">
+      <div className="pointer-events-none fixed inset-x-0 bottom-20 z-40 flex justify-center px-4 md:bottom-5">
         <div role="status" aria-live="polite">
           {toast && (
-            <div className="pointer-events-auto flex items-center gap-4 rounded-lg bg-ink px-4 py-2 text-white shadow-lg">
-              <span key={toast.id}>{toast.message}</span>
+            <div
+              key={toast.id}
+              className="animate-toast-in pointer-events-auto flex items-center gap-3 rounded-full border border-white/10 bg-ink/95 px-4 py-2.5 text-[14px] font-medium text-white shadow-xl backdrop-blur-md"
+            >
+              <CheckCircle2 size={16} className="animate-check-pop text-emerald-400" aria-hidden />
+              <span>{toast.message}</span>
               {toast.action && (
                 <button
                   type="button"
-                  className="tap font-semibold underline"
+                  className="tap rounded-full bg-white/15 px-2.5 py-0.5 font-semibold text-white transition-colors hover:bg-white/25"
                   onClick={() => {
                     toast.action!.run()
                     setToast(null)

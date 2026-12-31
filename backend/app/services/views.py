@@ -220,8 +220,10 @@ def missing_view(item: Item) -> MissingItem:
 
 async def project_detail(session: AsyncSession, project: Project) -> ProjectDetail:
     run = await latest_run(session, project.id)
-    text = project.request_text
     finished = run.state not in ACTIVE_STATES
+    if finished:
+        await session.refresh(project)
+    text = project.request_text
     items = await project_items(session, project.id) if finished else []
     items.sort(key=lambda i: (_CATEGORY_ORDER[Category(i.category)], i.position))
     blocked = await _blocked(session, project.id) if finished else []
