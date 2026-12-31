@@ -34,6 +34,16 @@ from app.schemas.pipeline import (
 )
 
 NEAR_DUPLICATE = 92
+REPLY_MARKER = "--- Client reply ---"
+_RESOLVABLE_BY_REPLY = frozenset(
+    {
+        UnclearReason.VAGUE_TERM,
+        UnclearReason.TENTATIVE,
+        UnclearReason.CONDITIONAL,
+        UnclearReason.OPEN_QUESTION,
+        UnclearReason.MENTIONED_NOT_RESOLVED,
+    }
+)
 _INFERRED_DECISIONS = {
     Category.TIMELINE: "deadline",
     Category.BUDGET: "budget",
@@ -336,12 +346,76 @@ def vague_item(graph: Graph, request_text: str, hit: VagueHit) -> ItemDraft:
     )
 
 
+def _settled_later_by_reply(
+    graph: Graph, request_text: str, items: list[ItemDraft], decision: str | None, pos: int
+) -> ItemDraft | None:
+    if decision is None or REPLY_MARKER not in request_text[pos:]:
+        return None
+    for item in items:
+        if item.status is not ItemStatus.CONFIRMED or not item.spans:
+            continue
+        if graph.decision_of(item.concept_id) != decision:
+            continue
+        start = min(s.start for s in item.spans)
+        if start > pos and REPLY_MARKER in request_text[pos:start]:
+            return item
+    return None
+
+
+def _resolve_by_reply(graph: Graph, request_text: str, items: list[ItemDraft]) -> list[ItemDraft]:
+    """Drop earlier unclear items whose decision was confirmed in a later client reply."""
+    if REPLY_MARKER not in request_text:
+        return items
+    kept: list[ItemDraft] = []
+    for item in items:
+        if (
+            item.status is ItemStatus.UNCLEAR
+            and item.reason_code in _RESOLVABLE_BY_REPLY
+            and item.spans
+        ):
+            pos = max(s.end for s in item.spans)
+            holder = _settled_later_by_reply(
+                graph, request_text, items, graph.decision_of(item.concept_id), pos
+            )
+            if holder is not None:
+                old_words = " … ".join(request_text[s.start : s.end] for s in item.spans)
+                if old_words and old_words not in (holder.replaces_text or ""):
+                    holder.replaces_text = (
+                        f"{holder.replaces_text}; {old_words}"
+                        if holder.replaces_text
+                        else old_words
+                    )
+                known = {(s.start, s.end, s.role) for s in holder.spans}
+                extra = [
+                    s.model_copy(update={"role": SpanRole.REPLACED})
+                    for s in item.spans
+                    if (s.start, s.end, SpanRole.REPLACED) not in known
+                ]
+                holder.spans = holder.spans + extra
+                continue
+        kept.append(item)
+    return kept
+
+
 def cover_vague(
     graph: Graph, request_text: str, items: list[ItemDraft], hits: list[VagueHit]
 ) -> list[ItemDraft]:
     """Every flagged term ends up in at least one Unclear item about the same decision."""
     added = []
     for hit in hits:
+        holder = _settled_later_by_reply(graph, request_text, items, hit.cls.decision, hit.end)
+        if holder is not None:
+            term = request_text[hit.start : hit.end]
+            if term and term not in (holder.replaces_text or ""):
+                holder.replaces_text = (
+                    f"{holder.replaces_text}; {term}" if holder.replaces_text else term
+                )
+            known = {(s.start, s.end, s.role) for s in holder.spans}
+            if (hit.start, hit.end, SpanRole.REPLACED) not in known:
+                holder.spans = holder.spans + [
+                    Span(start=hit.start, end=hit.end, role=SpanRole.REPLACED)
+                ]
+            continue
         covered = any(
             item.status is ItemStatus.UNCLEAR
             and _overlaps(item.spans, hit.start, hit.end)
@@ -426,6 +500,7 @@ def build_items(
         ]
 
     ordered = sorted(items.values(), key=lambda i: min(s.start for s in i.spans))
-    merged = merge_duplicates(graph, ordered)
+    resolved = _resolve_by_reply(graph, request_text, ordered)
+    merged = merge_duplicates(graph, resolved)
     covered = cover_vague(graph, request_text, merged, hits)
     return Built(merge_duplicates(graph, covered), drafts, blocked)

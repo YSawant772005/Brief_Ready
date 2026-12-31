@@ -1,0 +1,14 @@
+# Written and labelled by an AI assistant (Antigravity session, Round 2). Needs human review by Yash.
+reviewed_by: null
+id: nm08
+title: Near miss - old site page count as background vs new site page count
+near_miss: true
+text: |-
+  Our old website had 22 pages and was hard to update. For this new website for our school, we need 6 pages. Launch by 1 June 2027.
+claims:
+  - {id: c1, category: deliverable, status: confirmed, statement: A new 6-page website is needed for the school., quotes: ["new website for our school, we need 6 pages"]}
+  - {id: c2, category: timeline, status: confirmed, statement: Launch by 1 June 2027., quotes: ["Launch by 1 June 2027"]}
+vague_terms: []
+missing: [purpose, budget]
+must_ask: [purpose]
+conflicts: []

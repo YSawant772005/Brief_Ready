@@ -33,6 +33,10 @@ export function useChange(projectId: string) {
       await queryClient.cancelQueries({ queryKey: projectKey(projectId) })
       queryClient.setQueryData(projectKey(projectId), next)
       void queryClient.invalidateQueries({ queryKey: ['export', projectId] })
+      void queryClient.invalidateQueries({ queryKey: ['estimate', projectId] })
+      void queryClient.invalidateQueries({ queryKey: ['final-doc', projectId] })
+      void queryClient.invalidateQueries({ queryKey: ['rag-documents'] })
+      void queryClient.invalidateQueries({ queryKey: ['project-rag', projectId] })
       void queryClient.invalidateQueries({ queryKey: ['projects'] })
       return next
     },

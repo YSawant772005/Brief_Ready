@@ -1,0 +1,14 @@
+# Written and labelled by an AI assistant (Antigravity session, Round 2). Needs human review by Yash.
+reviewed_by: null
+id: c11
+title: Tension between simple minimal site and feature-rich scope
+text: |-
+  Build a simple, minimal website for our SaaS tool, but make it feature-rich with custom analytics dashboards and multi-language workflows.
+claims:
+  - {id: c1, category: deliverable, status: unclear, statement: A simple, minimal website is wanted for the SaaS tool., quotes: ["a simple, minimal website for our SaaS tool"]}
+  - {id: c2, category: feature, status: confirmed, statement: Custom analytics dashboards are wanted., quotes: ["feature-rich with custom analytics dashboards"]}
+vague_terms: [simple, minimal]
+missing: [purpose, deadline, budget]
+must_ask: [purpose]
+conflicts:
+  - {nature: possible_contradiction, quotes: ["simple, minimal website", "feature-rich with custom analytics dashboards"]}

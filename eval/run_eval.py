@@ -265,6 +265,7 @@ async def run_set(
     use_cache: bool,
     allow_limited: bool,
     label: str,
+    delay: float = 0.0,
 ) -> Path:
     from app.config import get_settings
 
@@ -327,6 +328,8 @@ async def run_set(
                 f"false_confirmed={score['claims']['false_confirmed']} "
                 f"time={score['duration_ms']}ms"
             )
+            if delay > 0 and not cached:
+                await asyncio.sleep(delay)
         summary = aggregate(scores, check_conflicts=check_conflicts)
         summary["cache_hits"] = cache_hits
         summary["wall_seconds"] = round(time.perf_counter() - started, 1)
@@ -356,6 +359,12 @@ def main(argv: list[str] | None = None) -> int:
     )
     parser.add_argument("--label", default=None, help="short label used in the result file name")
     parser.add_argument("--cases-dir", type=Path, default=None)
+    parser.add_argument(
+        "--delay",
+        type=float,
+        default=0.0,
+        help="seconds to pause after each uncached model run (helps free-tier rate limits)",
+    )
     args = parser.parse_args(argv)
     cases_dir = (args.cases_dir or SET_DIRS[args.set_name]).resolve()
     if not cases_dir.is_dir():
@@ -371,6 +380,7 @@ def main(argv: list[str] | None = None) -> int:
                 use_cache=not args.no_cache,
                 allow_limited=args.allow_limited,
                 label=label,
+                delay=args.delay,
             )
         )
     except CaseError as error:

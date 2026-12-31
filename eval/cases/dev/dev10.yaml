@@ -1,0 +1,17 @@
+# Written and labelled by an AI assistant (Antigravity session, Round 2). Needs human review by Yash.
+reviewed_by: null
+id: dev10
+title: Dental clinic site with clear specs and background
+critical: true
+text: |-
+  Our old site was slow and had 18 pages. Please build a 4-page website for Rao Dental: Home, Services, Team, Contact. It must load fast, under 2 seconds. I will send all text and photos by 10 January 2027. Launch by 31 January 2027. Budget is Rs 60,000.
+claims:
+  - {id: c1, category: deliverable, status: confirmed, statement: A 4-page website is needed for Rao Dental with Home, Services, Team and Contact., quotes: ["build a 4-page website for Rao Dental: Home, Services, Team, Contact"]}
+  - {id: c2, category: quality, status: confirmed, statement: The website must load under 2 seconds., quotes: ["load fast, under 2 seconds"]}
+  - {id: c3, category: responsibility, status: confirmed, statement: The client will send all text and photos by 10 January 2027., quotes: ["I will send all text and photos by 10 January 2027"]}
+  - {id: c4, category: timeline, status: confirmed, statement: Launch is by 31 January 2027., quotes: ["Launch by 31 January 2027"]}
+  - {id: c5, category: budget, status: confirmed, statement: Budget is Rs 60,000., quotes: ["Budget is Rs 60,000"]}
+vague_terms: []
+missing: [purpose, target_audience, success_criteria, approver, maintenance, design_style, brand_assets, domain_hosting, content_editing, languages]
+must_ask: [purpose, success_criteria, domain_hosting, brand_assets]
+conflicts: []

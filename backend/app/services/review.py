@@ -14,6 +14,7 @@ from app.schemas.api import (
 )
 from app.schemas.enums import ACTIVE_STATES, ItemStatus, Provenance
 from app.schemas.pipeline import ConflictSide, ItemDraft
+from app.services import rag
 from app.services.errors import AppError, not_found, run_active
 from app.services.runs import AppContext
 from app.services.store import add_item, project_items, sync_discovery
@@ -78,6 +79,7 @@ async def _finish(session: AsyncSession, project_id: str, *, rediscover: bool) -
     project.updated_at = utcnow()
     if rediscover:
         await sync_discovery(session, project)
+    await rag.sync_project_document(session, project)
     await session.commit()
     return project
 

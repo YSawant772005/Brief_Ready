@@ -1,20 +1,33 @@
 import { errorFromResponse, networkError } from './errors'
 import type {
+  AddClientReply,
   AddItem,
   ConfirmItem,
   CreateProject,
+  CreateRagDocument,
+  EstimateRequest,
   ExportFormat,
   ExportPart,
   ExportResult,
+  FinalDocumentRequest,
+  FinalDocumentView,
+  MarketEstimateView,
   ProjectCreated,
   ProjectDetail,
   ProjectListItem,
+  RagAnswerView,
+  RagCitationView,
+  RagDocumentView,
+  RagOverviewView,
+  RagQueryRequest,
   ResolveConflict,
   RunStatus,
   Sample,
   UpdateItem,
   UpdateProject,
   UpdateQuestion,
+  UpdateWorkspaceProfile,
+  WorkspaceProfileView,
 } from './types'
 
 type Transport = (url: string, init: RequestInit) => Promise<Response>
@@ -87,6 +100,8 @@ export const api = {
     request<ProjectDetail>('PATCH', `/projects/${id(projectId)}`, body),
   deleteProject: (projectId: string) => request<void>('DELETE', `/projects/${id(projectId)}`),
   getRun: (projectId: string) => request<RunStatus>('GET', `/projects/${id(projectId)}/run`),
+  addClientReply: (projectId: string, body: AddClientReply) =>
+    request<ProjectDetail>('POST', `/projects/${id(projectId)}/reply`, body),
   retry: (projectId: string) => request<unknown>('POST', `/projects/${id(projectId)}/retry`),
   addItem: (projectId: string, body: AddItem) =>
     request<ProjectDetail>('POST', `/projects/${id(projectId)}/items`, body),
@@ -102,5 +117,19 @@ export const api = {
     request<ProjectDetail>('PATCH', `/questions/${id(questionId)}`, body),
   export: (projectId: string, part: ExportPart, format: ExportFormat) =>
     request<ExportResult>('GET', `/projects/${id(projectId)}/export?part=${part}&format=${format}`),
+  listRagDocuments: () => request<RagOverviewView>('GET', '/rag/documents'),
+  createRagDocument: (body: CreateRagDocument) =>
+    request<RagDocumentView>('POST', '/rag/documents', body),
+  deleteRagDocument: (docId: string) => request<void>('DELETE', `/rag/documents/${id(docId)}`),
+  askRag: (body: RagQueryRequest) => request<RagAnswerView>('POST', '/rag/ask', body),
+  getProjectRagContext: (projectId: string) =>
+    request<RagCitationView[]>('GET', `/projects/${id(projectId)}/rag-context`),
+  estimateProject: (projectId: string, body: EstimateRequest = {}) =>
+    request<MarketEstimateView>('POST', `/projects/${id(projectId)}/estimate`, body),
+  generateFinalDocument: (projectId: string, body: FinalDocumentRequest = {}) =>
+    request<FinalDocumentView>('POST', `/projects/${id(projectId)}/document`, body),
+  getWorkspaceProfile: () => request<WorkspaceProfileView>('GET', '/workspace/profile'),
+  updateWorkspaceProfile: (body: UpdateWorkspaceProfile) =>
+    request<WorkspaceProfileView>('PATCH', '/workspace/profile', body),
   deleteWorkspace: () => request<void>('DELETE', '/workspace'),
 }

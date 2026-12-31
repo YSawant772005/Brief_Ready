@@ -1,0 +1,15 @@
+# Written and labelled by an AI assistant (Antigravity session, Round 2). Needs human review by Yash.
+reviewed_by: null
+id: c02
+title: Conflicting budgets
+critical: true
+text: |-
+  Please build an online store for our ceramic mugs. Our total budget is Rs 30,000. We can spend up to Rs 75,000 for this project.
+claims:
+  - {id: c1, category: deliverable, status: confirmed, statement: An online store is needed for ceramic mugs., quotes: ["an online store for our ceramic mugs"]}
+  - {id: c2, category: budget, status: unclear, statement: Budget is conflicting., quotes: ["total budget is Rs 30,000"]}
+vague_terms: []
+missing: [purpose, deadline]
+must_ask: [budget]
+conflicts:
+  - {nature: contradiction, quotes: ["total budget is Rs 30,000", "spend up to Rs 75,000"]}

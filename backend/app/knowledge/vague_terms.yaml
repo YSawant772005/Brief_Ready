@@ -6,7 +6,7 @@ classes:
     decision: design_style
     follow_up: Which two or three sites have the look you want?
     reason: '"{term}" can mean different things to different people.'
-    terms: [modern, clean, professional, simple, nice, sleek, fancy, elegant, stylish, beautiful]
+    terms: [modern, clean, professional, simple, nice, sleek, fancy, elegant, stylish, beautiful, calm, minimal, fun, playful]
   - id: time
     category: timeline
     decision: deadline
@@ -33,7 +33,7 @@ classes:
     decision: null
     follow_up: Who will use it, and what must they manage without help?
     reason: '"{term}" depends on who is using it.'
-    terms: [easy to use, user-friendly, user friendly, intuitive]
+    terms: [easy to use, easy to handle, easy to manage, user-friendly, user friendly, intuitive]
   - id: open_ended
     category: feature
     decision: null

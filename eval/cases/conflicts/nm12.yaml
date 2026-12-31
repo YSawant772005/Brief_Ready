@@ -1,0 +1,15 @@
+# Written and labelled by an AI assistant (Antigravity session, Round 2). Needs human review by Yash.
+reviewed_by: null
+id: nm12
+title: Near miss - two different counts for pages and gallery items
+near_miss: true
+text: |-
+  Build a 4-page photography portfolio website. The gallery page should show 24 sample photographs. Launch by 20 April 2027.
+claims:
+  - {id: c1, category: deliverable, status: confirmed, statement: A 4-page photography portfolio website is wanted., quotes: ["Build a 4-page photography portfolio website"]}
+  - {id: c2, category: content, status: confirmed, statement: The gallery page should show 24 sample photographs., quotes: ["gallery page should show 24 sample photographs"]}
+  - {id: c3, category: timeline, status: confirmed, statement: Launch by 20 April 2027., quotes: ["Launch by 20 April 2027"]}
+vague_terms: []
+missing: [purpose, budget]
+must_ask: [purpose]
+conflicts: []

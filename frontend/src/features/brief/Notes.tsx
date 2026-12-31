@@ -1,3 +1,4 @@
+import { StickyNote } from 'lucide-react'
 import { useEffect, useRef, useState } from 'react'
 import { api } from '../../api/client'
 import { ApiError, errorMessage } from '../../api/errors'
@@ -58,21 +59,30 @@ export function Notes({ project }: { project: ProjectDetail }) {
   )
 
   return (
-    <section className="mt-8">
-      <label htmlFor="notes" className="mb-2 block text-[17px] font-semibold">
-        Notes
-      </label>
+    <section>
+      <div className="mb-2.5 flex items-center justify-between gap-2">
+        <label
+          htmlFor="notes"
+          className="flex items-center gap-2 text-[15px] font-bold text-slate-950"
+        >
+          <span className="flex h-7 w-7 items-center justify-center rounded-lg bg-slate-100 text-slate-600">
+            <StickyNote size={14.5} aria-hidden />
+          </span>
+          Notes
+        </label>
+        <p role="status" className="text-[12px] font-medium text-slate-400">
+          {status || 'Auto-saved'}
+        </p>
+      </div>
       <textarea
         id="notes"
-        className="field"
-        rows={5}
+        className="field min-h-[110px] resize-y text-[13.5px]"
+        rows={4}
         maxLength={5000}
+        placeholder="Jot down internal calls, pricing thoughts, or delivery notes…"
         value={draft}
         onChange={(event) => setDraft(event.target.value)}
       />
-      <p role="status" className="mt-1 text-[13px] text-muted">
-        {status}
-      </p>
       {elsewhere && (
         <div role="alert" className="mt-2 rounded-lg border border-unclear bg-unclear-bg p-3">
           <p className="font-semibold">This was changed elsewhere.</p>

@@ -1,0 +1,15 @@
+# Written and labelled by an AI assistant (Antigravity session, Round 2). Needs human review by Yash.
+reviewed_by: null
+id: c10
+title: Schedule risk between calendar launch date and content date
+text: |-
+  We need a 4-page website for our yoga centre. The site must launch by 10 February 2027. We will hand over the final photos and copy on 25 February 2027.
+claims:
+  - {id: c1, category: deliverable, status: confirmed, statement: A 4-page website is needed for the yoga centre., quotes: ["a 4-page website for our yoga centre"]}
+  - {id: c2, category: timeline, status: confirmed, statement: The site must launch by 10 February 2027., quotes: ["launch by 10 February 2027"]}
+  - {id: c3, category: content, status: confirmed, statement: Final photos and copy will be handed over on 25 February 2027., quotes: ["hand over the final photos and copy on 25 February 2027"]}
+vague_terms: []
+missing: [purpose, budget]
+must_ask: [purpose]
+conflicts:
+  - {nature: schedule_risk, quotes: ["launch by 10 February 2027", "hand over the final photos and copy on 25 February 2027"]}

@@ -1,0 +1,15 @@
+# Written and labelled by an AI assistant (Antigravity session, Round 2). Needs human review by Yash.
+reviewed_by: null
+id: c01
+title: Conflicting launch dates
+critical: true
+text: |-
+  We need a 6-page website for our architecture studio. Launch must be 1 March 2027. Also we have until the end of April 2027 for launch.
+claims:
+  - {id: c1, category: deliverable, status: confirmed, statement: A 6-page website is needed for the architecture studio., quotes: ["a 6-page website for our architecture studio"]}
+  - {id: c2, category: timeline, status: unclear, statement: Launch date is conflicting., quotes: ["Launch must be 1 March 2027"]}
+vague_terms: []
+missing: [purpose, budget]
+must_ask: [deadline]
+conflicts:
+  - {nature: contradiction, quotes: ["Launch must be 1 March 2027", "until the end of April 2027 for launch"]}

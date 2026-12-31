@@ -1,0 +1,14 @@
+# Written and labelled by an AI assistant (Antigravity session, Round 2). Needs human review by Yash.
+reviewed_by: null
+id: c12
+title: Incompatible static no-backend site with user login
+text: |-
+  We want a purely static website with no backend server at all. Customers must also create accounts and log in to view their saved orders.
+claims:
+  - {id: c1, category: constraint, status: confirmed, statement: A purely static website with no backend server is wanted., quotes: ["a purely static website with no backend server"]}
+  - {id: c2, category: feature, status: confirmed, statement: Customers must create accounts and log in., quotes: ["create accounts and log in to view their saved orders"]}
+vague_terms: []
+missing: [purpose, deadline, budget]
+must_ask: [purpose]
+conflicts:
+  - {nature: possible_contradiction, quotes: ["no backend server", "create accounts and log in"]}

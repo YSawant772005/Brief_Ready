@@ -1,0 +1,15 @@
+# Written and labelled by an AI assistant (Antigravity session, Round 2). Needs human review by Yash.
+reviewed_by: null
+id: c03
+title: Conflicting page counts without change cue
+critical: true
+text: |-
+  We want a portfolio website for our law firm with 5 pages. The website should include 12 pages in total. Launch by 10 June 2027.
+claims:
+  - {id: c1, category: deliverable, status: confirmed, statement: A portfolio website is wanted for the law firm., quotes: ["a portfolio website for our law firm"]}
+  - {id: c2, category: timeline, status: confirmed, statement: Launch by 10 June 2027., quotes: ["Launch by 10 June 2027"]}
+vague_terms: []
+missing: [purpose, budget]
+must_ask: [page_list]
+conflicts:
+  - {nature: contradiction, quotes: ["with 5 pages", "include 12 pages in total"]}

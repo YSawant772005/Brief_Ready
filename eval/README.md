@@ -2,7 +2,7 @@
 
 This folder measures the product against labels fixed **before** running it, and compares BriefReady with a single-prompt baseline using the same extractor model.
 
-**Current state:** draft cases exist (`eval/cases/dev/dev01..dev04.yaml`). The runner, scoring and tests are written; **no real evaluation run has been done yet** because no `GROQ_API_KEY` is configured. Every case is marked `reviewed_by: null` and needs Yash to review it before it counts as ground truth.
+**Current state:** **10 dev cases** (`eval/cases/dev/dev01..dev10.yaml`) and **24 conflict/near-miss cases** (`eval/cases/conflicts/c01..c12.yaml`, `nm01..nm12.yaml`) exist and have been run live against Groq (results saved in `eval/results/20261229T154314Z-dev-both.json` and `eval/results/20261229T155043Z-conflicts-briefready.json`). Every case is marked `reviewed_by: null` and needs Yash to review it before it counts as human ground truth. Held-out and planted-false-claim sets are not built yet.
 
 ## Run
 
@@ -34,7 +34,7 @@ backend\.venv\Scripts\python -m pytest eval\tests -q -p no:warnings
 | Conflicts | `eval/cases/conflicts/` | 12 real conflicts + 12 near misses | C2: conflict recall (target ≥ 80%) and near-miss false alarms (target ≤ 20%). Mark near misses `near_miss: true`. |
 | Planted false claims | not built yet | 20 | Evidence Lock without extraction. |
 
-Current draft count: **4 dev cases**. More cases must be written and reviewed before submitting numbers.
+Current draft count: **10 dev cases** and **24 conflict/near-miss cases** (`reviewed_by: null`). Held-out and planted-false-claim sets still need to be written, and all cases need human review.
 
 ## Case format
 

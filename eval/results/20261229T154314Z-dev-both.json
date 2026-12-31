@@ -1,0 +1,1850 @@
+{
+  "metadata": {
+    "run_at": "2026-12-29T15:37:23+00:00",
+    "set": "dev",
+    "logic": "both",
+    "cases_dir": "eval\\cases\\dev",
+    "case_count": 10,
+    "cases_reviewed": 0,
+    "cases_needs_human_review": 10,
+    "commit": "unknown",
+    "working_tree_dirty": false,
+    "scoring_version": "1",
+    "python": "3.13.17",
+    "platform": "Windows-11-10.0.26300-SP0",
+    "extract_model": "qwen/qwen3.8-27b",
+    "extract_fallback_model": "openai/gpt-oss-120b",
+    "support_model": "openai/gpt-oss-120b",
+    "support_fallback_model": "openai/gpt-oss-20b",
+    "conflict_model": "openai/gpt-oss-20b",
+    "conflict_fallback_model": "openai/gpt-oss-120b",
+    "prompt_versions": {
+      "extract": "extract_v2",
+      "support": "support_v1",
+      "conflict": "conflict_v2"
+    },
+    "graph_version": "1.0",
+    "baseline_version": "baseline_v1",
+    "baseline_prompt_sha256": "69598ed53561d58b",
+    "modes": {
+      "briefready": {
+        "cases": 10,
+        "states": {
+          "done": 10,
+          "done_limited": 0,
+          "failed": 0
+        },
+        "claims": {
+          "labels": 67,
+          "predicted": 79,
+          "matched": 53,
+          "correct_status": 50,
+          "precision": 0.6709,
+          "recall": 0.791,
+          "status_accuracy": 0.9434
+        },
+        "false_confirmed": {
+          "false": 13,
+          "confirmed": 49,
+          "rate": 0.2653
+        },
+        "evidence": {
+          "items_checked": 83,
+          "items_valid": 83,
+          "spans_total": 93,
+          "spans_valid": 93,
+          "invalid_quotes": 0,
+          "missing_items_with_quotes": 0,
+          "item_validity": 1.0,
+          "span_validity": 1.0
+        },
+        "vague_terms": {
+          "labels": 16,
+          "predicted": 3,
+          "matched": 2,
+          "precision": 0.6667,
+          "recall": 0.125
+        },
+        "missing_decisions": {
+          "labels": 138,
+          "predicted": 142,
+          "matched": 133,
+          "precision": 0.9366,
+          "recall": 0.9638
+        },
+        "must_ask_top5": {
+          "labels": 42,
+          "top5_matched": 30,
+          "recall": 0.7143
+        },
+        "time_ms": {
+          "p50": 3379.4,
+          "p95": 5725.7
+        },
+        "conflicts": {
+          "expected": 3,
+          "found": 3,
+          "recall": 1.0,
+          "false_alarms": 0,
+          "predicted": 3,
+          "near_misses": 0,
+          "near_misses_flagged": 0,
+          "false_alarm_rate": null
+        },
+        "cache_hits": 0,
+        "wall_seconds": 185.1
+      },
+      "baseline": {
+        "cases": 10,
+        "states": {
+          "done": 10,
+          "done_limited": 0,
+          "failed": 0
+        },
+        "claims": {
+          "labels": 67,
+          "predicted": 76,
+          "matched": 53,
+          "correct_status": 40,
+          "precision": 0.6974,
+          "recall": 0.791,
+          "status_accuracy": 0.7547
+        },
+        "false_confirmed": {
+          "false": 33,
+          "confirmed": 67,
+          "rate": 0.4925
+        },
+        "evidence": {
+          "items_checked": 76,
+          "items_valid": 76,
+          "spans_total": 76,
+          "spans_valid": 76,
+          "invalid_quotes": 0,
+          "missing_items_with_quotes": 0,
+          "item_validity": 1.0,
+          "span_validity": 1.0
+        },
+        "vague_terms": {
+          "labels": 16,
+          "predicted": 0,
+          "matched": 0,
+          "precision": null,
+          "recall": 0.0
+        },
+        "missing_decisions": {
+          "labels": 138,
+          "predicted": 0,
+          "matched": 0,
+          "precision": null,
+          "recall": 0.0
+        },
+        "must_ask_top5": {
+          "labels": 42,
+          "top5_matched": 0,
+          "recall": 0.0
+        },
+        "time_ms": {
+          "p50": 1261.7,
+          "p95": 2387.8
+        },
+        "conflicts": {
+          "expected": 3,
+          "found": 0,
+          "recall": 0.0,
+          "false_alarms": 0,
+          "predicted": 0,
+          "near_misses": 0,
+          "near_misses_flagged": 0,
+          "false_alarm_rate": null
+        },
+        "cache_hits": 0,
+        "wall_seconds": 164.9
+      }
+    }
+  },
+  "cases": [
+    {
+      "mode": "briefready",
+      "scores": [
+        {
+          "state": "done",
+          "limited_reason": null,
+          "duration_ms": 3379.4,
+          "model_calls": 3.0,
+          "claims": {
+            "labels": 9,
+            "predicted": 9,
+            "matched": 6,
+            "correct_status": 6,
+            "confirmed_predicted": 6,
+            "false_confirmed": 2,
+            "matched_pred_indices": [
+              0,
+              3,
+              4,
+              5,
+              7,
+              8
+            ],
+            "matched_label_indices": [
+              0,
+              3,
+              4,
+              5,
+              7,
+              8
+            ]
+          },
+          "evidence": {
+            "items_checked": 9,
+            "items_valid": 9,
+            "spans_total": 9,
+            "spans_valid": 9,
+            "invalid_quotes": 0,
+            "missing_items_with_quotes": 0
+          },
+          "vague": {
+            "labels": 2,
+            "predicted": 0,
+            "matched": 0,
+            "predicted_terms": []
+          },
+          "missing": {
+            "labels": 14,
+            "predicted": 15,
+            "matched": 14,
+            "missing_ids": []
+          },
+          "questions": {
+            "labels": 4,
+            "top5_matched": 3,
+            "top5_size": 5,
+            "top5_ids": [
+              "booking_rules",
+              "feature_list",
+              "page_list",
+              "purpose",
+              "text_owner"
+            ],
+            "must_ask_missed": [
+              "booking_confirmations"
+            ]
+          },
+          "conflicts": {
+            "expected": 0,
+            "found": 0,
+            "predicted": 0,
+            "false_alarms": 0,
+            "near_miss": false,
+            "predicted_natures": []
+          },
+          "id": "dev01",
+          "title": "Yoga studio website",
+          "needs_human_review": true,
+          "briefready_notices": [],
+          "briefready_blocked": 0
+        },
+        {
+          "state": "done",
+          "limited_reason": null,
+          "duration_ms": 3728.5,
+          "model_calls": 3.0,
+          "claims": {
+            "labels": 9,
+            "predicted": 9,
+            "matched": 6,
+            "correct_status": 5,
+            "confirmed_predicted": 6,
+            "false_confirmed": 3,
+            "matched_pred_indices": [
+              1,
+              2,
+              3,
+              6,
+              7,
+              8
+            ],
+            "matched_label_indices": [
+              1,
+              2,
+              3,
+              6,
+              7,
+              8
+            ]
+          },
+          "evidence": {
+            "items_checked": 10,
+            "items_valid": 10,
+            "spans_total": 11,
+            "spans_valid": 11,
+            "invalid_quotes": 0,
+            "missing_items_with_quotes": 0
+          },
+          "vague": {
+            "labels": 3,
+            "predicted": 1,
+            "matched": 1,
+            "predicted_terms": [
+              "etc"
+            ]
+          },
+          "missing": {
+            "labels": 18,
+            "predicted": 19,
+            "matched": 17,
+            "missing_ids": [
+              "content_editing"
+            ]
+          },
+          "questions": {
+            "labels": 4,
+            "top5_matched": 2,
+            "top5_size": 5,
+            "top5_ids": [
+              "deadline",
+              "delivery_options",
+              "page_list",
+              "product_data_owner",
+              "purpose"
+            ],
+            "must_ask_missed": [
+              "order_management",
+              "refunds"
+            ]
+          },
+          "conflicts": {
+            "expected": 0,
+            "found": 0,
+            "predicted": 0,
+            "false_alarms": 0,
+            "near_miss": false,
+            "predicted_natures": []
+          },
+          "id": "dev02",
+          "title": "Messy pickle shop message",
+          "needs_human_review": true,
+          "briefready_notices": [],
+          "briefready_blocked": 0
+        },
+        {
+          "state": "done",
+          "limited_reason": null,
+          "duration_ms": 2961.9,
+          "model_calls": 3.0,
+          "claims": {
+            "labels": 8,
+            "predicted": 11,
+            "matched": 8,
+            "correct_status": 7,
+            "confirmed_predicted": 5,
+            "false_confirmed": 0,
+            "matched_pred_indices": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7
+            ],
+            "matched_label_indices": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7
+            ]
+          },
+          "evidence": {
+            "items_checked": 11,
+            "items_valid": 11,
+            "spans_total": 11,
+            "spans_valid": 11,
+            "invalid_quotes": 0,
+            "missing_items_with_quotes": 0
+          },
+          "vague": {
+            "labels": 1,
+            "predicted": 0,
+            "matched": 0,
+            "predicted_terms": []
+          },
+          "missing": {
+            "labels": 13,
+            "predicted": 10,
+            "matched": 10,
+            "missing_ids": [
+              "budget",
+              "maintenance",
+              "user_roles"
+            ]
+          },
+          "questions": {
+            "labels": 4,
+            "top5_matched": 2,
+            "top5_size": 5,
+            "top5_ids": [
+              "app_platforms",
+              "budget",
+              "deadline",
+              "existing_backend",
+              "purpose"
+            ],
+            "must_ask_missed": [
+              "login_method",
+              "user_roles"
+            ]
+          },
+          "conflicts": {
+            "expected": 0,
+            "found": 0,
+            "predicted": 0,
+            "false_alarms": 0,
+            "near_miss": false,
+            "predicted_natures": []
+          },
+          "id": "dev03",
+          "title": "Housing society app",
+          "needs_human_review": true,
+          "briefready_notices": [],
+          "briefready_blocked": 0
+        },
+        {
+          "state": "done",
+          "limited_reason": null,
+          "duration_ms": 3532.4,
+          "model_calls": 3.0,
+          "claims": {
+            "labels": 6,
+            "predicted": 6,
+            "matched": 6,
+            "correct_status": 5,
+            "confirmed_predicted": 5,
+            "false_confirmed": 1,
+            "matched_pred_indices": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5
+            ],
+            "matched_label_indices": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5
+            ]
+          },
+          "evidence": {
+            "items_checked": 6,
+            "items_valid": 6,
+            "spans_total": 6,
+            "spans_valid": 6,
+            "invalid_quotes": 0,
+            "missing_items_with_quotes": 0
+          },
+          "vague": {
+            "labels": 1,
+            "predicted": 0,
+            "matched": 0,
+            "predicted_terms": []
+          },
+          "missing": {
+            "labels": 8,
+            "predicted": 9,
+            "matched": 8,
+            "missing_ids": []
+          },
+          "questions": {
+            "labels": 4,
+            "top5_matched": 2,
+            "top5_size": 5,
+            "top5_ids": [
+              "budget",
+              "deadline",
+              "feature_list",
+              "purpose",
+              "success_criteria"
+            ],
+            "must_ask_missed": [
+              "brand_assets",
+              "target_audience"
+            ]
+          },
+          "conflicts": {
+            "expected": 0,
+            "found": 0,
+            "predicted": 0,
+            "false_alarms": 0,
+            "near_miss": false,
+            "predicted_natures": []
+          },
+          "id": "dev04",
+          "title": "Design only, loyalty screens",
+          "needs_human_review": true,
+          "briefready_notices": [],
+          "briefready_blocked": 0
+        },
+        {
+          "state": "done",
+          "limited_reason": null,
+          "duration_ms": 5725.7,
+          "model_calls": 3.0,
+          "claims": {
+            "labels": 9,
+            "predicted": 10,
+            "matched": 8,
+            "correct_status": 8,
+            "confirmed_predicted": 6,
+            "false_confirmed": 1,
+            "matched_pred_indices": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              6,
+              7,
+              8
+            ],
+            "matched_label_indices": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              6,
+              7,
+              8
+            ]
+          },
+          "evidence": {
+            "items_checked": 11,
+            "items_valid": 11,
+            "spans_total": 13,
+            "spans_valid": 13,
+            "invalid_quotes": 0,
+            "missing_items_with_quotes": 0
+          },
+          "vague": {
+            "labels": 2,
+            "predicted": 0,
+            "matched": 0,
+            "predicted_terms": []
+          },
+          "missing": {
+            "labels": 18,
+            "predicted": 18,
+            "matched": 18,
+            "missing_ids": []
+          },
+          "questions": {
+            "labels": 5,
+            "top5_matched": 5,
+            "top5_size": 5,
+            "top5_ids": [
+              "deadline",
+              "delivery_options",
+              "payment_methods",
+              "product_catalogue",
+              "purpose"
+            ],
+            "must_ask_missed": []
+          },
+          "conflicts": {
+            "expected": 1,
+            "found": 1,
+            "predicted": 1,
+            "false_alarms": 0,
+            "near_miss": false,
+            "predicted_natures": [
+              "contradiction"
+            ]
+          },
+          "id": "dev05",
+          "title": "Bakery site with change of mind and payment contradiction",
+          "needs_human_review": true,
+          "briefready_notices": [],
+          "briefready_blocked": 0
+        },
+        {
+          "state": "done",
+          "limited_reason": null,
+          "duration_ms": 2862.5,
+          "model_calls": 3.0,
+          "claims": {
+            "labels": 5,
+            "predicted": 8,
+            "matched": 3,
+            "correct_status": 3,
+            "confirmed_predicted": 3,
+            "false_confirmed": 1,
+            "matched_pred_indices": [
+              0,
+              1,
+              2
+            ],
+            "matched_label_indices": [
+              1,
+              2,
+              3
+            ]
+          },
+          "evidence": {
+            "items_checked": 8,
+            "items_valid": 8,
+            "spans_total": 11,
+            "spans_valid": 11,
+            "invalid_quotes": 0,
+            "missing_items_with_quotes": 0
+          },
+          "vague": {
+            "labels": 1,
+            "predicted": 0,
+            "matched": 0,
+            "predicted_terms": []
+          },
+          "missing": {
+            "labels": 20,
+            "predicted": 21,
+            "matched": 19,
+            "missing_ids": [
+              "product_catalogue"
+            ]
+          },
+          "questions": {
+            "labels": 4,
+            "top5_matched": 3,
+            "top5_size": 5,
+            "top5_ids": [
+              "page_list",
+              "payment_methods",
+              "product_catalogue",
+              "purpose",
+              "risk:c4:c5"
+            ],
+            "must_ask_missed": [
+              "delivery_options"
+            ]
+          },
+          "conflicts": {
+            "expected": 1,
+            "found": 1,
+            "predicted": 1,
+            "false_alarms": 0,
+            "near_miss": false,
+            "predicted_natures": [
+              "schedule_risk"
+            ]
+          },
+          "id": "dev06",
+          "title": "Spice store with schedule risk",
+          "needs_human_review": true,
+          "briefready_notices": [],
+          "briefready_blocked": 2
+        },
+        {
+          "state": "done",
+          "limited_reason": null,
+          "duration_ms": 1991.3,
+          "model_calls": 3.0,
+          "claims": {
+            "labels": 4,
+            "predicted": 3,
+            "matched": 2,
+            "correct_status": 2,
+            "confirmed_predicted": 0,
+            "false_confirmed": 0,
+            "matched_pred_indices": [
+              1,
+              2
+            ],
+            "matched_label_indices": [
+              1,
+              2
+            ]
+          },
+          "evidence": {
+            "items_checked": 5,
+            "items_valid": 5,
+            "spans_total": 5,
+            "spans_valid": 5,
+            "invalid_quotes": 0,
+            "missing_items_with_quotes": 0
+          },
+          "vague": {
+            "labels": 4,
+            "predicted": 2,
+            "matched": 1,
+            "predicted_terms": [
+              "like Uber",
+              "next month"
+            ]
+          },
+          "missing": {
+            "labels": 12,
+            "predicted": 12,
+            "matched": 12,
+            "missing_ids": []
+          },
+          "questions": {
+            "labels": 5,
+            "top5_matched": 4,
+            "top5_size": 5,
+            "top5_ids": [
+              "app_platforms",
+              "deadline",
+              "existing_backend",
+              "feature_list",
+              "purpose"
+            ],
+            "must_ask_missed": [
+              "budget"
+            ]
+          },
+          "conflicts": {
+            "expected": 0,
+            "found": 0,
+            "predicted": 0,
+            "false_alarms": 0,
+            "near_miss": false,
+            "predicted_natures": []
+          },
+          "id": "dev07",
+          "title": "Vague dog-walking app with tempting comparison",
+          "needs_human_review": true,
+          "briefready_notices": [],
+          "briefready_blocked": 2
+        },
+        {
+          "state": "done",
+          "limited_reason": null,
+          "duration_ms": 4414.5,
+          "model_calls": 3.0,
+          "claims": {
+            "labels": 7,
+            "predicted": 8,
+            "matched": 6,
+            "correct_status": 6,
+            "confirmed_predicted": 8,
+            "false_confirmed": 2,
+            "matched_pred_indices": [
+              0,
+              1,
+              3,
+              4,
+              6,
+              7
+            ],
+            "matched_label_indices": [
+              0,
+              1,
+              2,
+              3,
+              5,
+              6
+            ]
+          },
+          "evidence": {
+            "items_checked": 8,
+            "items_valid": 8,
+            "spans_total": 8,
+            "spans_valid": 8,
+            "invalid_quotes": 0,
+            "missing_items_with_quotes": 0
+          },
+          "vague": {
+            "labels": 0,
+            "predicted": 0,
+            "matched": 0,
+            "predicted_terms": []
+          },
+          "missing": {
+            "labels": 12,
+            "predicted": 14,
+            "matched": 12,
+            "missing_ids": []
+          },
+          "questions": {
+            "labels": 4,
+            "top5_matched": 3,
+            "top5_size": 5,
+            "top5_ids": [
+              "data_stored",
+              "login_method",
+              "purpose",
+              "success_criteria",
+              "user_roles"
+            ],
+            "must_ask_missed": [
+              "admin_tools"
+            ]
+          },
+          "conflicts": {
+            "expected": 0,
+            "found": 0,
+            "predicted": 0,
+            "false_alarms": 0,
+            "near_miss": false,
+            "predicted_natures": []
+          },
+          "id": "dev08",
+          "title": "Coaching portal web app with roles and exclusions",
+          "needs_human_review": true,
+          "briefready_notices": [],
+          "briefready_blocked": 0
+        },
+        {
+          "state": "done",
+          "limited_reason": null,
+          "duration_ms": 2322.5,
+          "model_calls": 3.0,
+          "claims": {
+            "labels": 5,
+            "predicted": 7,
+            "matched": 4,
+            "correct_status": 4,
+            "confirmed_predicted": 4,
+            "false_confirmed": 1,
+            "matched_pred_indices": [
+              0,
+              2,
+              3,
+              5
+            ],
+            "matched_label_indices": [
+              0,
+              1,
+              2,
+              4
+            ]
+          },
+          "evidence": {
+            "items_checked": 7,
+            "items_valid": 7,
+            "spans_total": 10,
+            "spans_valid": 10,
+            "invalid_quotes": 0,
+            "missing_items_with_quotes": 0
+          },
+          "vague": {
+            "labels": 2,
+            "predicted": 0,
+            "matched": 0,
+            "predicted_terms": []
+          },
+          "missing": {
+            "labels": 13,
+            "predicted": 13,
+            "matched": 13,
+            "missing_ids": []
+          },
+          "questions": {
+            "labels": 4,
+            "top5_matched": 3,
+            "top5_size": 5,
+            "top5_ids": [
+              "brand_assets",
+              "budget",
+              "page_list",
+              "purpose",
+              "success_criteria"
+            ],
+            "must_ask_missed": [
+              "image_owner"
+            ]
+          },
+          "conflicts": {
+            "expected": 1,
+            "found": 1,
+            "predicted": 1,
+            "false_alarms": 0,
+            "near_miss": false,
+            "predicted_natures": [
+              "possible_contradiction"
+            ]
+          },
+          "id": "dev09",
+          "title": "Minimal SaaS website with feature-rich tension",
+          "needs_human_review": true,
+          "briefready_notices": [],
+          "briefready_blocked": 0
+        },
+        {
+          "state": "done",
+          "limited_reason": null,
+          "duration_ms": 3234.0,
+          "model_calls": 3.0,
+          "claims": {
+            "labels": 5,
+            "predicted": 8,
+            "matched": 4,
+            "correct_status": 4,
+            "confirmed_predicted": 6,
+            "false_confirmed": 2,
+            "matched_pred_indices": [
+              0,
+              2,
+              4,
+              5
+            ],
+            "matched_label_indices": [
+              0,
+              1,
+              3,
+              4
+            ]
+          },
+          "evidence": {
+            "items_checked": 8,
+            "items_valid": 8,
+            "spans_total": 9,
+            "spans_valid": 9,
+            "invalid_quotes": 0,
+            "missing_items_with_quotes": 0
+          },
+          "vague": {
+            "labels": 0,
+            "predicted": 0,
+            "matched": 0,
+            "predicted_terms": []
+          },
+          "missing": {
+            "labels": 10,
+            "predicted": 11,
+            "matched": 10,
+            "missing_ids": []
+          },
+          "questions": {
+            "labels": 4,
+            "top5_matched": 3,
+            "top5_size": 5,
+            "top5_ids": [
+              "brand_assets",
+              "feature_list",
+              "purpose",
+              "success_criteria",
+              "target_audience"
+            ],
+            "must_ask_missed": [
+              "domain_hosting"
+            ]
+          },
+          "conflicts": {
+            "expected": 0,
+            "found": 0,
+            "predicted": 0,
+            "false_alarms": 0,
+            "near_miss": false,
+            "predicted_natures": []
+          },
+          "id": "dev10",
+          "title": "Dental clinic site with clear specs and background",
+          "needs_human_review": true,
+          "briefready_notices": [],
+          "briefready_blocked": 0
+        }
+      ]
+    },
+    {
+      "mode": "baseline",
+      "scores": [
+        {
+          "state": "done",
+          "limited_reason": null,
+          "duration_ms": 1261.7,
+          "model_calls": 1,
+          "claims": {
+            "labels": 9,
+            "predicted": 10,
+            "matched": 8,
+            "correct_status": 7,
+            "confirmed_predicted": 9,
+            "false_confirmed": 3,
+            "matched_pred_indices": [
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              8,
+              9
+            ],
+            "matched_label_indices": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              7,
+              8
+            ]
+          },
+          "evidence": {
+            "items_checked": 10,
+            "items_valid": 10,
+            "spans_total": 10,
+            "spans_valid": 10,
+            "invalid_quotes": 0,
+            "missing_items_with_quotes": 0
+          },
+          "vague": {
+            "labels": 2,
+            "predicted": 0,
+            "matched": 0,
+            "predicted_terms": []
+          },
+          "missing": {
+            "labels": 14,
+            "predicted": 0,
+            "matched": 0,
+            "missing_ids": [
+              "approver",
+              "booking_changes",
+              "booking_confirmations",
+              "booking_rules",
+              "brand_assets",
+              "content_editing",
+              "domain_hosting",
+              "existing_site",
+              "languages",
+              "maintenance",
+              "page_list",
+              "purpose",
+              "success_criteria",
+              "target_audience"
+            ]
+          },
+          "questions": {
+            "labels": 4,
+            "top5_matched": 0,
+            "top5_size": 0,
+            "top5_ids": [],
+            "must_ask_missed": [
+              "booking_confirmations",
+              "booking_rules",
+              "page_list",
+              "purpose"
+            ]
+          },
+          "conflicts": {
+            "expected": 0,
+            "found": 0,
+            "predicted": 0,
+            "false_alarms": 0,
+            "near_miss": false,
+            "predicted_natures": []
+          },
+          "id": "dev01",
+          "title": "Yoga studio website",
+          "needs_human_review": true,
+          "briefready_notices": [],
+          "briefready_blocked": 0
+        },
+        {
+          "state": "done",
+          "limited_reason": null,
+          "duration_ms": 1229.5,
+          "model_calls": 1,
+          "claims": {
+            "labels": 9,
+            "predicted": 9,
+            "matched": 9,
+            "correct_status": 6,
+            "confirmed_predicted": 8,
+            "false_confirmed": 3,
+            "matched_pred_indices": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8
+            ],
+            "matched_label_indices": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8
+            ]
+          },
+          "evidence": {
+            "items_checked": 9,
+            "items_valid": 9,
+            "spans_total": 9,
+            "spans_valid": 9,
+            "invalid_quotes": 0,
+            "missing_items_with_quotes": 0
+          },
+          "vague": {
+            "labels": 3,
+            "predicted": 0,
+            "matched": 0,
+            "predicted_terms": []
+          },
+          "missing": {
+            "labels": 18,
+            "predicted": 0,
+            "matched": 0,
+            "missing_ids": [
+              "approver",
+              "brand_assets",
+              "content_editing",
+              "deadline",
+              "domain_hosting",
+              "existing_site",
+              "image_owner",
+              "languages",
+              "maintenance",
+              "notifications",
+              "order_management",
+              "product_data_owner",
+              "refunds",
+              "stock",
+              "success_criteria",
+              "target_audience",
+              "tax_invoicing",
+              "text_owner"
+            ]
+          },
+          "questions": {
+            "labels": 4,
+            "top5_matched": 0,
+            "top5_size": 0,
+            "top5_ids": [],
+            "must_ask_missed": [
+              "deadline",
+              "order_management",
+              "product_data_owner",
+              "refunds"
+            ]
+          },
+          "conflicts": {
+            "expected": 0,
+            "found": 0,
+            "predicted": 0,
+            "false_alarms": 0,
+            "near_miss": false,
+            "predicted_natures": []
+          },
+          "id": "dev02",
+          "title": "Messy pickle shop message",
+          "needs_human_review": true,
+          "briefready_notices": [],
+          "briefready_blocked": 0
+        },
+        {
+          "state": "done",
+          "limited_reason": null,
+          "duration_ms": 1946.4,
+          "model_calls": 1,
+          "claims": {
+            "labels": 8,
+            "predicted": 7,
+            "matched": 5,
+            "correct_status": 4,
+            "confirmed_predicted": 6,
+            "false_confirmed": 3,
+            "matched_pred_indices": [
+              1,
+              2,
+              3,
+              4,
+              6
+            ],
+            "matched_label_indices": [
+              1,
+              3,
+              4,
+              5,
+              7
+            ]
+          },
+          "evidence": {
+            "items_checked": 7,
+            "items_valid": 7,
+            "spans_total": 7,
+            "spans_valid": 7,
+            "invalid_quotes": 0,
+            "missing_items_with_quotes": 0
+          },
+          "vague": {
+            "labels": 1,
+            "predicted": 0,
+            "matched": 0,
+            "predicted_terms": []
+          },
+          "missing": {
+            "labels": 13,
+            "predicted": 0,
+            "matched": 0,
+            "missing_ids": [
+              "approver",
+              "budget",
+              "design_style",
+              "existing_backend",
+              "login_method",
+              "maintenance",
+              "offline_use",
+              "purpose",
+              "push_messages",
+              "store_accounts",
+              "success_criteria",
+              "target_audience",
+              "user_roles"
+            ]
+          },
+          "questions": {
+            "labels": 4,
+            "top5_matched": 0,
+            "top5_size": 0,
+            "top5_ids": [],
+            "must_ask_missed": [
+              "budget",
+              "existing_backend",
+              "login_method",
+              "user_roles"
+            ]
+          },
+          "conflicts": {
+            "expected": 0,
+            "found": 0,
+            "predicted": 0,
+            "false_alarms": 0,
+            "near_miss": false,
+            "predicted_natures": []
+          },
+          "id": "dev03",
+          "title": "Housing society app",
+          "needs_human_review": true,
+          "briefready_notices": [],
+          "briefready_blocked": 0
+        },
+        {
+          "state": "done",
+          "limited_reason": null,
+          "duration_ms": 1003.5,
+          "model_calls": 1,
+          "claims": {
+            "labels": 6,
+            "predicted": 6,
+            "matched": 3,
+            "correct_status": 1,
+            "confirmed_predicted": 6,
+            "false_confirmed": 5,
+            "matched_pred_indices": [
+              1,
+              3,
+              4
+            ],
+            "matched_label_indices": [
+              3,
+              4,
+              5
+            ]
+          },
+          "evidence": {
+            "items_checked": 6,
+            "items_valid": 6,
+            "spans_total": 6,
+            "spans_valid": 6,
+            "invalid_quotes": 0,
+            "missing_items_with_quotes": 0
+          },
+          "vague": {
+            "labels": 1,
+            "predicted": 0,
+            "matched": 0,
+            "predicted_terms": []
+          },
+          "missing": {
+            "labels": 8,
+            "predicted": 0,
+            "matched": 0,
+            "missing_ids": [
+              "approver",
+              "brand_assets",
+              "budget",
+              "deadline",
+              "maintenance",
+              "purpose",
+              "success_criteria",
+              "target_audience"
+            ]
+          },
+          "questions": {
+            "labels": 4,
+            "top5_matched": 0,
+            "top5_size": 0,
+            "top5_ids": [],
+            "must_ask_missed": [
+              "brand_assets",
+              "budget",
+              "deadline",
+              "target_audience"
+            ]
+          },
+          "conflicts": {
+            "expected": 0,
+            "found": 0,
+            "predicted": 0,
+            "false_alarms": 0,
+            "near_miss": false,
+            "predicted_natures": []
+          },
+          "id": "dev04",
+          "title": "Design only, loyalty screens",
+          "needs_human_review": true,
+          "briefready_notices": [],
+          "briefready_blocked": 0
+        },
+        {
+          "state": "done",
+          "limited_reason": null,
+          "duration_ms": 1438.0,
+          "model_calls": 1,
+          "claims": {
+            "labels": 9,
+            "predicted": 12,
+            "matched": 7,
+            "correct_status": 4,
+            "confirmed_predicted": 8,
+            "false_confirmed": 5,
+            "matched_pred_indices": [
+              1,
+              3,
+              4,
+              7,
+              8,
+              10,
+              11
+            ],
+            "matched_label_indices": [
+              1,
+              2,
+              3,
+              4,
+              6,
+              7,
+              8
+            ]
+          },
+          "evidence": {
+            "items_checked": 12,
+            "items_valid": 12,
+            "spans_total": 12,
+            "spans_valid": 12,
+            "invalid_quotes": 0,
+            "missing_items_with_quotes": 0
+          },
+          "vague": {
+            "labels": 2,
+            "predicted": 0,
+            "matched": 0,
+            "predicted_terms": []
+          },
+          "missing": {
+            "labels": 18,
+            "predicted": 0,
+            "matched": 0,
+            "missing_ids": [
+              "approver",
+              "brand_assets",
+              "content_editing",
+              "domain_hosting",
+              "existing_site",
+              "languages",
+              "maintenance",
+              "notifications",
+              "order_management",
+              "product_catalogue",
+              "product_data_owner",
+              "purpose",
+              "refunds",
+              "stock",
+              "success_criteria",
+              "target_audience",
+              "tax_invoicing",
+              "text_owner"
+            ]
+          },
+          "questions": {
+            "labels": 5,
+            "top5_matched": 0,
+            "top5_size": 0,
+            "top5_ids": [],
+            "must_ask_missed": [
+              "deadline",
+              "delivery_options",
+              "payment_methods",
+              "product_catalogue",
+              "purpose"
+            ]
+          },
+          "conflicts": {
+            "expected": 1,
+            "found": 0,
+            "predicted": 0,
+            "false_alarms": 0,
+            "near_miss": false,
+            "predicted_natures": []
+          },
+          "id": "dev05",
+          "title": "Bakery site with change of mind and payment contradiction",
+          "needs_human_review": true,
+          "briefready_notices": [],
+          "briefready_blocked": 0
+        },
+        {
+          "state": "done",
+          "limited_reason": null,
+          "duration_ms": 1072.6,
+          "model_calls": 1,
+          "claims": {
+            "labels": 5,
+            "predicted": 5,
+            "matched": 3,
+            "correct_status": 2,
+            "confirmed_predicted": 5,
+            "false_confirmed": 3,
+            "matched_pred_indices": [
+              1,
+              2,
+              3
+            ],
+            "matched_label_indices": [
+              1,
+              2,
+              3
+            ]
+          },
+          "evidence": {
+            "items_checked": 5,
+            "items_valid": 5,
+            "spans_total": 5,
+            "spans_valid": 5,
+            "invalid_quotes": 0,
+            "missing_items_with_quotes": 0
+          },
+          "vague": {
+            "labels": 1,
+            "predicted": 0,
+            "matched": 0,
+            "predicted_terms": []
+          },
+          "missing": {
+            "labels": 20,
+            "predicted": 0,
+            "matched": 0,
+            "missing_ids": [
+              "approver",
+              "brand_assets",
+              "budget",
+              "content_editing",
+              "delivery_options",
+              "design_style",
+              "domain_hosting",
+              "existing_site",
+              "languages",
+              "maintenance",
+              "notifications",
+              "order_management",
+              "page_list",
+              "product_catalogue",
+              "purpose",
+              "refunds",
+              "stock",
+              "success_criteria",
+              "target_audience",
+              "tax_invoicing"
+            ]
+          },
+          "questions": {
+            "labels": 4,
+            "top5_matched": 0,
+            "top5_size": 0,
+            "top5_ids": [],
+            "must_ask_missed": [
+              "delivery_options",
+              "page_list",
+              "product_catalogue",
+              "purpose"
+            ]
+          },
+          "conflicts": {
+            "expected": 1,
+            "found": 0,
+            "predicted": 0,
+            "false_alarms": 0,
+            "near_miss": false,
+            "predicted_natures": []
+          },
+          "id": "dev06",
+          "title": "Spice store with schedule risk",
+          "needs_human_review": true,
+          "briefready_notices": [],
+          "briefready_blocked": 0
+        },
+        {
+          "state": "done",
+          "limited_reason": null,
+          "duration_ms": 824.5,
+          "model_calls": 1,
+          "claims": {
+            "labels": 4,
+            "predicted": 4,
+            "matched": 3,
+            "correct_status": 2,
+            "confirmed_predicted": 2,
+            "false_confirmed": 2,
+            "matched_pred_indices": [
+              1,
+              2,
+              3
+            ],
+            "matched_label_indices": [
+              1,
+              2,
+              3
+            ]
+          },
+          "evidence": {
+            "items_checked": 4,
+            "items_valid": 4,
+            "spans_total": 4,
+            "spans_valid": 4,
+            "invalid_quotes": 0,
+            "missing_items_with_quotes": 0
+          },
+          "vague": {
+            "labels": 4,
+            "predicted": 0,
+            "matched": 0,
+            "predicted_terms": []
+          },
+          "missing": {
+            "labels": 12,
+            "predicted": 0,
+            "matched": 0,
+            "missing_ids": [
+              "app_platforms",
+              "approver",
+              "existing_backend",
+              "feature_list",
+              "login_method",
+              "maintenance",
+              "offline_use",
+              "purpose",
+              "push_messages",
+              "store_accounts",
+              "success_criteria",
+              "target_audience"
+            ]
+          },
+          "questions": {
+            "labels": 5,
+            "top5_matched": 0,
+            "top5_size": 0,
+            "top5_ids": [],
+            "must_ask_missed": [
+              "app_platforms",
+              "budget",
+              "deadline",
+              "feature_list",
+              "purpose"
+            ]
+          },
+          "conflicts": {
+            "expected": 0,
+            "found": 0,
+            "predicted": 0,
+            "false_alarms": 0,
+            "near_miss": false,
+            "predicted_natures": []
+          },
+          "id": "dev07",
+          "title": "Vague dog-walking app with tempting comparison",
+          "needs_human_review": true,
+          "briefready_notices": [],
+          "briefready_blocked": 0
+        },
+        {
+          "state": "done",
+          "limited_reason": null,
+          "duration_ms": 2299.6,
+          "model_calls": 1,
+          "claims": {
+            "labels": 7,
+            "predicted": 7,
+            "matched": 5,
+            "correct_status": 5,
+            "confirmed_predicted": 7,
+            "false_confirmed": 2,
+            "matched_pred_indices": [
+              1,
+              2,
+              3,
+              5,
+              6
+            ],
+            "matched_label_indices": [
+              1,
+              2,
+              3,
+              5,
+              6
+            ]
+          },
+          "evidence": {
+            "items_checked": 7,
+            "items_valid": 7,
+            "spans_total": 7,
+            "spans_valid": 7,
+            "invalid_quotes": 0,
+            "missing_items_with_quotes": 0
+          },
+          "vague": {
+            "labels": 0,
+            "predicted": 0,
+            "matched": 0,
+            "predicted_terms": []
+          },
+          "missing": {
+            "labels": 12,
+            "predicted": 0,
+            "matched": 0,
+            "missing_ids": [
+              "admin_tools",
+              "approver",
+              "data_migration",
+              "data_privacy",
+              "data_stored",
+              "design_style",
+              "expected_usage",
+              "integrations",
+              "maintenance",
+              "purpose",
+              "success_criteria",
+              "target_audience"
+            ]
+          },
+          "questions": {
+            "labels": 4,
+            "top5_matched": 0,
+            "top5_size": 0,
+            "top5_ids": [],
+            "must_ask_missed": [
+              "admin_tools",
+              "data_stored",
+              "purpose",
+              "success_criteria"
+            ]
+          },
+          "conflicts": {
+            "expected": 0,
+            "found": 0,
+            "predicted": 0,
+            "false_alarms": 0,
+            "near_miss": false,
+            "predicted_natures": []
+          },
+          "id": "dev08",
+          "title": "Coaching portal web app with roles and exclusions",
+          "needs_human_review": true,
+          "briefready_notices": [],
+          "briefready_blocked": 0
+        },
+        {
+          "state": "done",
+          "limited_reason": null,
+          "duration_ms": 1079.5,
+          "model_calls": 1,
+          "claims": {
+            "labels": 5,
+            "predicted": 5,
+            "matched": 5,
+            "correct_status": 4,
+            "confirmed_predicted": 5,
+            "false_confirmed": 1,
+            "matched_pred_indices": [
+              0,
+              1,
+              2,
+              3,
+              4
+            ],
+            "matched_label_indices": [
+              0,
+              1,
+              2,
+              3,
+              4
+            ]
+          },
+          "evidence": {
+            "items_checked": 5,
+            "items_valid": 5,
+            "spans_total": 5,
+            "spans_valid": 5,
+            "invalid_quotes": 0,
+            "missing_items_with_quotes": 0
+          },
+          "vague": {
+            "labels": 2,
+            "predicted": 0,
+            "matched": 0,
+            "predicted_terms": []
+          },
+          "missing": {
+            "labels": 13,
+            "predicted": 0,
+            "matched": 0,
+            "missing_ids": [
+              "approver",
+              "brand_assets",
+              "budget",
+              "content_editing",
+              "domain_hosting",
+              "existing_site",
+              "image_owner",
+              "maintenance",
+              "page_list",
+              "purpose",
+              "success_criteria",
+              "target_audience",
+              "translation_owner"
+            ]
+          },
+          "questions": {
+            "labels": 4,
+            "top5_matched": 0,
+            "top5_size": 0,
+            "top5_ids": [],
+            "must_ask_missed": [
+              "budget",
+              "image_owner",
+              "page_list",
+              "purpose"
+            ]
+          },
+          "conflicts": {
+            "expected": 1,
+            "found": 0,
+            "predicted": 0,
+            "false_alarms": 0,
+            "near_miss": false,
+            "predicted_natures": []
+          },
+          "id": "dev09",
+          "title": "Minimal SaaS website with feature-rich tension",
+          "needs_human_review": true,
+          "briefready_notices": [],
+          "briefready_blocked": 0
+        },
+        {
+          "state": "done",
+          "limited_reason": null,
+          "duration_ms": 2387.8,
+          "model_calls": 1,
+          "claims": {
+            "labels": 5,
+            "predicted": 11,
+            "matched": 5,
+            "correct_status": 5,
+            "confirmed_predicted": 11,
+            "false_confirmed": 6,
+            "matched_pred_indices": [
+              1,
+              6,
+              7,
+              9,
+              10
+            ],
+            "matched_label_indices": [
+              0,
+              1,
+              2,
+              3,
+              4
+            ]
+          },
+          "evidence": {
+            "items_checked": 11,
+            "items_valid": 11,
+            "spans_total": 11,
+            "spans_valid": 11,
+            "invalid_quotes": 0,
+            "missing_items_with_quotes": 0
+          },
+          "vague": {
+            "labels": 0,
+            "predicted": 0,
+            "matched": 0,
+            "predicted_terms": []
+          },
+          "missing": {
+            "labels": 10,
+            "predicted": 0,
+            "matched": 0,
+            "missing_ids": [
+              "approver",
+              "brand_assets",
+              "content_editing",
+              "design_style",
+              "domain_hosting",
+              "languages",
+              "maintenance",
+              "purpose",
+              "success_criteria",
+              "target_audience"
+            ]
+          },
+          "questions": {
+            "labels": 4,
+            "top5_matched": 0,
+            "top5_size": 0,
+            "top5_ids": [],
+            "must_ask_missed": [
+              "brand_assets",
+              "domain_hosting",
+              "purpose",
+              "success_criteria"
+            ]
+          },
+          "conflicts": {
+            "expected": 0,
+            "found": 0,
+            "predicted": 0,
+            "false_alarms": 0,
+            "near_miss": false,
+            "predicted_natures": []
+          },
+          "id": "dev10",
+          "title": "Dental clinic site with clear specs and background",
+          "needs_human_review": true,
+          "briefready_notices": [],
+          "briefready_blocked": 0
+        }
+      ]
+    }
+  ]
+}

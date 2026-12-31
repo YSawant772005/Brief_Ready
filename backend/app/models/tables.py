@@ -250,3 +250,91 @@ class SampleResult(Base):
     cache_key: Mapped[str] = mapped_column(String(64))
     result: Mapped[dict[str, Any]] = mapped_column(JSON)
     created_at: Mapped[datetime] = mapped_column(UTCDateTime, default=utcnow)
+
+
+class RagDocument(Entity):
+    """Workspace-scoped document stored for Retrieval-Augmented Generation (RAG)."""
+
+    __tablename__ = "rag_documents"
+
+    workspace_id: Mapped[str] = _parent("workspaces.id")
+    project_id: Mapped[str | None] = _parent("projects.id", nullable=True, ondelete="CASCADE")
+    title: Mapped[str] = mapped_column(String(200))
+    source_type: Mapped[str] = mapped_column(String(24), default="note")
+    content: Mapped[str] = mapped_column(Text)
+    chunk_count: Mapped[int] = mapped_column(default=0)
+    updated_at: Mapped[datetime] = mapped_column(UTCDateTime, default=utcnow, onupdate=utcnow)
+
+    chunks: Mapped[list["RagChunk"]] = relationship(
+        cascade="all, delete-orphan",
+        passive_deletes=True,
+        order_by="RagChunk.chunk_index",
+        lazy="selectin",
+    )
+
+
+class RagChunk(Entity):
+    """Indexed text chunk with normalized term & character n-gram weights for hybrid retrieval."""
+
+    __tablename__ = "rag_chunks"
+
+    document_id: Mapped[str] = _parent("rag_documents.id")
+    workspace_id: Mapped[str] = _parent("workspaces.id")
+    chunk_index: Mapped[int]
+    content: Mapped[str] = mapped_column(Text)
+    token_count: Mapped[int] = mapped_column(default=0)
+    term_freq: Mapped[dict[str, int]] = mapped_column(JSON, default=dict)
+    trigram_vec: Mapped[dict[str, float]] = mapped_column(JSON, default=dict)
+
+
+class RagAnswerCache(Entity):
+    """Caches grounded RAG LLM responses per workspace to eliminate duplicate AI calls."""
+
+    __tablename__ = "rag_answer_cache"
+    __table_args__ = (UniqueConstraint("workspace_id", "cache_key", name="uq_rag_cache_key"),)
+
+    workspace_id: Mapped[str] = _parent("workspaces.id")
+    cache_key: Mapped[str] = mapped_column(String(64), index=True)
+    response_json: Mapped[dict[str, Any]] = mapped_column(JSON)
+    hit_count: Mapped[int] = mapped_column(default=0)
+    updated_at: Mapped[datetime] = mapped_column(UTCDateTime, default=utcnow, onupdate=utcnow)
+
+
+class WorkspaceRequestCache(Entity):
+    """Stores initial-request question sets per workspace so repeat/similar requests cost $0."""
+
+    __tablename__ = "workspace_request_cache"
+    __table_args__ = (
+        UniqueConstraint("workspace_id", "request_hash", name="uq_workspace_request_hash"),
+    )
+
+    workspace_id: Mapped[str] = _parent("workspaces.id")
+    request_hash: Mapped[str] = mapped_column(String(64), index=True)
+    engine_key: Mapped[str] = mapped_column(String(64))
+    project_type: Mapped[str] = mapped_column(String(32), default="project")
+    request_text: Mapped[str] = mapped_column(Text)
+    tokens: Mapped[list[str]] = mapped_column(JSON, default=list)
+    trigram_vec: Mapped[dict[str, float]] = mapped_column(JSON, default=dict)
+    result: Mapped[dict[str, Any]] = mapped_column(JSON)
+    hit_count: Mapped[int] = mapped_column(default=0)
+    updated_at: Mapped[datetime] = mapped_column(UTCDateTime, default=utcnow, onupdate=utcnow)
+
+
+class WorkspaceProfile(Entity):
+    """Freelancer / studio branding & default pricing preferences per workspace."""
+
+    __tablename__ = "workspace_profiles"
+    __table_args__ = (UniqueConstraint("workspace_id", name="uq_workspace_profile"),)
+
+    workspace_id: Mapped[str] = _parent("workspaces.id")
+    freelancer_name: Mapped[str] = mapped_column(String(120), default="")
+    studio_name: Mapped[str] = mapped_column(String(120), default="")
+    contact_email: Mapped[str] = mapped_column(String(160), default="")
+    default_region: Mapped[str] = mapped_column(String(16), default="india")
+    default_tier: Mapped[str] = mapped_column(String(16), default="mid")
+    custom_hourly_rate: Mapped[int | None] = mapped_column(default=None)
+    payment_terms: Mapped[str] = mapped_column(
+        String(240), default="40% upfront, 30% midpoint review, 30% on launch"
+    )
+    quote_validity_days: Mapped[int] = mapped_column(default=14)
+    updated_at: Mapped[datetime] = mapped_column(UTCDateTime, default=utcnow, onupdate=utcnow)

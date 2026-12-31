@@ -1,0 +1,15 @@
+# Written and labelled by an AI assistant (Antigravity session, Round 2). Needs human review by Yash.
+reviewed_by: null
+id: nm09
+title: Near miss - Android now and maybe iOS later
+near_miss: true
+text: |-
+  We need a mobile app for our gym members to check class schedules. It must launch on Android first. Maybe an iOS version later if members ask for it.
+claims:
+  - {id: c1, category: deliverable, status: confirmed, statement: A mobile app is needed for gym members to check class schedules., quotes: ["a mobile app for our gym members to check class schedules"]}
+  - {id: c2, category: constraint, status: confirmed, statement: It must launch on Android first., quotes: ["launch on Android first"]}
+  - {id: c3, category: constraint, status: unclear, statement: An iOS version may come later., quotes: ["Maybe an iOS version later"]}
+vague_terms: []
+missing: [purpose, deadline, budget]
+must_ask: [purpose]
+conflicts: []

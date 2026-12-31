@@ -1,0 +1,16 @@
+# Written and labelled by an AI assistant (Antigravity session, Round 2). Needs human review by Yash.
+reviewed_by: null
+id: nm06
+title: Near miss - two compatible payment methods
+near_miss: true
+text: |-
+  Build an online shop for our handmade soaps. Customers should be able to pay by UPI and also by credit card. Launch by 15 April 2027.
+claims:
+  - {id: c1, category: deliverable, status: confirmed, statement: An online shop is wanted for handmade soaps., quotes: ["Build an online shop for our handmade soaps"]}
+  - {id: c2, category: feature, status: confirmed, statement: Customers can pay by UPI., quotes: ["pay by UPI"]}
+  - {id: c3, category: feature, status: confirmed, statement: Customers can pay by credit card., quotes: ["by credit card"]}
+  - {id: c4, category: timeline, status: confirmed, statement: Launch by 15 April 2027., quotes: ["Launch by 15 April 2027"]}
+vague_terms: []
+missing: [purpose, budget]
+must_ask: [purpose]
+conflicts: []

@@ -218,6 +218,10 @@ def configured_targets(settings: Settings) -> dict[str, list[Target]]:
             (settings.conflict_model, 2000),
             (settings.conflict_fallback_model, 2000),
         ),
+        "rag": (
+            (settings.rag_model, 900),
+            (settings.rag_fallback_model, 900),
+        ),
     }
     targets: dict[str, list[Target]] = {}
     for step, entries in rows.items():

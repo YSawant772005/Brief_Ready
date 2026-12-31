@@ -1,0 +1,18 @@
+# Written and labelled by an AI assistant (Antigravity session, Round 2). Needs human review by Yash.
+reviewed_by: null
+id: dev08
+title: Coaching portal web app with roles and exclusions
+text: |-
+  We run BrightPath Coaching and need a web application where teachers upload recorded lectures and students watch them after signing in with email. No chat feature and no mobile app for now. We want it ready by 10 April 2027. Budget is Rs 1,20,000.
+claims:
+  - {id: c1, category: deliverable, status: confirmed, statement: A web application is needed for BrightPath Coaching., quotes: ["need a web application"]}
+  - {id: c2, category: feature, status: confirmed, statement: Teachers can upload recorded lectures., quotes: ["teachers upload recorded lectures"]}
+  - {id: c3, category: feature, status: confirmed, statement: Students can watch recorded lectures after signing in with email., quotes: ["students watch them after signing in with email"]}
+  - {id: c4, category: feature, status: confirmed, statement: No chat feature is wanted for now., quotes: ["No chat feature"]}
+  - {id: c5, category: constraint, status: confirmed, statement: No mobile app is wanted for now., quotes: ["no mobile app for now"]}
+  - {id: c6, category: timeline, status: confirmed, statement: It must be ready by 10 April 2027., quotes: ["ready by 10 April 2027"]}
+  - {id: c7, category: budget, status: confirmed, statement: The budget is Rs 1,20,000., quotes: ["Budget is Rs 1,20,000"]}
+vague_terms: []
+missing: [purpose, target_audience, success_criteria, approver, maintenance, data_stored, data_privacy, admin_tools, integrations, expected_usage, data_migration, design_style]
+must_ask: [purpose, data_stored, success_criteria, admin_tools]
+conflicts: []

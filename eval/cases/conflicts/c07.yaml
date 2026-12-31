@@ -1,0 +1,14 @@
+# Written and labelled by an AI assistant (Antigravity session, Round 2). Needs human review by Yash.
+reviewed_by: null
+id: c07
+title: Yes/no contradiction on online booking
+critical: true
+text: |-
+  I need a website for my dental clinic. Patients should book appointments online on the site. We do not want online booking on the website.
+claims:
+  - {id: c1, category: deliverable, status: confirmed, statement: A website is needed for the dental clinic., quotes: ["a website for my dental clinic"]}
+vague_terms: []
+missing: [purpose, deadline, budget]
+must_ask: [purpose]
+conflicts:
+  - {nature: contradiction, quotes: ["book appointments online on the site", "do not want online booking on the website"]}

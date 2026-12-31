@@ -1,0 +1,14 @@
+# Written and labelled by an AI assistant (Antigravity session, Round 2). Needs human review by Yash.
+reviewed_by: null
+id: nm02
+title: Near miss - change of mind on budget with Instead
+near_miss: true
+text: |-
+  We need a portfolio website for our interior studio. Budget is Rs 60,000. Instead, let us keep the budget at Rs 45,000.
+claims:
+  - {id: c1, category: deliverable, status: confirmed, statement: A portfolio website is needed for the interior studio., quotes: ["a portfolio website for our interior studio"]}
+  - {id: c2, category: budget, status: confirmed, statement: The budget is Rs 45,000., quotes: ["Instead, let us keep the budget at Rs 45,000"]}
+vague_terms: []
+missing: [purpose, deadline]
+must_ask: [purpose]
+conflicts: []

@@ -1,0 +1,14 @@
+# Written and labelled by an AI assistant (Antigravity session, Round 2). Needs human review by Yash.
+reviewed_by: null
+id: nm01
+title: Near miss - change of mind on page count with Actually
+near_miss: true
+text: |-
+  We need a website for our cafe with 5 pages. Actually 3 pages is enough to start. Launch by 10 March 2027.
+claims:
+  - {id: c1, category: deliverable, status: confirmed, statement: A 3-page website is enough to start for the cafe., quotes: ["Actually 3 pages is enough to start"]}
+  - {id: c2, category: timeline, status: confirmed, statement: Launch by 10 March 2027., quotes: ["Launch by 10 March 2027"]}
+vague_terms: []
+missing: [purpose, budget]
+must_ask: [purpose]
+conflicts: []

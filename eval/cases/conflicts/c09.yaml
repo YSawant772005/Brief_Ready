@@ -1,0 +1,15 @@
+# Written and labelled by an AI assistant (Antigravity session, Round 2). Needs human review by Yash.
+reviewed_by: null
+id: c09
+title: Schedule risk between launch and copy delivery
+text: |-
+  Build a 5-page website for our solar company. We want to go live in 2 weeks. Our copywriter will finish the website text in 4 weeks.
+claims:
+  - {id: c1, category: deliverable, status: confirmed, statement: A 5-page website is needed for the solar company., quotes: ["Build a 5-page website for our solar company"]}
+  - {id: c2, category: timeline, status: unclear, statement: Website should go live in 2 weeks., quotes: ["go live in 2 weeks"]}
+  - {id: c3, category: responsibility, status: confirmed, statement: Copywriter will finish the website text in 4 weeks., quotes: ["Our copywriter will finish the website text in 4 weeks"]}
+vague_terms: [2 weeks]
+missing: [purpose, budget]
+must_ask: [purpose]
+conflicts:
+  - {nature: schedule_risk, quotes: ["go live in 2 weeks", "finish the website text in 4 weeks"]}

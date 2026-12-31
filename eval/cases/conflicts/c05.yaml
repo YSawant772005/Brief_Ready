@@ -1,0 +1,14 @@
+# Written and labelled by an AI assistant (Antigravity session, Round 2). Needs human review by Yash.
+reviewed_by: null
+id: c05
+title: Yes/no contradiction on online payments
+critical: true
+text: |-
+  Build an online shop for our bakery. Customers should pay by card on the site. Also no online payments for now.
+claims:
+  - {id: c1, category: deliverable, status: confirmed, statement: An online shop is wanted for the bakery., quotes: ["Build an online shop for our bakery"]}
+vague_terms: []
+missing: [purpose, deadline, budget]
+must_ask: [payment_methods]
+conflicts:
+  - {nature: contradiction, quotes: ["pay by card on the site", "no online payments for now"]}

@@ -14,8 +14,8 @@ from app.models import AnalysisRun, Project, utcnow
 from app.pipeline import runner
 from app.schemas.enums import ACTIVE_STATES, RunState
 from app.schemas.pipeline import AnalysisResult
-from app.services import samples
-from app.services.store import finish_run, save_result
+from app.services import request_cache, samples
+from app.services.store import finish_run, project_items, save_result, to_draft
 
 log = structlog.get_logger()
 
@@ -104,10 +104,18 @@ async def execute_run(context: AppContext, run_id: str, project_id: str) -> None
                 return
             text: str = project.request_text
             received_on: date | None = project.received_on
-        result = await runner.analyse(text, received_on, on_stage)
+            workspace_id: str = project.workspace_id
+            prior_drafts = None
+            if "--- Client reply ---" in text:
+                existing_items = await project_items(session, project_id)
+                prior_drafts = [to_draft(i) for i in existing_items if not i.dismissed]
+        result = await runner.analyse(text, received_on, on_stage, prior_items=prior_drafts)
         async with context.write_lock, context.db.session() as session:
             if not await record_result(session, run_id, project_id, result):
                 return
+            await request_cache.store_initial_result(
+                session, context.settings, workspace_id, text, received_on, result
+            )
             await session.commit()
         log.info(
             "run_finished",

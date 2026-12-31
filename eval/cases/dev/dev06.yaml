@@ -1,0 +1,18 @@
+# Written and labelled by an AI assistant (Antigravity session, Round 2). Needs human review by Yash.
+reviewed_by: null
+id: dev06
+title: Spice store with schedule risk
+critical: true
+text: |-
+  We need an online store for our spice brand, Malabar Roots. Customers should browse products and pay by UPI. We must launch in 10 days for the festival sale. Our photographer will send all product photos and text after 15 days.
+claims:
+  - {id: c1, category: deliverable, status: confirmed, statement: An online store is needed for Malabar Roots., quotes: ["an online store for our spice brand, Malabar Roots"]}
+  - {id: c2, category: feature, status: confirmed, statement: Customers can browse products., quotes: ["browse products"]}
+  - {id: c3, category: feature, status: confirmed, statement: Customers can pay by UPI., quotes: ["pay by UPI"]}
+  - {id: c4, category: timeline, status: unclear, statement: Launch must happen in 10 days., quotes: ["launch in 10 days"]}
+  - {id: c5, category: responsibility, status: confirmed, statement: The photographer will send product photos and text after 15 days., quotes: ["Our photographer will send all product photos and text after 15 days"]}
+vague_terms: [10 days]
+missing: [purpose, target_audience, budget, success_criteria, approver, maintenance, page_list, design_style, brand_assets, domain_hosting, content_editing, existing_site, languages, product_catalogue, delivery_options, order_management, notifications, refunds, tax_invoicing, stock]
+must_ask: [purpose, page_list, product_catalogue, delivery_options]
+conflicts:
+  - {nature: schedule_risk, quotes: ["launch in 10 days", "send all product photos and text after 15 days"]}

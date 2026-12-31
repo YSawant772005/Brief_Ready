@@ -1,0 +1,14 @@
+# Written and labelled by an AI assistant (Antigravity session, Round 2). Needs human review by Yash.
+reviewed_by: null
+id: nm03
+title: Near miss - change of mind on deadline with Scratch that
+near_miss: true
+text: |-
+  Please build a 4-page website for our clinic. We wanted to launch by 1 March 2027. Scratch that, launch by 25 March 2027.
+claims:
+  - {id: c1, category: deliverable, status: confirmed, statement: A 4-page website is needed for the clinic., quotes: ["build a 4-page website for our clinic"]}
+  - {id: c2, category: timeline, status: confirmed, statement: Launch by 25 March 2027., quotes: ["Scratch that, launch by 25 March 2027"]}
+vague_terms: []
+missing: [purpose, budget]
+must_ask: [purpose]
+conflicts: []

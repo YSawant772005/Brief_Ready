@@ -1,0 +1,14 @@
+# Written and labelled by an AI assistant (Antigravity session, Round 2). Needs human review by Yash.
+reviewed_by: null
+id: c06
+title: Yes/no contradiction on user accounts
+critical: true
+text: |-
+  We want a web app for our book club. Members must create an account and log in with email. Please do not include any user login or accounts.
+claims:
+  - {id: c1, category: deliverable, status: confirmed, statement: A web app is wanted for the book club., quotes: ["a web app for our book club"]}
+vague_terms: []
+missing: [purpose, deadline, budget]
+must_ask: [login_method]
+conflicts:
+  - {nature: contradiction, quotes: ["create an account and log in with email", "do not include any user login or accounts"]}
